@@ -11,9 +11,12 @@ var spent := false
 
 func _on_touching_area_body_entered(body: Node3D) -> void:
 	if spent or not body.is_in_group("KERDable"):
+		if not body.is_in_group("KERDable") and not spent:
+			queue_free()
+			return
 		return
 	spent = true
-	# Only one deployed KERD at a time, so the newest replaces the last
+	# one kerd at a time!
 	for old_kerd in get_tree().get_nodes_in_group("deployed_kerds"):
 		old_kerd.queue_free()
 	var new_kerd: Node3D = KERD.instantiate()

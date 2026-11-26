@@ -5,11 +5,12 @@ extends CharacterBody3D
 @onready var gun: Node3D = $ViewModel/Gun
 # Sway tweens move the gun mesh instead of Gun so they stack with the shoot anim
 @onready var gun_mesh: Node3D = $"ViewModel/Gun/KERD KERDL"
+@onready var shooting_everywhere: GPUParticles3D = $ViewModel/Gun/ShootingEverywhere
 
 @export var speed := 10.0
 @export var jump_velocity := 4.5
 
-@export var air_accel := 8.0
+@export var air_accel := 20.0
 
 @export var mouse_sensitivity := 0.003
 
@@ -83,6 +84,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("DispenseKERD"):
 		audio_stream_player_3d.play()
 		_shoot_anim()
+		shooting_everywhere.restart()
 		var my_flying_kerd: RigidBody3D = FLYING_KERD.instantiate()
 		# Cleared by Game when the level swaps
 		my_flying_kerd.add_to_group("player_kerds")
@@ -137,8 +139,7 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0, speed)
 			velocity.z = move_toward(velocity.z, 0, speed)
 	else:
-		velocity.x = move_toward(velocity.x, direction.x * speed, air_accel * delta)
-		velocity.z = move_toward(velocity.z, direction.z * speed, air_accel * delta)
+		_air_strafe(direction, delta)
 		_funnel_toward_kerds(delta)
 
 	var pre_move_velocity := velocity
@@ -178,11 +179,19 @@ func die(respawn_position: Vector3) -> void:
 		dying = false)
 	fade.tween_property(death_fade, "modulate:a", 0.0, DEATH_FADE_IN_TIME)
 
+# Quake strafing
+func _air_strafe(direction: Vector3, delta: float) -> void:
+	if direction == Vector3.ZERO:
+		return
+	var current_speed := Vector3(velocity.x, 0.0, velocity.z).dot(direction)
+	var add_speed := clampf(speed - current_speed, 0.0, air_accel * delta)
+	velocity += direction * add_speed
+
 func _bounce_off_kerds(incoming: Vector3) -> void:
 	for i in get_slide_collision_count():
 		var collision := get_slide_collision(i)
 		var kerd := collision.get_collider()
-		if kerd.has_method("bounce") and kerd.is_launch_surface(collision.get_normal()):
+		if kerd.has_method("bounce") and kerd.is_launch_contact(global_position):
 			velocity = kerd.bounce(incoming)
 			launch_grace = LAUNCH_GRACE_TIME
 			kerd_launched = true

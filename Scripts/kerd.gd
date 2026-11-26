@@ -1,8 +1,8 @@
 extends StaticBody3D
 # Minimum speed you leave the KERD with
 @export var bounce_strength := 10.0
-# How much of your incoming speed is kept
-@export var restitution := 0.9
+# How much of your incoming speed is redirected out. 1.0 means chained bounces keep the same height
+@export var restitution := 1.0
 # When above 0, always launches at exactly this speed along the KERD's facing, ignoring incoming speed.
 # Takes priority over the level's kerd_launch_speed_override
 @export var launch_speed_override := 0.0
@@ -24,8 +24,6 @@ extends StaticBody3D
 
 @onready var audio_stream_player_3d: AudioStreamPlayer3D = $AudioStreamPlayer3D
 
-# Faces this close to the KERD's facing count as the launch surface. Hitting the rim or underside doesn't launch
-const LAUNCH_FACE_DOT := 0.5
 # Caps the sideways correction so the tunnel can't fling you when you're about to land
 const FUNNEL_MAX_SIDE_SPEED := 15.0
 
@@ -41,8 +39,9 @@ func _ready() -> void:
 
 		deploy_tween.play()
 
-func is_launch_surface(collision_normal: Vector3) -> bool:
-	return collision_normal.dot(global_basis.y.normalized()) > LAUNCH_FACE_DOT
+func is_launch_contact(body_position: Vector3) -> bool:
+	return (body_position - global_position).dot(global_basis.y) > 0.0
+
 
 func bounce(incoming: Vector3) -> Vector3:
 	audio_stream_player_3d.play()
@@ -50,9 +49,15 @@ func bounce(incoming: Vector3) -> Vector3:
 	var override_speed := _launch_speed_override()
 	if override_speed > 0.0:
 		return up * override_speed
-	var into := incoming.dot(up)
-	var out_speed := maxf(bounce_strength, -into * restitution)
-	return incoming - up * into + up * out_speed
+
+	var side := incoming - up * incoming.dot(up)
+	var downhill := Vector3.DOWN - up * Vector3.DOWN.dot(up)
+	if downhill.length_squared() > 0.0001:
+		downhill = downhill.normalized()
+		side -= downhill * maxf(side.dot(downhill), 0.0)
+
+	var out_speed := maxf(bounce_strength, (incoming - side).length() * restitution)
+	return up * out_speed + side
 
 # Nudges sideways velocity so a player heading at the KERD lands on its center
 func funnel(body_position: Vector3, velocity: Vector3, delta: float) -> Vector3:

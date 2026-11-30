@@ -1,6 +1,9 @@
 extends RigidBody3D
 const KERD = preload("uid://cdkfp1xh3dbn0")
 
+@onready var gpu_particles_3d: GPUParticles3D = $GPUParticles3D
+@onready var model: Node3D = $"KERD Kinetic Energy Redirection Device"
+
 const RAY_LENGTH := 3.0
 # Height of the KERD base
 const SURFACE_OFFSET := 0.9
@@ -12,6 +15,10 @@ var spent := false
 func _on_touching_area_body_entered(body: Node3D) -> void:
 	if spent or not body.is_in_group("KERDable"):
 		if not body.is_in_group("KERDable") and not spent:
+			freeze = true
+			model.visible = false
+			gpu_particles_3d.restart()
+			await gpu_particles_3d.finished
 			queue_free()
 			return
 		return

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://blm0tdxbgt7lu" path="res://Scenes/kerdcontroller.tscn" id="1_ff8mk"]
 [ext_resource type="PackedScene" uid="uid://cdkfp1xh3dbn0" path="res://Scenes/kerd.tscn" id="2_hkcan"]
 [ext_resource type="PackedScene" uid="uid://clfq47axiqa2j" path="res://Scenes/universal_environment.tscn" id="3_gji05"]
+[ext_resource type="PackedScene" uid="uid://b2mux7vpcax7s" path="res://Scenes/literal_bomb.tscn" id="5_s0ud4"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_wu4ws"]
 
@@ -66,3 +67,6 @@ mesh = SubResource("SphereMesh_py6g4")
 shape = SubResource("SphereShape3D_evqjr")
 
 [node name="UniversalEnvironment" parent="." unique_id=280978105 instance=ExtResource("3_gji05")]
+
+[node name="literal_bomb" parent="." unique_id=2127606555 instance=ExtResource("5_s0ud4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.098425, 5, -9.522103)

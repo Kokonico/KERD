@@ -3,9 +3,12 @@ extends CharacterBody3D
 @onready var pivot: Node3D = $Pivot
 @onready var view_model: Node3D = $ViewModel
 @onready var gun: Node3D = $ViewModel/Gun
-# Sway tweens move the gun mesh instead of Gun so they stack with the shoot anim
+
 @onready var gun_mesh: Node3D = $"ViewModel/Gun/KERD KERDL"
 @onready var shooting_everywhere: GPUParticles3D = $ViewModel/Gun/ShootingEverywhere
+
+@onready var hold_spring: SpringArm3D = $ViewModel/Gun/HoldSpring
+@onready var hold_point: Node3D = $ViewModel/Gun/HoldSpring/HoldPoint
 
 @export var speed := 10.0
 @export var jump_velocity := 4.5
@@ -55,11 +58,35 @@ var air_music: AudioStreamPlayer
 var air_music_volume := 0.0
 var kerd_launched := false
 
+# Source grab
+@export_group("Grabbing")
+@export var grab_range := 3.0
+@export var max_grab_mass := 50.0
+@export var hold_follow_speed := 15.0
+@export var throw_speed := 20.0
+@export var max_drop_speed := 12.0
+@export var max_hold_radius := 0.75
+var held_body: RigidBody3D
+
+var held_local: Transform3D
+var held_velocity := Vector3.ZERO
+var held_saved_layer := 0
+var held_saved_mask := 0
+var held_saved_freeze := false
+var held_saved_freeze_mode := RigidBody3D.FREEZE_MODE_STATIC
+var hold_spring_shape: SphereShape3D
+var hold_spring_default_radius := 0.0
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	gun_mesh_base_position = gun_mesh.position
 	gun_mesh_base_rotation = gun_mesh.rotation
 	_set_gun_sway(SwayState.IDLE)
+
+	hold_spring.add_excluded_object(get_rid())
+	hold_spring_shape = hold_spring.shape.duplicate()
+	hold_spring.shape = hold_spring_shape
+	hold_spring_default_radius = hold_spring_shape.radius
 
 	var fade_layer := CanvasLayer.new()
 	fade_layer.layer = 100
@@ -82,6 +109,11 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("DispenseKERD"):
+		# Shooting while carrying something throws it instead
+		if is_instance_valid(held_body):
+			_drop(true)
+			_shoot_anim()
+			return
 		audio_stream_player_3d.play()
 		_shoot_anim()
 		shooting_everywhere.restart()
@@ -151,6 +183,13 @@ func _physics_process(delta: float) -> void:
 	_bounce_off_kerds(pre_move_velocity)
 
 	_update_air_music(delta)
+
+	if Input.is_action_just_pressed("grab"):
+		if is_instance_valid(held_body):
+			_drop()
+		else:
+			_try_grab()
+	_update_held(delta)
 
 	var walking := grounded and Vector2(velocity.x, velocity.z).length() > WALK_BOB_SPEED_THRESHOLD
 	_set_gun_sway(SwayState.WALKING if walking else SwayState.IDLE)
@@ -281,3 +320,78 @@ func _set_gun_sway(state: SwayState) -> void:
 			gun_sway_tween.parallel().tween_property(gun_mesh, "rotation", base_rot + Vector3(0, 0, 0.04), STEP)
 			gun_sway_tween.tween_property(gun_mesh, "position", base + Vector3(0, 0.005, 0), STEP)
 			gun_sway_tween.parallel().tween_property(gun_mesh, "rotation", base_rot, STEP)
+
+func _try_grab() -> void:
+	var from := camera_3d.global_position
+	var to := from - camera_3d.global_basis.z * grab_range
+	var query := PhysicsRayQueryParameters3D.create(from, to)
+	query.exclude = [get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return
+	var body = hit.collider
+	if body is RigidBody3D and body.is_in_group("grabbable") and body.mass <= max_grab_mass:
+		_grab(body)
+
+func _grab(body: RigidBody3D) -> void:
+	held_body = body
+	held_saved_layer = body.collision_layer
+	held_saved_mask = body.collision_mask
+	held_saved_freeze = body.freeze
+	held_saved_freeze_mode = body.freeze_mode
+	# dont crap yourself
+	body.collision_layer = 0
+	body.collision_mask = 0
+	body.freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
+	body.freeze = true
+	held_local = global_transform.affine_inverse() * body.global_transform
+	held_velocity = body.linear_velocity
+	hold_spring_shape.radius = minf(_bounding_radius(body), max_hold_radius)
+	if body.has_signal("held"):
+		body.held.emit()
+
+func _drop(throw := false) -> void:
+	var body := held_body
+	held_body = null
+	hold_spring_shape.radius = hold_spring_default_radius
+	if not is_instance_valid(body):
+		return
+	body.collision_layer = held_saved_layer
+	body.collision_mask = held_saved_mask
+	body.freeze_mode = held_saved_freeze_mode
+	body.freeze = held_saved_freeze
+	var release_velocity := velocity + (held_velocity - velocity).limit_length(max_drop_speed)
+	if throw:
+		release_velocity += -camera_3d.global_basis.z * throw_speed
+		if body.has_signal("thrown"):
+			body.thrown.emit()
+	body.linear_velocity = release_velocity
+	body.angular_velocity = Vector3.ZERO
+	body.sleeping = false
+
+func _update_held(delta: float) -> void:
+	if held_body == null:
+		return
+	if not is_instance_valid(held_body) or not held_body.is_inside_tree():
+		# Freed or removed out from under us (level swap, incinerator...)
+		held_body = null
+		hold_spring_shape.radius = hold_spring_default_radius
+		return
+	# Keep the rotation the object had relative to the player's facing when picked up
+	var local_target := Transform3D(held_local.basis, to_local(hold_point.global_position))
+	var weight := 1.0 - exp(-hold_follow_speed * delta)
+	held_local = held_local.interpolate_with(local_target, weight)
+	var new_transform := global_transform * held_local
+	held_velocity = (new_transform.origin - held_body.global_position) / delta
+	held_body.global_transform = new_transform
+
+# Furthest any of the body's collision shapes reach from its origin, used to size the spring's cast
+func _bounding_radius(body: RigidBody3D) -> float:
+	var radius := 0.0
+	for child in body.get_children():
+		if child is CollisionShape3D and child.shape:
+			var shape_aabb: AABB = child.transform * child.shape.get_debug_mesh().get_aabb()
+			for i in 8:
+				radius = maxf(radius, shape_aabb.get_endpoint(i).length())
+	var body_scale := body.global_basis.get_scale()
+	return radius * maxf(body_scale.x, maxf(body_scale.y, body_scale.z))

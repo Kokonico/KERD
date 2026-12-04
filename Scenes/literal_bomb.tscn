@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://b2mux7vpcax7s"]
+
+[ext_resource type="Shader" uid="uid://koq8dqriyux0" path="res://Shaders/literal_explosion.gdshader" id="1_glnui"]
+[ext_resource type="Script" uid="uid://ctkenekff7buq" path="res://Scripts/literal_bomb.gd" id="1_huti7"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xavpu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xavpu"]
+render_priority = 0
+shader = ExtResource("1_glnui")
+shader_parameter/progress = 0.0
+shader_parameter/size = 3.0000001392401203
+shader_parameter/lumpiness = 0.45
+shader_parameter/noise_scale = 1.8
+shader_parameter/churn = 1.0
+shader_parameter/seed = 0.0
+shader_parameter/color_core = Color(1, 0.85, 0.5, 1)
+shader_parameter/color_flame = Color(1, 0.45, 0.05, 1)
+shader_parameter/color_ember = Color(0.6, 0.08, 0.02, 1)
+shader_parameter/color_smoke = Color(0.07, 0.065, 0.06, 1)
+shader_parameter/emission = 1.9
+
+[sub_resource type="SphereMesh" id="SphereMesh_xavpu"]
+material = SubResource("ShaderMaterial_xavpu")
+radius = 2.0
+height = 4.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_7xfyc"]
+
+[node name="literal_bomb" type="RigidBody3D" unique_id=2127606555]
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_huti7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2068471972]
+shape = SubResource("SphereShape3D_xavpu")
+
+[node name="bobm" type="MeshInstance3D" parent="." unique_id=359777947]
+mesh = SubResource("SphereMesh_xavpu")
+
+[node name="you_gonna_die" type="OmniLight3D" parent="." unique_id=296506425]
+light_color = Color(1, 0, 0, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=243594158]
+mesh = SubResource("SphereMesh_7xfyc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

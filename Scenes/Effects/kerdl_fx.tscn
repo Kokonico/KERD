@@ -1,0 +1,284 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Effects/kerdl_fx.gd" id="1_script"]
+[ext_resource type="Shader" path="res://Shaders/tractor_beam.gdshader" id="2_beam"]
+
+[sub_resource type="Gradient" id="Gradient_puff"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_puff"]
+gradient = SubResource("Gradient_puff")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glow"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_puff")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_streak"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_smoke"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_puff")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+disable_receive_shadows = true
+
+[sub_resource type="Gradient" id="Gradient_flash"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(3, 8, 3.5, 1, 1, 4, 1.4, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_flash"]
+gradient = SubResource("Gradient_flash")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_flash"]
+gravity = Vector3(0, 0, 0)
+angle_min = -180.0
+angle_max = 180.0
+scale_min = 0.6
+scale_max = 1.0
+color_ramp = SubResource("GradientTexture1D_flash")
+
+[sub_resource type="QuadMesh" id="QuadMesh_flash"]
+material = SubResource("StandardMaterial3D_glow")
+size = Vector2(0.3, 0.3)
+
+[sub_resource type="Gradient" id="Gradient_sparks"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(4, 8, 4, 1, 1.2, 5, 1.6, 1, 0.3, 1.5, 0.4, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sparks"]
+gradient = SubResource("Gradient_sparks")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sparks"]
+direction = Vector3(0, 0, -1)
+spread = 24.0
+initial_velocity_min = 5.0
+initial_velocity_max = 13.0
+gravity = Vector3(0, -9, 0)
+damping_min = 3.0
+damping_max = 6.0
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_sparks")
+
+[sub_resource type="QuadMesh" id="QuadMesh_spark"]
+material = SubResource("StandardMaterial3D_streak")
+size = Vector2(0.012, 0.14)
+
+[sub_resource type="Gradient" id="Gradient_smoke"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(0.6, 0.75, 0.6, 0, 0.55, 0.65, 0.55, 0.22, 0.5, 0.5, 0.5, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_smoke"]
+gradient = SubResource("Gradient_smoke")
+
+[sub_resource type="Curve" id="Curve_grow"]
+_data = [Vector2(0, 0.4), 0.0, 1.2, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_grow"]
+curve = SubResource("Curve_grow")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_smoke"]
+direction = Vector3(0, 0, -1)
+spread = 30.0
+initial_velocity_min = 0.3
+initial_velocity_max = 0.9
+angle_min = -180.0
+angle_max = 180.0
+gravity = Vector3(0, 0.6, 0)
+damping_min = 0.5
+damping_max = 1.0
+scale_min = 0.8
+scale_max = 1.3
+scale_curve = SubResource("CurveTexture_grow")
+color_ramp = SubResource("GradientTexture1D_smoke")
+
+[sub_resource type="QuadMesh" id="QuadMesh_smoke"]
+material = SubResource("StandardMaterial3D_smoke")
+size = Vector2(0.22, 0.22)
+
+[sub_resource type="Gradient" id="Gradient_motes"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(0.4, 2.2, 0.6, 0, 0.45, 2.4, 0.65, 1, 0.3, 1.8, 0.5, 0.7, 0.2, 1, 0.3, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_motes"]
+gradient = SubResource("Gradient_motes")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_motes"]
+emission_shape = 1
+emission_sphere_radius = 0.05
+spread = 180.0
+initial_velocity_min = 0.02
+initial_velocity_max = 0.08
+gravity = Vector3(0, 0.02, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_motes")
+
+[sub_resource type="QuadMesh" id="QuadMesh_mote"]
+material = SubResource("StandardMaterial3D_glow")
+size = Vector2(0.018, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ring"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(1.5, 5, 1.8, 1)
+disable_receive_shadows = true
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring"]
+inner_radius = 0.07
+outer_radius = 0.09
+rings = 24
+ring_segments = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_beam"]
+render_priority = 0
+shader = ExtResource("2_beam")
+shader_parameter/intensity = 1.0
+shader_parameter/length = 2.5
+shader_parameter/color = Color(0.35, 1, 0.42, 1)
+shader_parameter/energy = 4.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_beam"]
+top_radius = 0.045
+bottom_radius = 0.045
+height = 1.0
+radial_segments = 10
+rings = 16
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_beam_motes"]
+emission_shape = 3
+emission_box_extents = Vector3(0.03, 1, 0.03)
+direction = Vector3(0, 1, 0)
+spread = 4.0
+initial_velocity_min = 3.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.4
+color_ramp = SubResource("GradientTexture1D_motes")
+
+[sub_resource type="QuadMesh" id="QuadMesh_beam_mote"]
+material = SubResource("StandardMaterial3D_glow")
+size = Vector2(0.035, 0.035)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_swirl"]
+emission_shape = 2
+emission_sphere_radius = 1.3
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -9.0
+radial_accel_max = -6.0
+tangential_accel_min = 4.0
+tangential_accel_max = 6.0
+scale_min = 0.8
+scale_max = 1.5
+color_ramp = SubResource("GradientTexture1D_motes")
+
+[sub_resource type="QuadMesh" id="QuadMesh_swirl"]
+material = SubResource("StandardMaterial3D_glow")
+size = Vector2(0.08, 0.08)
+
+[node name="KerdlFX" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="FlashLight" type="OmniLight3D" parent="."]
+light_color = Color(0.45, 1, 0.5, 1)
+light_energy = 0.0
+omni_range = 3.5
+
+[node name="FlashBurst" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 4
+lifetime = 0.08
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_flash")
+draw_pass_1 = SubResource("QuadMesh_flash")
+
+[node name="Sparks" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 22
+lifetime = 0.32
+one_shot = true
+explosiveness = 0.95
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_sparks")
+draw_pass_1 = SubResource("QuadMesh_spark")
+
+[node name="Smoke" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 6
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.9
+process_material = SubResource("ParticleProcessMaterial_smoke")
+draw_pass_1 = SubResource("QuadMesh_smoke")
+
+[node name="Motes" type="GPUParticles3D" parent="."]
+amount = 8
+lifetime = 1.2
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_motes")
+draw_pass_1 = SubResource("QuadMesh_mote")
+
+[node name="MuzzleRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.02)
+visible = false
+cast_shadow = 0
+mesh = SubResource("TorusMesh_ring")
+material_override = SubResource("StandardMaterial3D_ring")
+
+[node name="Beam" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_beam")
+material_override = SubResource("ShaderMaterial_beam")
+
+[node name="BeamMotes" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 30
+lifetime = 0.4
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_beam_motes")
+draw_pass_1 = SubResource("QuadMesh_beam_mote")
+
+[node name="HoldSwirl" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 44
+lifetime = 0.45
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_swirl")
+draw_pass_1 = SubResource("QuadMesh_swirl")
+
+[node name="HoldLight" type="OmniLight3D" parent="."]
+light_color = Color(0.45, 1, 0.5, 1)
+light_energy = 1.4
+omni_range = 3.0

@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Materials/surface_metal_moving.tres" id="1_panel"]
+[ext_resource type="Material" path="res://Materials/trim_dark.tres" id="2_trim"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_panel"]
+material = ExtResource("1_panel")
+size = Vector3(2.3549999, 70, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rib"]
+material = ExtResource("2_trim")
+size = Vector3(2.3078999, 0.6, 0.3)
+
+[node name="ShieldPanel" type="MeshInstance3D"]
+mesh = SubResource("BoxMesh_panel")
+
+[node name="Rib01" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -31.818182, 0.42)
+mesh = SubResource("BoxMesh_rib")
+
+[node name="Rib02" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -25.454545, 0.42)
+mesh = SubResource("BoxMesh_rib")
+
+[node name="Rib03" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -19.090909, 0.42)
+mesh = SubResource("BoxMesh_rib")
+
+[node name="Rib04" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.727273, 0.42)
+mesh = SubResource("BoxMesh_rib")
+
+[node name="Rib05" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.3636364, 0.42)
+mesh = SubResource("BoxMesh_rib")
+
+[node name="Rib06" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.42)
+mesh = SubResource("BoxMesh_rib")
+
+[node name="Rib07" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.3636364, 0.42)
+mesh = SubResource("BoxMesh_rib")
+
+[node name="Rib08" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.727273, 0.42)
+mesh = SubResource("BoxMesh_rib")
+
+[node name="Rib09" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19.090909, 0.42)
+mesh = SubResource("BoxMesh_rib")
+
+[node name="Rib10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.454545, 0.42)
+mesh = SubResource("BoxMesh_rib")
+
+[node name="Rib11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.818182, 0.42)
+mesh = SubResource("BoxMesh_rib")

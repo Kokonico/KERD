@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bfslxlfum6fc4"]
+
+[ext_resource type="Script" uid="uid://b1qkujw5e6d1n" path="res://Scripts/UI/credits.gd" id="1_credits"]
+
+[node name="Credits" type="CanvasLayer" unique_id=5191758]
+process_mode = 3
+layer = 110
+script = ExtResource("1_credits")
+
+[node name="Background" type="ColorRect" parent="." unique_id=721649635]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.97, 0.97, 0.96, 1)
+
+[node name="Scroller" type="VBoxContainer" parent="." unique_id=463928139]
+custom_minimum_size = Vector2(700, 0)
+offset_right = 700.0
+offset_bottom = 400.0

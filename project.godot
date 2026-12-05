@@ -17,8 +17,10 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Levels="*res://Scripts/levels.gd"
 Settings="*res://Scripts/settings.gd"
+Audio="*res://Scripts/Audio/audio.gd"
+Announcer="*res://Scripts/announcer.gd"
+Levels="*res://Scripts/levels.gd"
 
 [display]
 
@@ -27,8 +29,14 @@ window/stretch/aspect="expand"
 
 [global_group]
 
-KERDable=""
+KERDable="Bodies KERDs stick to when shot"
 grabbable="RigidBody3Ds the player can pick up and carry"
+button_presser="Bodies that hold floor buttons down"
+fizzleable="Things fizzlers and goo dissolve (have a fizzle() method)"
+
+[gui]
+
+theme/custom="res://UI/theme.tres"
 
 [input]
 
@@ -72,6 +80,14 @@ grab={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":69,"key_label":0,"unicode":101,"location":0,"echo":false,"script":null)
 ]
 }
+
+[layer_names]
+
+3d_physics/layer_1="World"
+3d_physics/layer_2="KERD Shots"
+3d_physics/layer_3="Player"
+3d_physics/layer_4="Props"
+3d_physics/layer_5="KERD Blockers"
 
 [physics]
 

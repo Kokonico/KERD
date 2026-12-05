@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Effects/master_explosion.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://Scenes/Effects/explosion.tscn" id="2_explosion"]
+[ext_resource type="Shader" path="res://Shaders/shockwave.gdshader" id="3_shockwave"]
+[ext_resource type="Shader" path="res://Shaders/pressure_wave.gdshader" id="4_wave"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_white"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(6, 5.5, 4.8, 1)
+disable_receive_shadows = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_white"]
+material = SubResource("StandardMaterial3D_white")
+radial_segments = 32
+rings = 16
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shockwave"]
+render_priority = 0
+shader = ExtResource("3_shockwave")
+shader_parameter/progress = 0.0
+shader_parameter/color = Color(1, 0.7, 0.4, 1)
+shader_parameter/energy = 5.0
+shader_parameter/thickness = 0.08
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_shockwave"]
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wave"]
+render_priority = 0
+shader = ExtResource("4_wave")
+shader_parameter/intensity = 1.0
+shader_parameter/color = Color(1, 0.8, 0.55, 1)
+shader_parameter/energy = 4.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_wave"]
+radial_segments = 48
+rings = 24
+
+[node name="MasterExplosion" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Fireball" parent="." instance=ExtResource("2_explosion")]
+size = 19.0
+duration = 3.5
+light_energy = 0.0
+sound = &""
+shake = 1.0
+shake_range = 400.0
+
+[node name="Column" type="Node3D" parent="."]
+
+[node name="Up1" parent="Column" instance=ExtResource("2_explosion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16, 0)
+size = 13.0
+duration = 3.0
+light_energy = 20.0
+sound = &"core_burst"
+shake = 0.0
+
+[node name="Down1" parent="Column" instance=ExtResource("2_explosion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -16, 0)
+size = 13.0
+duration = 3.0
+light_energy = 20.0
+sound = &""
+shake = 0.0
+
+[node name="Up2" parent="Column" instance=ExtResource("2_explosion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32, 0)
+size = 12.0
+duration = 3.0
+light_energy = 20.0
+sound = &""
+shake = 0.0
+
+[node name="Down2" parent="Column" instance=ExtResource("2_explosion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -32, 0)
+size = 12.0
+duration = 3.0
+light_energy = 20.0
+sound = &"core_burst"
+shake = 0.0
+
+[node name="Up3" parent="Column" instance=ExtResource("2_explosion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 48, 0)
+size = 11.0
+duration = 3.0
+light_energy = 20.0
+sound = &""
+shake = 0.0
+
+[node name="Down3" parent="Column" instance=ExtResource("2_explosion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -48, 0)
+size = 11.0
+duration = 3.0
+light_energy = 20.0
+sound = &""
+shake = 0.0
+
+[node name="Flash" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.92, 0.8, 1)
+light_energy = 0.0
+omni_range = 260.0
+omni_attenuation = 0.8
+
+[node name="WhiteCore" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_white")
+
+[node name="Shockwave" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_shockwave")
+material_override = SubResource("ShaderMaterial_shockwave")
+
+[node name="PressureWave" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_wave")
+material_override = SubResource("ShaderMaterial_wave")

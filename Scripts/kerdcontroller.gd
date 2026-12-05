@@ -1,71 +1,121 @@
+class_name KerdController
 extends CharacterBody3D
+
+signal kerdl_obtained
+signal health_changed(health: float, max_health: float)
+
 @onready var camera_3d: Camera3D = $Pivot/Camera3D
 @onready var pivot: Node3D = $Pivot
 @onready var view_model: Node3D = $ViewModel
 @onready var gun: Node3D = $ViewModel/Gun
-
-@onready var gun_mesh: Node3D = $"ViewModel/Gun/KERD KERDL"
+@onready var kerdl_animation: AnimationPlayer = get_node_or_null("ViewModel/Gun/KERDL V2 DEMO/AnimationPlayer")
 @onready var shooting_everywhere: GPUParticles3D = $ViewModel/Gun/ShootingEverywhere
-
 @onready var hold_spring: SpringArm3D = $ViewModel/Gun/HoldSpring
 @onready var hold_point: Node3D = $ViewModel/Gun/HoldSpring/HoldPoint
+@onready var hud: PlayerHud = $HUD
+@onready var kerdl_fx: Node3D = get_node_or_null("ViewModel/Gun/KerdlFX")
 
-@export var speed := 10.0
-@export var jump_velocity := 4.5
-
-@export var air_accel := 20.0
-
+@export var speed := 12.0
+@export var air_speed := 20.0
+@export var jump_velocity := 9.0
+@export var air_accel := 40.0
+@export var gravity_scale := 2.0
 @export var mouse_sensitivity := 0.003
+@export var has_kerdl := true
+
+@export_group("Health")
+@export var max_health := 100.0
+@export var regen_delay := 3.0
+@export var regen_rate := 35.0
+@export_group("")
+var health := 100.0
+var invulnerable := false
+var _since_hurt := 99.0
 
 const FLYING_KERD = preload("uid://dws2ata5x1mbo")
 const AIR_MUSIC = preload("res://Audio/Music/MovingFast.wav")
 
-@onready var audio_stream_player_3d: AudioStreamPlayer3D = $AudioStreamPlayer3D
-
-
 const gun_weight := 15.0
 
-# Ignore the floor briefly after a KERD launch, otherwise angled KERDs count as floor and ground friction eats the launch
+# ignore the floor for a sec after a launch, or angled kerds count as floor and friction eats it
 const LAUNCH_GRACE_TIME := 0.15
 var launch_grace := 0.0
 
-var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+const COYOTE_TIME := 0.12
+const JUMP_BUFFER_TIME := 0.14
+var coyote_timer := 0.0
+var jump_buffer := 0.0
 
-var gun_backwards_movement_tween: Tween
-var gun_forwards_movement_tween: Tween
+const SHOOT_COOLDOWN := 0.22
+var shoot_cooldown := 0.0
+const AIM_RANGE := 250.0
 
-var gun_rotate_up_movement_tween: Tween
-var gun_rotate_down_movement_tween: Tween
+const FOOTSTEP_DISTANCE := 3.3
+var footstep_travel := 0.0
 
-enum SwayState { NONE, IDLE, WALKING }
-const WALK_BOB_SPEED_THRESHOLD := 1.0
-var gun_sway_state := SwayState.NONE
-var gun_sway_tween: Tween
-var gun_mesh_base_position: Vector3
-var gun_mesh_base_rotation: Vector3
+const FOV_SPEED_SCALE := 0.25
+const FOV_MAX_BONUS := 28.0
+const FOV_SMOOTHING := 6.0
+const PIVOT_HEIGHT := 0.6
+var land_dip := 0.0
+var land_dip_velocity := 0.0
+var shake_trauma := 0.0
+var shake_time := 0.0
+var was_on_floor := true
+var fall_speed := 0.0
+
+var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity") * gravity_scale
+
+const ANIM_FIRE := &"ArmatureAction"
+const ANIM_OPEN := &"ArmatureAction_001"
+const ANIM_CLOSE := &"ArmatureAction_002"
+const ANIM_BLEND := 0.08
+const RECOIL_STIFFNESS := 260.0
+const RECOIL_DAMPING := 22.0
+const WALK_BOB_SPEED_THRESHOLD := 2.0
+var recoil_pos := Vector3.ZERO
+var recoil_pos_velocity := Vector3.ZERO
+var recoil_rot := Vector3.ZERO
+var recoil_rot_velocity := Vector3.ZERO
+var bob_phase := 0.0
+var bob_weight := 0.0
+var air_lift := 0.0
+var carry_amount := 0.0
+var view_time := 0.0
+var equip_amount := 0.0
+var equip_tween: Tween
 
 const DEATH_FADE_OUT_TIME := 0.25
-const DEATH_HOLD_TIME := 0.3
+const DEATH_HOLD_TIME := 0.35
 const DEATH_FADE_IN_TIME := 0.5
 var death_fade: ColorRect
 var dying := false
+var controls_enabled := true
 
-# Music plays at full volume while airborne after a KERD launch, fading out on landing
-const AIR_MUSIC_GAIN := 4.0 # About +12 dB; the track is mastered quietly (peaks around -16 dB)
-const AIR_MUSIC_FADE_IN_SPEED := 6.0 # Linear volume per second
+# music goes full blast while you're flying, fades out when you land
+const AIR_MUSIC_GAIN := 1.4 # ~+3 dB. was +12 and it buried the announcer
+const AIR_MUSIC_FADE_IN_SPEED := 6.0 # per second
 const AIR_MUSIC_FADE_OUT_SPEED := 1.5
 var air_music: AudioStreamPlayer
 var air_music_volume := 0.0
 var kerd_launched := false
 
+const WIND_START_SPEED := 26.0
+const WIND_FULL_SPEED := 75.0
+var wind: AudioStreamPlayer
+
 # Source grab
 @export_group("Grabbing")
-@export var grab_range := 3.0
+@export var grab_range := 3.5
 @export var max_grab_mass := 50.0
 @export var hold_follow_speed := 15.0
 @export var throw_speed := 20.0
 @export var max_drop_speed := 12.0
 @export var max_hold_radius := 0.75
+@export var catch_range := 6.0
+@export var catch_angle := 40.0
+const CATCH_BUFFER_TIME := 0.3
+var catch_buffer := 0.0
 var held_body: RigidBody3D
 
 var held_local: Transform3D
@@ -78,10 +128,11 @@ var hold_spring_shape: SphereShape3D
 var hold_spring_default_radius := 0.0
 
 func _ready() -> void:
+	add_to_group("player")
+	health = max_health
+	gravity = ProjectSettings.get_setting("physics/3d/default_gravity") * gravity_scale
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	gun_mesh_base_position = gun_mesh.position
-	gun_mesh_base_rotation = gun_mesh.rotation
-	_set_gun_sway(SwayState.IDLE)
+	set_has_kerdl(has_kerdl)
 
 	hold_spring.add_excluded_object(get_rid())
 	hold_spring_shape = hold_spring.shape.duplicate()
@@ -102,65 +153,78 @@ func _ready() -> void:
 	air_music.stream = AIR_MUSIC
 	air_music.bus = &"Music"
 	air_music.volume_linear = 0.0
-	# Keep it running silently so the song carries on between flights
+	# keep it going silently so the song carries on between flights
 	air_music.finished.connect(air_music.play)
 	add_child(air_music)
 	air_music.play()
 
+	wind = Audio.play_loop(&"wind", null, -80.0)
+	camera_3d.fov = Settings.field_of_view
+
+func _exit_tree() -> void:
+	if is_instance_valid(wind):
+		wind.queue_free()
+
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("DispenseKERD"):
-		# Shooting while carrying something throws it instead
-		if is_instance_valid(held_body):
-			_drop(true)
-			_shoot_anim()
-			return
-		audio_stream_player_3d.play()
-		_shoot_anim()
-		shooting_everywhere.restart()
-		var my_flying_kerd: RigidBody3D = FLYING_KERD.instantiate()
-		# Cleared by Game when the level swaps
-		my_flying_kerd.add_to_group("player_kerds")
-		get_tree().current_scene.add_child(my_flying_kerd)
-		my_flying_kerd.global_position = pivot.global_position
-		my_flying_kerd.position += 0.5 * -pivot.global_basis.z
-		my_flying_kerd.global_rotation = pivot.global_rotation
-		my_flying_kerd.apply_impulse((velocity + -pivot.global_basis.z * 50), Vector3.ZERO)
+	if not event.is_action_pressed("DispenseKERD") or not controls_enabled or dying:
+		return
+	# shooting while holding something throws it
+	if is_instance_valid(held_body):
+		_drop(true)
+		_kick(0.6)
+		return
+	if not has_kerdl or shoot_cooldown > 0.0:
+		return
+	shoot_cooldown = SHOOT_COOLDOWN
+	_shoot()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
-		view_model.rotate_y(event.relative.x * mouse_sensitivity)
-		rotate_y(-event.relative.x * mouse_sensitivity)
-		pivot.rotate_x(-event.relative.y * mouse_sensitivity)
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var sensitivity := mouse_sensitivity * Settings.mouse_sensitivity
+		view_model.rotate_y(event.relative.x * sensitivity)
+		rotate_y(-event.relative.x * sensitivity)
+		pivot.rotate_x(-event.relative.y * sensitivity)
 		pivot.rotation.x = clamp(pivot.rotation.x, deg_to_rad(-89), deg_to_rad(89))
-		
-	# Free the cursor for testing
-	if event.is_action_pressed("escape"):
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		else:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not get_tree().paused:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _process(delta: float) -> void:
-	camera_3d.fov = min((90 + velocity.length() *.4), 179)
-	
+	var speed_bonus := minf(maxf(velocity.length() - air_speed, 0.0) * FOV_SPEED_SCALE, FOV_MAX_BONUS)
+	camera_3d.fov = lerpf(camera_3d.fov, Settings.field_of_view + speed_bonus, 1.0 - exp(-FOV_SMOOTHING * delta))
+
 	view_model.global_rotation.x = lerp_angle(view_model.global_rotation.x, camera_3d.global_rotation.x, delta * gun_weight)
 	view_model.global_rotation.y = lerp_angle(view_model.global_rotation.y, camera_3d.global_rotation.y, delta * gun_weight)
-	
+
+	_wobble_camera(delta)
+	_bob_gun(delta)
+	_whoosh()
+	_poke_hud()
 
 func _physics_process(delta: float) -> void:
 	launch_grace = maxf(launch_grace - delta, 0.0)
+	shoot_cooldown = maxf(shoot_cooldown - delta, 0.0)
 	var grounded := is_on_floor() and launch_grace <= 0.0
+	coyote_timer = COYOTE_TIME if grounded else maxf(coyote_timer - delta, 0.0)
+	jump_buffer = maxf(jump_buffer - delta, 0.0)
+	if controls_enabled and not dying and Input.is_action_just_pressed("jump"):
+		jump_buffer = JUMP_BUFFER_TIME
 
 	# Gravity
 	if not grounded:
 		velocity.y -= gravity * delta
 
 	# Jump
-	if Input.is_action_just_pressed("jump") and grounded:
+	if jump_buffer > 0.0 and coyote_timer > 0.0 and launch_grace <= 0.0:
 		velocity.y = jump_velocity
+		jump_buffer = 0.0
+		coyote_timer = 0.0
+		grounded = false
+		Audio.play(&"jump")
 
-	# Direction relative to where we're facing
-	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	# relative to where we're looking
+	var input_dir := Vector2.ZERO
+	if controls_enabled and not dying:
+		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 
 	if grounded:
@@ -174,28 +238,201 @@ func _physics_process(delta: float) -> void:
 		_air_strafe(direction, delta)
 		_funnel_toward_kerds(delta)
 
+	if velocity.y < 0.0:
+		fall_speed = maxf(fall_speed, -velocity.y)
+
 	var pre_move_velocity := velocity
 	move_and_slide()
-	_bounce_off_kerds(pre_move_velocity)
+	var bounced := _bounce_off_kerds(pre_move_velocity)
 
-	pre_move_velocity = velocity
-	move_and_slide()
-	_bounce_off_kerds(pre_move_velocity)
-
+	_check_landing(bounced)
+	_stomp(delta)
 	_update_air_music(delta)
 
-	if Input.is_action_just_pressed("grab"):
+	if controls_enabled and not dying and Input.is_action_just_pressed("grab"):
 		if is_instance_valid(held_body):
 			_drop()
 		else:
-			_try_grab()
+			_use_thing()
+	catch_buffer = maxf(catch_buffer - delta, 0.0)
+	if catch_buffer > 0.0 and not is_instance_valid(held_body):
+		var catchable := _catchable_bomb()
+		if catchable:
+			catch_buffer = 0.0
+			_grab(catchable)
 	_update_held(delta)
+	_heal_up(delta)
 
-	var walking := grounded and Vector2(velocity.x, velocity.z).length() > WALK_BOB_SPEED_THRESHOLD
-	_set_gun_sway(SwayState.WALKING if walking else SwayState.IDLE)
+func set_has_kerdl(value: bool) -> void:
+	has_kerdl = value
+	if is_node_ready():
+		view_model.visible = value
+
+func give_kerdl() -> void:
+	if has_kerdl:
+		return
+	set_has_kerdl(true)
+	Audio.play(&"kerdl_pickup")
+	equip_amount = 1.0
+	if equip_tween and equip_tween.is_valid():
+		equip_tween.kill()
+	equip_tween = create_tween()
+	equip_tween.tween_property(self, "equip_amount", 0.0, 0.85).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUINT)
+	equip_tween.tween_callback(_kerdl_anim.bind(ANIM_OPEN))
+	equip_tween.tween_interval(0.55)
+	equip_tween.tween_callback(_kerdl_anim.bind(ANIM_CLOSE))
+	kerdl_obtained.emit()
+
+func _shoot() -> void:
+	Audio.play(&"kerdl_shoot")
+	_kick(1.0)
+	_kerdl_anim(ANIM_FIRE)
+	shooting_everywhere.restart()
+	if kerdl_fx:
+		kerdl_fx.pew()
+	var flying_kerd: FlyingKerd = FLYING_KERD.instantiate()
+	# game clears this on level swap
+	flying_kerd.add_to_group("player_kerds")
+	get_tree().current_scene.add_child(flying_kerd)
+	var aim := -camera_3d.global_basis.z
+	var target := _aim_point()
+	var muzzle := shooting_everywhere.global_position
+	var start := camera_3d.global_position + aim * 0.4
+	flying_kerd.launch(start, muzzle, (target - start).normalized(), velocity.dot(aim), [get_rid()])
+
+func _aim_point() -> Vector3:
+	var hit := _aim_ray(AIM_RANGE)
+	if hit.is_empty():
+		return camera_3d.global_position - camera_3d.global_basis.z * AIM_RANGE
+	return hit.position
+
+func _aim_ray(distance: float, mask := FlyingKerd.HIT_MASK) -> Dictionary:
+	var from := camera_3d.global_position
+	var query := PhysicsRayQueryParameters3D.create(from, from - camera_3d.global_basis.z * distance, mask)
+	query.exclude = [get_rid()]
+	query.collide_with_areas = true
+	return get_world_3d().direct_space_state.intersect_ray(query)
+
+func shake(amount: float) -> void:
+	shake_trauma = clampf(shake_trauma + amount, 0.0, 1.0)
+
+func _wobble_camera(delta: float) -> void:
+	land_dip_velocity += (-land_dip * 180.0 - land_dip_velocity * 18.0) * delta
+	land_dip += land_dip_velocity * delta
+	pivot.position.y = PIVOT_HEIGHT + land_dip
+
+	shake_time += delta
+	shake_trauma = maxf(shake_trauma - delta * 1.4, 0.0)
+	var amount := shake_trauma * shake_trauma
+	camera_3d.h_offset = amount * 0.12 * sin(shake_time * 51.0)
+	camera_3d.v_offset = amount * 0.12 * sin(shake_time * 43.0 + 1.3)
+	camera_3d.rotation.z = amount * 0.05 * sin(shake_time * 37.0 + 2.1)
+
+func _check_landing(bounced: bool) -> void:
+	var on_floor := is_on_floor()
+	if on_floor and not was_on_floor and not bounced:
+		var impact := fall_speed
+		if impact > 26.0:
+			Audio.play(&"land_hard")
+			shake(clampf(impact / 120.0, 0.15, 0.5))
+		elif impact > 6.0:
+			Audio.play(&"land_soft", linear_to_db(clampf(impact / 20.0, 0.3, 1.0)))
+		land_dip_velocity -= clampf(impact * 0.08, 0.0, 3.2)
+		footstep_travel = 0.0
+	if on_floor or bounced:
+		fall_speed = 0.0
+	was_on_floor = on_floor
+
+func _stomp(delta: float) -> void:
+	if not is_on_floor():
+		return
+	var ground_speed := Vector2(velocity.x, velocity.z).length()
+	if ground_speed < WALK_BOB_SPEED_THRESHOLD:
+		footstep_travel = FOOTSTEP_DISTANCE * 0.6
+		return
+	footstep_travel += ground_speed * delta
+	if footstep_travel >= FOOTSTEP_DISTANCE:
+		footstep_travel = 0.0
+		Audio.play(&"footstep")
+
+func _whoosh() -> void:
+	if not is_instance_valid(wind):
+		return
+	var t := clampf((velocity.length() - WIND_START_SPEED) / (WIND_FULL_SPEED - WIND_START_SPEED), 0.0, 1.0)
+	var target := t * t
+	wind.volume_linear = lerpf(wind.volume_linear, target, 0.15)
+
+func _poke_hud() -> void:
+	if not hud:
+		return
+	hud.has_kerdl = has_kerdl
+	var placeable := false
+	if has_kerdl and controls_enabled:
+		var hit := _aim_ray(AIM_RANGE)
+		placeable = not hit.is_empty() and FlyingKerd.sticks_to(hit.collider)
+	hud.placeable = placeable
+
+	var prompt := ""
+	if controls_enabled and not dying:
+		if is_instance_valid(held_body):
+			prompt = "Drop" if not has_kerdl else "Drop      [Click] Throw"
+		else:
+			var target := _what_am_i_looking_at()
+			if target is RigidBody3D:
+				prompt = "Catch" if target.has_method("is_lobbed") and target.is_lobbed() else "Pick up"
+			elif target:
+				prompt = target.get("interact_prompt") if target.get("interact_prompt") else "Use"
+			elif _catchable_bomb():
+				prompt = "Catch"
+	hud.set_prompt(prompt)
+	hud.health = health / max_health
+	var fuse := -1.0
+	if is_instance_valid(held_body) and held_body.has_method("fuse_left"):
+		fuse = held_body.fuse_left()
+	hud.fuse = fuse
+
+func die(respawn: Transform3D) -> void:
+	if dying:
+		return
+	dying = true
+	Audio.play(&"death")
+	shake(0.35)
+	if is_instance_valid(held_body):
+		_drop()
+	var fade := create_tween()
+	fade.tween_property(death_fade, "modulate:a", 1.0, DEATH_FADE_OUT_TIME)
+	fade.tween_callback(func() -> void:
+		teleport(respawn)
+		health = max_health
+		_since_hurt = 99.0
+		health_changed.emit(health, max_health))
+	fade.tween_interval(DEATH_HOLD_TIME)
+	fade.tween_callback(func() -> void:
+		dying = false
+		Audio.play(&"respawn"))
+	fade.tween_property(death_fade, "modulate:a", 0.0, DEATH_FADE_IN_TIME)
+
+func teleport(to: Transform3D) -> void:
+	var forward := -to.basis.z
+	forward.y = 0.0
+	global_position = to.origin
+	if forward.length_squared() > 0.001:
+		global_basis = Basis.looking_at(forward.normalized(), Vector3.UP)
+	pivot.rotation.x = 0.0
+	view_model.global_rotation = camera_3d.global_rotation
+	velocity = Vector3.ZERO
+	fall_speed = 0.0
+	kerd_launched = false
+	reset_physics_interpolation()
+
+func fade_to(alpha: float, duration: float, color := Color.BLACK) -> Tween:
+	death_fade.color = color
+	var fade := create_tween()
+	fade.tween_property(death_fade, "modulate:a", alpha, duration)
+	return fade
 
 func _update_air_music(delta: float) -> void:
-	# Checked after the bounce so a fresh launch isn't cancelled by this frame's floor contact
+	# after the bounce, so a fresh launch doesn't get cancelled by this frame's floor
 	if is_on_floor() and launch_grace <= 0.0:
 		kerd_launched = false
 
@@ -204,37 +441,27 @@ func _update_air_music(delta: float) -> void:
 	air_music_volume = move_toward(air_music_volume, target, fade_speed * delta)
 	air_music.volume_linear = air_music_volume * AIR_MUSIC_GAIN
 
-# Fades to black, moves the player to respawn_position while hidden, then fades back in
-func die(respawn_position: Vector3) -> void:
-	if dying:
-		return
-	dying = true
-	var fade := create_tween()
-	fade.tween_property(death_fade, "modulate:a", 1.0, DEATH_FADE_OUT_TIME)
-	fade.tween_interval(DEATH_HOLD_TIME)
-	fade.tween_callback(func():
-		global_position = respawn_position
-		velocity = Vector3.ZERO
-		dying = false)
-	fade.tween_property(death_fade, "modulate:a", 0.0, DEATH_FADE_IN_TIME)
-
 # Quake strafing
 func _air_strafe(direction: Vector3, delta: float) -> void:
 	if direction == Vector3.ZERO:
 		return
 	var current_speed := Vector3(velocity.x, 0.0, velocity.z).dot(direction)
-	var add_speed := clampf(speed - current_speed, 0.0, air_accel * delta)
+	var add_speed := clampf(air_speed - current_speed, 0.0, air_accel * delta)
 	velocity += direction * add_speed
 
-func _bounce_off_kerds(incoming: Vector3) -> void:
+func _bounce_off_kerds(incoming: Vector3) -> bool:
 	for i in get_slide_collision_count():
 		var collision := get_slide_collision(i)
 		var kerd := collision.get_collider()
-		if kerd.has_method("bounce") and kerd.is_launch_contact(global_position):
+		if kerd and kerd.has_method("bounce") and kerd.is_launch_contact(global_position):
 			velocity = kerd.bounce(incoming)
 			launch_grace = LAUNCH_GRACE_TIME
 			kerd_launched = true
-			return
+			coyote_timer = 0.0
+			shake(0.12)
+			land_dip_velocity -= 1.2
+			return true
+	return false
 
 func _funnel_toward_kerds(delta: float) -> void:
 	for kerd in get_tree().get_nodes_in_group("kerds"):
@@ -243,95 +470,70 @@ func _funnel_toward_kerds(delta: float) -> void:
 			velocity = funneled
 			return
 
-func _shoot_anim():
-	var needs_reset := false
-	if gun_backwards_movement_tween:
-		if gun_backwards_movement_tween.is_valid():
-			gun_backwards_movement_tween.kill()
-			needs_reset = true
-	if gun_forwards_movement_tween:
-		if gun_forwards_movement_tween.is_valid():
-			gun_forwards_movement_tween.kill()
-			needs_reset = true
-	if gun_rotate_up_movement_tween:
-		if gun_rotate_up_movement_tween.is_valid():
-			gun_rotate_up_movement_tween.kill()
-			needs_reset = true
-	if gun_rotate_down_movement_tween:
-		if gun_rotate_down_movement_tween.is_valid():
-			gun_rotate_down_movement_tween.kill()
-			needs_reset = true
+func _kick(strength: float) -> void:
+	recoil_pos_velocity += Vector3(0.0, 0.6, 5.0) * strength
+	recoil_rot_velocity += Vector3(2.6, randf_range(-0.35, 0.35), randf_range(-0.7, 0.7)) * strength
 
-	if needs_reset:
-		gun.position = Vector3.ZERO
-		gun.rotation = Vector3.ZERO
-	
-	gun_backwards_movement_tween = create_tween()
-	gun_forwards_movement_tween = create_tween()
-	gun_rotate_down_movement_tween = create_tween()
-	gun_rotate_up_movement_tween = create_tween()
-	
-	gun_backwards_movement_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
-	gun_forwards_movement_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
-	
-	gun_rotate_down_movement_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
-	gun_rotate_up_movement_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
-	
-	gun_forwards_movement_tween.tween_property(gun, "position", Vector3.ZERO, 0.4)
-	
-	gun_backwards_movement_tween.tween_property(gun, "position", Vector3(0, 0.05, 0.45), 0.1)
-	gun_backwards_movement_tween.tween_subtween(gun_forwards_movement_tween)
-	
-	gun_rotate_up_movement_tween.tween_property(gun, "rotation", Vector3(0.1, 0, 0), 0.2)
-	gun_rotate_down_movement_tween.tween_property(gun, "rotation", Vector3.ZERO, 0.3)
-	
-	gun_rotate_up_movement_tween.tween_subtween(gun_rotate_down_movement_tween)
-	
-	gun_rotate_up_movement_tween.play()
-	gun_backwards_movement_tween.play()
+func _kerdl_anim(animation: StringName) -> void:
+	if kerdl_animation and kerdl_animation.has_animation(animation):
+		kerdl_animation.stop()
+		kerdl_animation.play(animation, ANIM_BLEND)
 
-func _set_gun_sway(state: SwayState) -> void:
-	if state == gun_sway_state:
-		return
-	gun_sway_state = state
-	if gun_sway_tween and gun_sway_tween.is_valid():
-		gun_sway_tween.kill()
+func _bob_gun(delta: float) -> void:
+	view_time += delta
+	recoil_pos_velocity += (-recoil_pos * RECOIL_STIFFNESS - recoil_pos_velocity * RECOIL_DAMPING) * delta
+	recoil_pos += recoil_pos_velocity * delta
+	recoil_rot_velocity += (-recoil_rot * RECOIL_STIFFNESS - recoil_rot_velocity * RECOIL_DAMPING) * delta
+	recoil_rot += recoil_rot_velocity * delta
 
-	gun_sway_tween = create_tween().set_loops()
-	gun_sway_tween.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
-	var base := gun_mesh_base_position
-	var base_rot := gun_mesh_base_rotation
+	var ground_speed := Vector2(velocity.x, velocity.z).length() if is_on_floor() else 0.0
+	bob_weight = lerpf(bob_weight, clampf(ground_speed / speed, 0.0, 1.0), 1.0 - exp(-8.0 * delta))
+	bob_phase += delta * ground_speed / FOOTSTEP_DISTANCE * PI
+	var bob := Vector3(sin(bob_phase) * 0.016, -absf(cos(bob_phase)) * 0.02, 0.0) * bob_weight
+	var bob_roll := sin(bob_phase) * 0.03 * bob_weight
 
-	match state:
-		SwayState.IDLE:
-			# Slow breathing
-			gun_sway_tween.tween_property(gun_mesh, "position", base + Vector3(0, 0.012, 0), 1.2)
-			gun_sway_tween.parallel().tween_property(gun_mesh, "rotation", base_rot + Vector3(0.02, 0, 0.01), 1.2)
-			gun_sway_tween.tween_property(gun_mesh, "position", base + Vector3(0, -0.008, 0), 1.2)
-			gun_sway_tween.parallel().tween_property(gun_mesh, "rotation", base_rot + Vector3(-0.01, 0, -0.01), 1.2)
-		SwayState.WALKING:
-			# Side to side once per two steps, dipping on each step
-			const STEP := 0.16
-			gun_sway_tween.tween_property(gun_mesh, "position", base + Vector3(0.02, -0.025, 0), STEP)
-			gun_sway_tween.parallel().tween_property(gun_mesh, "rotation", base_rot + Vector3(0, 0, -0.04), STEP)
-			gun_sway_tween.tween_property(gun_mesh, "position", base + Vector3(0, 0.005, 0), STEP)
-			gun_sway_tween.parallel().tween_property(gun_mesh, "rotation", base_rot, STEP)
-			gun_sway_tween.tween_property(gun_mesh, "position", base + Vector3(-0.02, -0.025, 0), STEP)
-			gun_sway_tween.parallel().tween_property(gun_mesh, "rotation", base_rot + Vector3(0, 0, 0.04), STEP)
-			gun_sway_tween.tween_property(gun_mesh, "position", base + Vector3(0, 0.005, 0), STEP)
-			gun_sway_tween.parallel().tween_property(gun_mesh, "rotation", base_rot, STEP)
+	var idle := 1.0 - bob_weight
+	var breathe := Vector3(0.0, sin(view_time * 1.4) * 0.005, 0.0) * idle
+	var breathe_rot := Vector3(sin(view_time * 1.1) * 0.006, 0.0, sin(view_time * 0.7) * 0.004) * idle
 
-func _try_grab() -> void:
+	var lift_target := clampf(-velocity.y * 0.0015, -0.04, 0.04) if not is_on_floor() else 0.0
+	air_lift = lerpf(air_lift, lift_target, 1.0 - exp(-6.0 * delta))
+
+	carry_amount = lerpf(carry_amount, 1.0 if is_instance_valid(held_body) else 0.0, 1.0 - exp(-10.0 * delta))
+
+	gun.position = recoil_pos + bob + breathe \
+		+ Vector3(0.0, air_lift + land_dip * 0.6, 0.0) \
+		+ Vector3(0.02, -0.07, 0.05) * carry_amount \
+		+ Vector3(0.05, -0.55, 0.2) * equip_amount
+	gun.rotation = recoil_rot + breathe_rot \
+		+ Vector3(-air_lift * 0.6, 0.0, bob_roll) \
+		+ Vector3(-0.1, 0.0, 0.05) * carry_amount \
+		+ Vector3(-0.9, 0.25, 0.1) * equip_amount
+
+func _what_am_i_looking_at() -> Node:
 	var from := camera_3d.global_position
 	var to := from - camera_3d.global_basis.z * grab_range
-	var query := PhysicsRayQueryParameters3D.create(from, to)
+	var query := PhysicsRayQueryParameters3D.create(from, to, 1 | 8)
 	query.exclude = [get_rid()]
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty():
-		return
-	var body = hit.collider
+		return null
+	var body: Node = hit.collider
+	if body.has_method("interact"):
+		return body
 	if body is RigidBody3D and body.is_in_group("grabbable") and body.mass <= max_grab_mass:
-		_grab(body)
+		return body
+	return null
+
+func _use_thing() -> void:
+	var target := _what_am_i_looking_at()
+	if target == null:
+		catch_buffer = CATCH_BUFFER_TIME
+		return
+	if target.has_method("interact"):
+		target.interact(self)
+	elif target is RigidBody3D:
+		_grab(target)
 
 func _grab(body: RigidBody3D) -> void:
 	held_body = body
@@ -347,8 +549,25 @@ func _grab(body: RigidBody3D) -> void:
 	held_local = global_transform.affine_inverse() * body.global_transform
 	held_velocity = body.linear_velocity
 	hold_spring_shape.radius = minf(_bounding_radius(body), max_hold_radius)
+	Audio.play(&"grab")
+	_kerdl_anim(ANIM_OPEN)
+	if kerdl_fx and has_kerdl:
+		kerdl_fx.beam_onto(body)
 	if body.has_signal("held"):
 		body.held.emit()
+
+func let_go() -> void:
+	if is_instance_valid(held_body):
+		_drop()
+
+func snag(body: RigidBody3D) -> bool:
+	if dying or not controls_enabled or is_instance_valid(held_body):
+		return false
+	_grab(body)
+	return true
+
+func is_holding(body: Node) -> bool:
+	return is_instance_valid(held_body) and held_body == body
 
 func _drop(throw := false) -> void:
 	var body := held_body
@@ -356,6 +575,9 @@ func _drop(throw := false) -> void:
 	hold_spring_shape.radius = hold_spring_default_radius
 	if not is_instance_valid(body):
 		return
+	_kerdl_anim(ANIM_CLOSE)
+	if kerdl_fx:
+		kerdl_fx.beam_onto(null)
 	body.collision_layer = held_saved_layer
 	body.collision_mask = held_saved_mask
 	body.freeze_mode = held_saved_freeze_mode
@@ -363,21 +585,29 @@ func _drop(throw := false) -> void:
 	var release_velocity := velocity + (held_velocity - velocity).limit_length(max_drop_speed)
 	if throw:
 		release_velocity += -camera_3d.global_basis.z * throw_speed
-		if body.has_signal("thrown"):
-			body.thrown.emit()
 	body.linear_velocity = release_velocity
 	body.angular_velocity = Vector3.ZERO
 	body.sleeping = false
+	if throw:
+		Audio.play(&"throw")
+		if body.has_signal("thrown"):
+			body.thrown.emit()
+	else:
+		Audio.play(&"drop")
+		if body.has_signal("dropped"):
+			body.dropped.emit()
 
 func _update_held(delta: float) -> void:
 	if held_body == null:
 		return
 	if not is_instance_valid(held_body) or not held_body.is_inside_tree():
-		# Freed or removed out from under us (level swap, incinerator...)
+		# got freed out from under us (level swap etc)
 		held_body = null
 		hold_spring_shape.radius = hold_spring_default_radius
+		if kerdl_fx:
+			kerdl_fx.beam_onto(null)
 		return
-	# Keep the rotation the object had relative to the player's facing when picked up
+	# keep whatever spin it had relative to us when grabbed
 	var local_target := Transform3D(held_local.basis, to_local(hold_point.global_position))
 	var weight := 1.0 - exp(-hold_follow_speed * delta)
 	held_local = held_local.interpolate_with(local_target, weight)
@@ -385,7 +615,63 @@ func _update_held(delta: float) -> void:
 	held_velocity = (new_transform.origin - held_body.global_position) / delta
 	held_body.global_transform = new_transform
 
-# Furthest any of the body's collision shapes reach from its origin, used to size the spring's cast
+func _catchable_bomb() -> RigidBody3D:
+	var from := camera_3d.global_position
+	var aim := -camera_3d.global_basis.z
+	var best: RigidBody3D = null
+	var best_score := INF
+	for node in get_tree().get_nodes_in_group("grabbable"):
+		var body := node as RigidBody3D
+		if body == null or not body.has_method("can_catch") or not body.can_catch():
+			continue
+		var offset := body.global_position - from
+		var distance := offset.length()
+		if distance > catch_range or distance < 0.01:
+			continue
+		var angle := rad_to_deg(aim.angle_to(offset))
+		if angle > catch_angle:
+			continue
+		var score := distance + angle * 0.1
+		if score < best_score:
+			best_score = score
+			best = body
+	return best
+
+func hurt(amount: float, from := Vector3.INF) -> void:
+	if dying or invulnerable or amount <= 0.0:
+		return
+	health = maxf(health - amount, 0.0)
+	_since_hurt = 0.0
+	health_changed.emit(health, max_health)
+	var strength := clampf(amount / max_health, 0.0, 1.0)
+	shake(0.25 + strength * 0.6)
+	land_dip_velocity -= 1.5 + strength * 3.0
+	if hud:
+		var direction := NAN
+		if from != Vector3.INF:
+			var local := camera_3d.global_transform.affine_inverse() * from
+			direction = atan2(local.x, -local.z)
+		hud.owie(strength, direction)
+	if from != Vector3.INF:
+		var push := global_position - from
+		push.y = maxf(push.y, 0.0) + 0.5
+		velocity += push.normalized() * 9.0 * strength
+	if health <= 0.0:
+		var level: BaseLevel = get_tree().get_first_node_in_group("levels") as BaseLevel
+		if level:
+			level.kill_player(self)
+		else:
+			die(global_transform)
+	else:
+		Audio.play(&"hurt", linear_to_db(0.5 + strength * 0.5))
+
+func _heal_up(delta: float) -> void:
+	_since_hurt += delta
+	if health < max_health and _since_hurt > regen_delay and not dying:
+		health = minf(health + regen_rate * delta, max_health)
+		health_changed.emit(health, max_health)
+
+# furthest any collision shape reaches from the origin, sizes the spring cast
 func _bounding_radius(body: RigidBody3D) -> float:
 	var radius := 0.0
 	for child in body.get_children():

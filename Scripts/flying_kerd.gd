@@ -1,72 +1,103 @@
-extends RigidBody3D
+class_name FlyingKerd
+extends Node3D
+
 const KERD = preload("uid://cdkfp1xh3dbn0")
+
+const HIT_MASK := 1 | 8 | 16
+const SPEED := 75.0
+const MAX_TRAVEL := 260.0
+const VISUAL_CONVERGE_DISTANCE := 6.0
+# Height of the KERD base
+const SURFACE_OFFSET := 0.9
 
 @onready var gpu_particles_3d: GPUParticles3D = $GPUParticles3D
 @onready var model: Node3D = $"KERD Kinetic Energy Redirection Device"
+@onready var glow: OmniLight3D = $Glow
 
-const RAY_LENGTH := 3.0
-# Height of the KERD base
-const SURFACE_OFFSET := 0.9
-# A bit bigger than the TouchingArea so the nearest-surface query always reaches what it touched
-const PROBE_RADIUS := 1.1
-
+var direction := Vector3.FORWARD
+var speed := SPEED
+var travelled := 0.0
+var exclude: Array[RID] = []
+var visual_offset := Vector3.ZERO
 var spent := false
 
-func _on_touching_area_body_entered(body: Node3D) -> void:
-	if spent or not body.is_in_group("KERDable"):
-		if not body.is_in_group("KERDable") and not spent:
-			freeze = true
-			model.visible = false
-			gpu_particles_3d.restart()
-			await gpu_particles_3d.finished
-			queue_free()
-			return
+static func sticks_to(collider: Object) -> bool:
+	return collider is Node and (collider as Node).is_in_group("KERDable")
+
+func launch(origin: Vector3, visual_origin: Vector3, dir: Vector3, inherited_speed: float, ignore: Array[RID]) -> void:
+	direction = dir.normalized()
+	speed = SPEED + maxf(inherited_speed, 0.0)
+	exclude = ignore
+	global_position = origin
+	visual_offset = visual_origin - origin
+	look_at(origin + direction, Vector3.UP if absf(direction.y) < 0.99 else Vector3.RIGHT)
+	model.global_position = visual_origin
+	glow.global_position = visual_origin
+
+func _physics_process(delta: float) -> void:
+	if spent:
 		return
+	var step := speed * delta
+	var from := global_position
+	var to := from + direction * step
+	var query := PhysicsRayQueryParameters3D.create(from, to, HIT_MASK)
+	query.exclude = exclude
+	query.collide_with_areas = true
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty():
+		global_position = hit.position
+		_smack(hit)
+		return
+	global_position = to
+	travelled += step
+	var converge := clampf(1.0 - travelled / VISUAL_CONVERGE_DISTANCE, 0.0, 1.0)
+	model.global_position = global_position + visual_offset * converge
+	glow.global_position = model.global_position
+	model.rotate_object_local(Vector3.FORWARD, delta * 14.0)
+	if travelled >= MAX_TRAVEL:
+		_fizzle(false)
+
+func _smack(hit: Dictionary) -> void:
+	var collider: Object = hit.collider
+	if collider and collider.has_method("got_kerded"):
+		collider.got_kerded(hit.position)
+	if sticks_to(collider):
+		_stick(collider as Node3D, hit.position, hit.normal)
+	else:
+		_fizzle(true)
+
+func _stick(body: Node3D, point: Vector3, normal: Vector3) -> void:
 	spent = true
 	# one kerd at a time!
 	for old_kerd in get_tree().get_nodes_in_group("deployed_kerds"):
-		old_kerd.queue_free()
+		if old_kerd.has_method("fold_up"):
+			old_kerd.fold_up()
+		else:
+			old_kerd.queue_free()
 	var new_kerd: Node3D = KERD.instantiate()
 	new_kerd.deployed = true
 	new_kerd.add_to_group("player_kerds")
 	new_kerd.add_to_group("deployed_kerds")
-	get_tree().current_scene.add_child(new_kerd)
-	var hit := _find_surface(body)
-	if hit.is_empty():
-		# Couldn't find face :(
-		new_kerd.global_position = global_position
-	else:
-		var normal: Vector3 = hit.normal
-		new_kerd.global_transform = Transform3D(_surface_basis(normal), hit.position + normal * SURFACE_OFFSET)
+	body.add_child(new_kerd)
+	new_kerd.global_transform = Transform3D(_surface_basis(normal), point + normal * SURFACE_OFFSET)
+	Audio.play_at(&"kerd_deploy", point)
 	queue_free()
 
-
-func _find_surface(body: Node3D) -> Dictionary:
-	var space := get_world_3d().direct_space_state
-	if linear_velocity.length_squared() > 0.01:
-		var ray := PhysicsRayQueryParameters3D.create(global_position, global_position + linear_velocity.normalized() * RAY_LENGTH)
-		ray.exclude = [get_rid()]
-		var result := space.intersect_ray(ray)
-		if not result.is_empty() and result.collider == body:
-			return result
-
-	var probe_shape := SphereShape3D.new()
-	probe_shape.radius = PROBE_RADIUS
-	var probe := PhysicsShapeQueryParameters3D.new()
-	probe.shape = probe_shape
-	probe.transform = Transform3D(Basis.IDENTITY, global_position)
-	probe.exclude = [get_rid()]
-	for i in 4:
-		var info := space.get_rest_info(probe)
-		if info.is_empty():
-			break
-		if info.collider_id == body.get_instance_id():
-			return {"position": info.point, "normal": info.normal}
-		probe.exclude += [info.rid]
-	return {}
+func _fizzle(with_effect: bool) -> void:
+	spent = true
+	model.visible = false
+	glow.visible = false
+	if not with_effect:
+		queue_free()
+		return
+	Audio.play_at(&"kerd_fizzle", global_position)
+	gpu_particles_3d.global_position = global_position
+	gpu_particles_3d.restart()
+	await gpu_particles_3d.finished
+	queue_free()
 
 func _surface_basis(normal: Vector3) -> Basis:
-	var forward := linear_velocity - normal * linear_velocity.dot(normal)
+	var forward := direction - normal * direction.dot(normal)
 	if forward.length_squared() < 0.0001:
 		forward = Vector3.FORWARD if absf(normal.dot(Vector3.UP)) > 0.99 else Vector3.UP
 		forward -= normal * forward.dot(normal)

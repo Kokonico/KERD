@@ -1,0 +1,82 @@
+class_name SoundBank
+extends RefCounted
+# every sound in the game by id. swap the file = swap the sound
+# fields: files (picks one at random), volume_db, pitch [min, max], bus, loop, distance
+
+const SFX_DIR := "res://Audio/SFX/"
+
+const SOUNDS := {
+	&"footstep": {"files": [SFX_DIR + "footstep_1.wav", SFX_DIR + "footstep_2.wav", SFX_DIR + "footstep_3.wav", SFX_DIR + "footstep_4.wav"], "volume_db": -2.5, "pitch": [0.9, 1.1]},
+	&"jump": {"files": [SFX_DIR + "jump.wav"], "volume_db": -8.0, "pitch": [0.95, 1.05]},
+	&"land_soft": {"files": [SFX_DIR + "land_soft.wav"], "volume_db": -3.0, "pitch": [0.9, 1.1]},
+	&"land_hard": {"files": [SFX_DIR + "land_hard.wav"], "volume_db": 3.5, "pitch": [0.9, 1.05]},
+	&"death": {"files": [SFX_DIR + "death.wav"], "volume_db": -3.5},
+	&"respawn": {"files": [SFX_DIR + "respawn.wav"], "volume_db": -5.0},
+	&"wind": {"files": [SFX_DIR + "wind_loop.wav"], "volume_db": -7.5, "loop": true},
+	&"grab": {"files": [SFX_DIR + "grab.wav"], "volume_db": -6.5},
+	&"drop": {"files": [SFX_DIR + "drop.wav"], "volume_db": -5.5},
+	&"throw": {"files": [SFX_DIR + "throw.wav"], "volume_db": -10.0, "pitch": [0.95, 1.1]},
+	&"hurt": {"files": [SFX_DIR + "hurt.wav"], "volume_db": 6.0, "pitch": [0.92, 1.08]},
+	&"kerdl_hold": {"files": [SFX_DIR + "kerdl_hold_loop.wav"], "loop": true, "volume_db": -16.5, "distance": 12.0},
+
+	&"kerdl_shoot": {"files": ["res://Audio/SFX/u_xg7ssi08yr-laser-381976.mp3"], "volume_db": -4.0, "pitch": [0.95, 1.05]},
+	&"kerdl_dry_fire": {"files": [SFX_DIR + "kerdl_dry_fire.wav"], "volume_db": 4.5},
+	&"kerdl_pickup": {"files": [SFX_DIR + "kerdl_pickup.wav"], "volume_db": -0.5},
+	&"kerd_bounce": {"files": ["res://Audio/SFX/universfield-cartoon-spring-boing-140378.mp3"], "volume_db": -1.0, "pitch": [0.95, 1.08], "distance": 60.0},
+	&"kerd_deploy": {"files": [SFX_DIR + "kerd_deploy.wav"], "volume_db": 4.5, "pitch": [0.95, 1.05], "distance": 60.0},
+	&"kerd_fizzle": {"files": [SFX_DIR + "kerd_fizzle.wav"], "volume_db": -1.5, "pitch": [0.9, 1.1], "distance": 50.0},
+	&"kerd_remove": {"files": [SFX_DIR + "kerd_remove.wav"], "volume_db": -3.0, "distance": 40.0},
+
+	&"button_press": {"files": [SFX_DIR + "button_press.wav"], "volume_db": 4.0},
+	&"button_release": {"files": [SFX_DIR + "button_release.wav"], "volume_db": 6.0},
+	&"pedestal_press": {"files": [SFX_DIR + "pedestal_press.wav"], "volume_db": 6.0},
+	&"button_denied": {"files": [SFX_DIR + "kerdl_dry_fire.wav"], "volume_db": 4.5},
+	&"timer_tick": {"files": [SFX_DIR + "timer_tick.wav"], "volume_db": 2.5},
+	&"timer_end": {"files": [SFX_DIR + "timer_end.wav"], "volume_db": -5.5},
+	&"door_open": {"files": [SFX_DIR + "door_open.wav"], "volume_db": -4.0},
+	&"door_close": {"files": [SFX_DIR + "door_close.wav"], "volume_db": -4.0},
+	&"dispenser_drop": {"files": [SFX_DIR + "dispenser_drop.wav"], "volume_db": 3.5},
+	&"cube_impact": {"files": [SFX_DIR + "cube_impact_1.wav", SFX_DIR + "cube_impact_2.wav", SFX_DIR + "cube_impact_3.wav", SFX_DIR + "cube_impact_4.wav", SFX_DIR + "cube_impact_5.wav"], "volume_db": 1.5, "pitch": [0.85, 1.15]},
+	&"fizzler_hum": {"files": [SFX_DIR + "fizzler_loop.wav"], "loop": true, "volume_db": -18.5, "distance": 14.0},
+	&"item_fizzle": {"files": [SFX_DIR + "item_fizzle.wav"], "volume_db": -3.0},
+	&"platform_move": {"files": [SFX_DIR + "platform_loop.wav"], "loop": true, "volume_db": -7.0, "distance": 25.0},
+	&"platform_stop": {"files": [SFX_DIR + "platform_stop.wav"], "volume_db": 4.0},
+	&"goo_bubbles": {"files": [SFX_DIR + "goo_loop.wav"], "loop": true, "volume_db": -7.5, "distance": 20.0},
+	&"goo_splash": {"files": [SFX_DIR + "goo_splash_1.wav", SFX_DIR + "goo_splash_2.wav"], "volume_db": 6.0},
+	&"hazard_alarm": {"files": [SFX_DIR + "hazard_alarm.wav"], "volume_db": -6.0, "distance": 120.0},
+	&"checkpoint": {"files": [SFX_DIR + "checkpoint.wav"], "volume_db": -7.0},
+	&"target_hit": {"files": [SFX_DIR + "kerdl_target_hit.wav"], "volume_db": -1.5},
+
+	&"elevator_door_open": {"files": [SFX_DIR + "elevator_door_open.wav"], "volume_db": -5.5},
+	&"elevator_door_close": {"files": [SFX_DIR + "elevator_door_close.wav"], "volume_db": -5.5},
+	&"elevator_ride": {"files": [SFX_DIR + "elevator_ride_loop.wav"], "volume_db": -13.0, "loop": true},
+	&"elevator_start": {"files": [SFX_DIR + "elevator_start.wav"], "volume_db": -6.0},
+	&"elevator_stop": {"files": [SFX_DIR + "elevator_stop.wav"], "volume_db": 1.5},
+	&"elevator_ding": {"files": [SFX_DIR + "elevator_ding.wav"], "volume_db": -5.5},
+
+	&"bomb_beep": {"files": [SFX_DIR + "bomb_beep.wav"], "volume_db": -4.0},
+	&"bomb_explode": {"files": [SFX_DIR + "bomb_explode_1.wav", SFX_DIR + "bomb_explode_2.wav", SFX_DIR + "bomb_explode_3.wav", SFX_DIR + "bomb_explode_4.wav", SFX_DIR + "bomb_explode_5.wav"], "volume_db": 2.0, "distance": 200.0},
+	&"core_hit": {"files": [SFX_DIR + "core_hit.wav"], "volume_db": 2.5, "distance": 200.0},
+	&"core_meltdown": {"files": [SFX_DIR + "core_meltdown.wav"], "volume_db": 4.0},
+	&"core_hum": {"files": [SFX_DIR + "core_loop.wav"], "volume_db": -9.5, "loop": true, "distance": 90.0},
+	&"bomb_launch": {"files": [SFX_DIR + "bomb_launch.wav"], "volume_db": 4.0, "pitch": [0.9, 1.05], "distance": 160.0},
+	&"bomb_catch": {"files": [SFX_DIR + "bomb_catch.wav"], "volume_db": -9.0},
+	&"bomb_land": {"files": [SFX_DIR + "bomb_land.wav"], "volume_db": -5.0, "pitch": [0.9, 1.1]},
+	&"shield_deflect": {"files": [SFX_DIR + "shield_deflect.wav"], "volume_db": -1.5, "distance": 160.0},
+	&"pity_rise": {"files": [SFX_DIR + "pity_rise.wav"], "volume_db": -2.5, "distance": 120.0},
+	&"shield_move": {"files": [SFX_DIR + "shield_move.wav"], "volume_db": -1.5, "distance": 200.0},
+	&"core_alarm": {"files": [SFX_DIR + "core_alarm_loop.wav"], "loop": true, "volume_db": -6.0},
+	&"core_burst": {"files": [SFX_DIR + "core_burst.wav"], "volume_db": 3.0, "pitch": [0.8, 1.1], "distance": 250.0},
+	&"core_charge": {"files": [SFX_DIR + "core_charge.wav"], "volume_db": -1.0},
+	&"master_explosion": {"files": [SFX_DIR + "master_explosion.wav"], "volume_db": 2.5},
+
+	&"ui_hover": {"files": [SFX_DIR + "ui_hover.wav"], "volume_db": -3.5, "bus": &"UI"},
+	&"ui_click": {"files": [SFX_DIR + "ui_click.wav"], "volume_db": 2.0, "bus": &"UI"},
+	&"ui_back": {"files": [SFX_DIR + "ui_back.wav"], "volume_db": -2.0, "bus": &"UI"},
+	&"ui_slider": {"files": [SFX_DIR + "ui_slider.wav"], "volume_db": -5.5, "bus": &"UI"},
+	&"pause_open": {"files": [SFX_DIR + "pause_open.wav"], "volume_db": 1.0, "bus": &"UI"},
+	&"pause_close": {"files": [SFX_DIR + "pause_close.wav"], "volume_db": 4.0, "bus": &"UI"},
+
+	&"announcer_chime": {"files": [SFX_DIR + "announcer_chime.wav"], "volume_db": -7.0, "bus": &"Dialog"},
+	&"announcer_voice": {"files": [SFX_DIR + "announcer_voice_placeholder.wav"], "volume_db": -4.5, "bus": &"Dialog", "pitch": [0.9, 1.1]},
+}

@@ -1,87 +1,184 @@
 extends Node3D
+# elevator in, play the level, elevator out, repeat
 
-const LEVEL_SWAP_ELEVATOR = preload("res://Scenes/level_swap_elevator.tscn")
+const ELEVATOR := preload("res://Scenes/Elements/elevator.tscn")
+const CREDITS := preload("res://Scenes/UI/credits.tscn")
 
-# Screen-filling depth fog that hides the level swap. Elevator fog volumes show where it'll happen
-const TRANSITION_FOG_DENSITY := 2.0
-const FOG_IN_TIME := 0.1
-const FOG_OUT_TIME := .3
+const RIDE_TIME := 3.4
+const FIRST_RIDE_TIME := 2.2
+const RESTART_FADE_TIME := 0.35
 
-@onready var kerdcontroller: CharacterBody3D = $KERDCONTROLLER
+@onready var player: KerdController = $KERDCONTROLLER
+@onready var pause_menu: PauseMenu = $PauseMenu
+@onready var environment_root: Node3D = $UniversalEnvironment
 
-# The elevator the player starts in; the first level is placed around it
-@onready var current_elevator: Area3D = $LevelSwapElevator
-# Shared by every UniversalEnvironment instance, so this is the one being rendered
-@onready var environment: Environment = $UniversalEnvironment/EnvironmentNode.environment
-
-var current_level: Node3D
-var current_level_index := 0
-var fog_tween: Tween
+var current_level: BaseLevel
+var current_index := 0
+var arrival_elevator: Elevator
+var departure_elevator: Elevator
+var _busy := false
 
 func _ready() -> void:
-	current_elevator.elevator_mode = current_elevator.ELEVATOR_MODE.ENTRY
-	# Start fogged in so the first level appears the same way the rest do
-	environment.fog_enabled = true
-	environment.fog_density = TRANSITION_FOG_DENSITY
-	_load_level(current_level_index)
-	_clear_transition_fog()
+	get_tree().paused = false
+	Announcer.shut_up()
+
+	current_index = Levels.start_index
+	arrival_elevator = _make_elevator(Elevator.Role.ARRIVAL)
+	player.teleport(arrival_elevator.inside_spot())
+	_ride_in(FIRST_RIDE_TIME)
 
 func _exit_tree() -> void:
-	# The Environment resource outlives this scene, so don't leave it fogged for the menu
-	environment.fog_enabled = false
-	environment.fog_density = 0.0
+	Announcer.shut_up()
+
+func _ride_in(ride_time: float) -> void:
+	_busy = true
+	var started := Time.get_ticks_msec()
+	arrival_elevator.send_it()
+	await get_tree().process_frame
+	_load_level(current_index)
+	await _ride_over(started, ride_time)
+
+func _ride_over(started_msec: int, ride_time: float) -> void:
+	var elapsed := (Time.get_ticks_msec() - started_msec) / 1000.0
+	if elapsed < ride_time:
+		await get_tree().create_timer(ride_time - elapsed, false).timeout
+	await _wait_till_shes_done()
+	arrival_elevator.park()
+	await get_tree().create_timer(0.9, false).timeout
+	arrival_elevator.open_doors()
+	_busy = false
+	if current_level and current_level.intro_line != &"":
+		Announcer.say(current_level.intro_line)
 
 func _load_level(index: int) -> void:
-	current_level = Levels.LEVEL_ORDER[index].instantiate()
+	var scene := _level_scene(index)
+	if scene == null:
+		push_error("Couldn't load level %d (%s), returning to the menu" % [index + 1, Levels.LEVELS[index]])
+		_bail_to_menu.call_deferred()
+		return
+	current_level = scene.instantiate()
 	add_child(current_level)
+	var entry_local := current_level.global_transform.affine_inverse() * current_level.get_entry_point().global_transform
+	current_level.global_transform = arrival_elevator.global_transform * entry_local.affine_inverse()
 
-	# Offset the level so its entry point lines up with the elevator the player is in
-	var entry_point: Node3D = current_level.get_node("ElevatorEntryPoint")
-	current_level.global_transform = current_elevator.global_transform * entry_point.transform.affine_inverse()
+	player.set_has_kerdl(current_level.player_has_kerdl)
+	environment_root.apply_level(current_level)
+	var title := current_level.chamber_title
+	pause_menu.set_chamber_text("Chamber %02d  ·  %s" % [index + 1, title])
+	arrival_elevator.set_display("CHAMBER %02d" % (index + 1), "")
+	Levels.mark_reached(index)
 
-	if index + 1 < Levels.LEVEL_ORDER.size():
-		_spawn_exit_elevator(Levels.LEVEL_ORDER[index + 1])
+	if index + 1 < Levels.count():
+		_park_exit_elevator(index + 1)
+		ResourceLoader.load_threaded_request(Levels.LEVELS[index + 1])
 
-func _spawn_exit_elevator(destination: PackedScene) -> void:
-	var exit_point: Node3D = current_level.get_node("ElevatorExitPoint")
-	var exit_elevator: Area3D = LEVEL_SWAP_ELEVATOR.instantiate()
-	exit_elevator.elevator_mode = exit_elevator.ELEVATOR_MODE.EXIT
-	exit_elevator.elevator_destination = destination
-	# Elevators live under Game, not the level, so they survive the level being freed
-	add_child(exit_elevator)
-	exit_elevator.global_transform = exit_point.global_transform
-	exit_elevator.fit_to(exit_point.get_node("ExitShape"))
-	exit_elevator.activated.connect(_on_exit_elevator_activated, CONNECT_ONE_SHOT)
+func _level_scene(index: int) -> PackedScene:
+	var path := Levels.direct_scene_path if Levels.direct_scene_path != "" else Levels.LEVELS[index]
+	if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		var threaded := ResourceLoader.load_threaded_get(path) as PackedScene
+		if threaded:
+			return threaded
+	return load(path) as PackedScene
 
-func _on_exit_elevator_activated(elevator: Area3D) -> void:
-	environment.fog_enabled = true
-	kerdcontroller.velocity = Vector3.ZERO
-	await _tween_transition_fog(TRANSITION_FOG_DENSITY, FOG_IN_TIME).finished
-	_swap_level(elevator)
-	_clear_transition_fog()
+func _park_exit_elevator(next_index: int) -> void:
+	var exit_point := current_level.get_exit_point()
+	if exit_point == null:
+		return
+	departure_elevator = _make_elevator(Elevator.Role.DEPARTURE)
+	departure_elevator.global_transform = exit_point.global_transform
+	departure_elevator.snap_doors(true)
+	departure_elevator.set_display("NEXT: %02d %s" % [next_index + 1, Levels.title(next_index).to_upper()], "EXIT")
+	departure_elevator.player_boarded.connect(_player_got_in)
 
-func _swap_level(elevator: Area3D) -> void:
-	current_level.queue_free()
-	current_elevator.queue_free()
-	# Thrown and deployed KERDs live under Game, so they'd otherwise carry over
+func _make_elevator(role: Elevator.Role) -> Elevator:
+	var elevator: Elevator = ELEVATOR.instantiate()
+	add_child(elevator)
+	elevator.role = role
+	elevator.player = player
+	return elevator
+
+func _player_got_in() -> void:
+	if _busy:
+		departure_elevator.arm()
+		return
+	_busy = true
+	var elevator := departure_elevator
+	if is_instance_valid(player.held_body) and player.held_body.has_method("fizzle"):
+		player.held_body.fizzle()
+	await elevator.close_doors().finished
+	if not elevator.has_player():
+		elevator.open_doors()
+		elevator.arm()
+		_busy = false
+		return
+	if current_level.outro_line != &"":
+		Announcer.say(current_level.outro_line)
+	await _wait_till_shes_done()
+	elevator.send_it()
+	var started := Time.get_ticks_msec()
+	await get_tree().create_timer(0.5, false).timeout
+
+	_ditch_level()
+	arrival_elevator.queue_free()
+	arrival_elevator = elevator
+	arrival_elevator.role = Elevator.Role.ARRIVAL
+	departure_elevator = null
+	_recenter()
+	current_index += 1
+	Levels.direct_scene_path = ""
+
+	_load_level(current_index)
+	await _ride_over(started, RIDE_TIME)
+
+func _wait_till_shes_done() -> void:
+	while Announcer.still_yapping():
+		await get_tree().process_frame
+
+func _ditch_level() -> void:
+	if is_instance_valid(current_level):
+		current_level.queue_free()
+		remove_child(current_level)
+	current_level = null
 	for kerd in get_tree().get_nodes_in_group("player_kerds"):
 		kerd.queue_free()
 
-	current_elevator = elevator
-	current_elevator.elevator_mode = current_elevator.ELEVATOR_MODE.ENTRY
-	current_level_index = Levels.LEVEL_ORDER.find(elevator.elevator_destination)
-	_load_level(current_level_index)
+func _recenter() -> void:
+	var offset := arrival_elevator.global_transform.affine_inverse()
+	player.global_transform = offset * player.global_transform
+	player.reset_physics_interpolation()
+	arrival_elevator.global_transform = Transform3D.IDENTITY
 
-func _clear_transition_fog() -> void:
-	# Let the new level render a frame under the fog so any load hitch stays hidden
-	await get_tree().process_frame
-	current_elevator.clear_fog(FOG_OUT_TIME)
-	var fade := _tween_transition_fog(0.0, FOG_OUT_TIME)
-	fade.tween_callback(func(): environment.fog_enabled = false)
+func restart_level() -> void:
+	if _busy or current_level == null:
+		return
+	_busy = true
+	Announcer.shut_up()
+	player.controls_enabled = false
+	await player.fade_to(1.0, RESTART_FADE_TIME).finished
+	player.let_go()
+	_ditch_level()
+	if is_instance_valid(departure_elevator):
+		departure_elevator.queue_free()
+		departure_elevator = null
+	arrival_elevator.snap_doors(false)
+	_load_level(current_index)
+	player.teleport(current_level.where_to_respawn())
+	await get_tree().create_timer(0.15, false).timeout
+	player.controls_enabled = true
+	await player.fade_to(0.0, RESTART_FADE_TIME * 1.5).finished
+	_busy = false
 
-func _tween_transition_fog(density: float, duration: float) -> Tween:
-	if fog_tween and fog_tween.is_valid():
-		fog_tween.kill()
-	fog_tween = create_tween()
-	fog_tween.tween_property(environment, "fog_density", density, duration)
-	return fog_tween
+func roll_ending(fade_time := 2.5) -> void:
+	if _busy:
+		return
+	_busy = true
+	pause_menu.allowed = false
+	player.controls_enabled = false
+	await player.fade_to(1.0, fade_time, Color.WHITE).finished
+	Announcer.shut_up()
+	var credits := CREDITS.instantiate()
+	add_child(credits)
+	credits.finished.connect(_bail_to_menu)
+
+func _bail_to_menu() -> void:
+	Levels.go_to_main_menu()

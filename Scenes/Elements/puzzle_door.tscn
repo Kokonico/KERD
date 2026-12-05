@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Elements/puzzle_door.gd" id="1_door"]
+[ext_resource type="Material" path="res://Materials/new/metal.tres" id="2_metal"]
+[ext_resource type="Material" path="res://Materials/surface_anti_moving.tres" id="3_anti"]
+[ext_resource type="Material" path="res://Materials/trim_dark.tres" id="4_trim"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jamb"]
+material = ExtResource("2_metal")
+size = Vector3(0.5, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jamb"]
+size = Vector3(0.5, 4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lintel"]
+material = ExtResource("2_metal")
+size = Vector3(3, 0.5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lintel"]
+size = Vector3(3, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_panel"]
+material = ExtResource("3_anti")
+size = Vector3(1.5, 3.5, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_panel"]
+size = Vector3(1.5, 3.5, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_seam"]
+size = Vector3(0.08, 3.3, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sill"]
+material = ExtResource("4_trim")
+size = Vector3(3, 0.04, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lamp"]
+size = Vector3(0.34, 0.26, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lamps_off"]
+albedo_color = Color(0.6, 0.252, 0.048, 1)
+emission_enabled = true
+emission = Color(1, 0.42, 0.08, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lamps_on"]
+albedo_color = Color(0.12, 0.51, 0.6, 1)
+emission_enabled = true
+emission = Color(0.2, 0.85, 1, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="MultiMesh" id="MultiMesh_off"]
+resource_local_to_scene = true
+transform_format = 1
+mesh = SubResource("BoxMesh_lamp")
+
+[sub_resource type="MultiMesh" id="MultiMesh_on"]
+resource_local_to_scene = true
+transform_format = 1
+mesh = SubResource("BoxMesh_lamp")
+
+[node name="PuzzleDoor" type="Node3D"]
+script = ExtResource("1_door")
+
+[node name="Frame" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="Frame"]
+
+[node name="LeftJamb" type="MeshInstance3D" parent="Frame/Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 2, 0)
+mesh = SubResource("BoxMesh_jamb")
+
+[node name="LeftJambShape" type="CollisionShape3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 2, 0)
+shape = SubResource("BoxShape3D_jamb")
+
+[node name="RightJamb" type="MeshInstance3D" parent="Frame/Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 2, 0)
+mesh = SubResource("BoxMesh_jamb")
+
+[node name="RightJambShape" type="CollisionShape3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 2, 0)
+shape = SubResource("BoxShape3D_jamb")
+
+[node name="Lintel" type="MeshInstance3D" parent="Frame/Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 0)
+mesh = SubResource("BoxMesh_lintel")
+
+[node name="LintelShape" type="CollisionShape3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 0)
+shape = SubResource("BoxShape3D_lintel")
+
+[node name="Sill" type="MeshInstance3D" parent="Frame/Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_sill")
+
+[node name="LeftPanel" type="AnimatableBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 0)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="LeftPanel"]
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftPanel/Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+mesh = SubResource("BoxMesh_panel")
+
+[node name="Shape" type="CollisionShape3D" parent="LeftPanel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+shape = SubResource("BoxShape3D_panel")
+
+[node name="Seam" type="MeshInstance3D" parent="LeftPanel/Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.71, 1.75, 0)
+mesh = SubResource("BoxMesh_seam")
+
+[node name="RightPanel" type="AnimatableBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="RightPanel"]
+
+[node name="Mesh" type="MeshInstance3D" parent="RightPanel/Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+mesh = SubResource("BoxMesh_panel")
+
+[node name="Shape" type="CollisionShape3D" parent="RightPanel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+shape = SubResource("BoxShape3D_panel")
+
+[node name="Seam" type="MeshInstance3D" parent="RightPanel/Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.71, 1.75, 0)
+mesh = SubResource("BoxMesh_seam")
+
+[node name="Lamps" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 0)
+
+
+[node name="Off" type="MultiMeshInstance3D" parent="Lamps"]
+material_override = SubResource("StandardMaterial3D_lamps_off")
+multimesh = SubResource("MultiMesh_off")
+
+[node name="On" type="MultiMeshInstance3D" parent="Lamps"]
+material_override = SubResource("StandardMaterial3D_lamps_on")
+multimesh = SubResource("MultiMesh_on")

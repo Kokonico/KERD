@@ -3,11 +3,6 @@
 [ext_resource type="Script" uid="uid://npjjhahwqysu" path="res://Scripts/flying_kerd.gd" id="1_jhddm"]
 [ext_resource type="PackedScene" uid="uid://dyd2o5200mx8w" path="res://Models/KERD Kinetic Energy Redirection Device.blend" id="2_7lj13"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_evqjr"]
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_py6g4"]
-radius = 1.0
-
 [sub_resource type="Curve" id="Curve_uad17"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.25061423, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
@@ -33,21 +28,16 @@ material = SubResource("StandardMaterial3D_2krfu")
 radius = 0.1
 height = 0.2
 
-[node name="FlyingKerd" type="RigidBody3D" unique_id=1847248206]
-collision_layer = 2
-continuous_cd = true
+[node name="FlyingKerd" type="Node3D" unique_id=1847248206]
 script = ExtResource("1_jhddm")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1729543142]
-shape = SubResource("SphereShape3D_evqjr")
-
-[node name="TouchingArea" type="Area3D" parent="." unique_id=559415220]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TouchingArea" unique_id=1237516729]
-shape = SubResource("SphereShape3D_py6g4")
 
 [node name="KERD Kinetic Energy Redirection Device" parent="." unique_id=1049983724 instance=ExtResource("2_7lj13")]
 transform = Transform3D(0.11, 0, 0, 0, 0.11, 0, 0, 0, 0.11, 0, 0, 0)
+
+[node name="Glow" type="OmniLight3D" parent="."]
+light_color = Color(0.45, 1, 0.45, 1)
+light_energy = 2.5
+omni_range = 7.0
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1404703537]
 emitting = false
@@ -57,5 +47,3 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_evqjr")
 draw_pass_1 = SubResource("SphereMesh_py6g4")
-
-[connection signal="body_entered" from="TouchingArea" to="." method="_on_touching_area_body_entered"]

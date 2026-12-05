@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://ulcwwb5r5fg6" path="res://Scripts/Elements/floor_button.gd" id="1_button"]
+[ext_resource type="PackedScene" uid="uid://be2202q57o7pc" path="res://Models/KERDL button.blend" id="2_model"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pad"]
+resource_local_to_scene = true
+albedo_color = Color(0.7, 0.42, 0, 1)
+metallic = 1.0
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 0.42, 0.08, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_base"]
+points = PackedVector3Array(1.34, 0.0, 0.0, 1.238, 0.0, 0.5128, 0.9475, 0.0, 0.9475, 0.5128, 0.0, 1.238, 0.0, 0.0, 1.34, -0.5128, 0.0, 1.238, -0.9475, 0.0, 0.9475, -1.238, 0.0, 0.5128, -1.34, 0.0, 0.0, -1.238, 0.0, -0.5128, -0.9475, 0.0, -0.9475, -0.5128, 0.0, -1.238, -0.0, 0.0, -1.34, 0.5128, 0.0, -1.238, 0.9475, 0.0, -0.9475, 1.238, 0.0, -0.5128, 1.05, 0.13, 0.0, 0.9701, 0.13, 0.4018, 0.7425, 0.13, 0.7425, 0.4018, 0.13, 0.9701, 0.0, 0.13, 1.05, -0.4018, 0.13, 0.9701, -0.7425, 0.13, 0.7425, -0.9701, 0.13, 0.4018, -1.05, 0.13, 0.0, -0.9701, 0.13, -0.4018, -0.7425, 0.13, -0.7425, -0.4018, 0.13, -0.9701, -0.0, 0.13, -1.05, 0.4018, 0.13, -0.9701, 0.7425, 0.13, -0.7425, 0.9701, 0.13, -0.4018)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_detect"]
+height = 0.7
+radius = 0.95
+
+[node name="FloorButton" type="StaticBody3D" node_paths=PackedStringArray("pad")]
+collision_mask = 0
+script = ExtResource("1_button")
+pad = NodePath("Model/KERDLButton/Cylinder_001")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_base")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="KERDLButton" parent="Model" instance=ExtResource("2_model")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
+
+[node name="Cylinder_001" parent="Model/KERDLButton" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pad")
+
+[node name="Detector" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Detector"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CylinderShape3D_detect")
+
+[connection signal="body_entered" from="Detector" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="Detector" to="." method="_on_body_exited"]
+
+[editable path="Model/KERDLButton"]

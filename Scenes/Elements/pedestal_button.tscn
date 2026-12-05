@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://efiovpxofsmt"]
+
+[ext_resource type="Script" uid="uid://cowa46cbkbse" path="res://Scripts/Elements/pedestal_button.gd" id="1_pedestal"]
+[ext_resource type="PackedScene" uid="uid://bc2fiu1pnc0q" path="res://Models/KERDL button1.blend" id="2_r3rr2"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_body"]
+points = PackedVector3Array(-0.2, 0.0024813, 0, -0.2, 1.20248, 0, -0.184776, 0.0024813, -0.0765367, -0.184776, 0.0024813, 0.0765367, -0.184776, 1.17001, -0.0757675, -0.184776, 1.23495, 0.0757675, -0.174668, 1.21469, -0.0145309, -0.160796, 1.1851, -0.0835675, -0.160796, 1.24427, 0.0545056, -0.141421, 1.14248, -0.14, -0.141421, 0.0024813, -0.141421, -0.141421, 0.0024813, 0.141421, -0.141421, 1.26248, 0.14, -0.121861, 1.16038, -0.141253, -0.121861, 1.269, 0.112191, -0.0765367, 1.12409, -0.182919, -0.0765367, 0.0024813, -0.184776, -0.0765367, 0.0024813, 0.184776, -0.0765367, 1.28088, 0.182919, -0.0651578, 1.1443, -0.17876, -0.0651577, 1.28507, 0.149698, 0, 1.1388, -0.19159, 0, 1.11763, -0.19799, 0, 0.0024813, -0.2, 0, 0.0024813, 0.2, 0, 1.29057, 0.162528, 0, 1.28733, 0.19799, 0.0651577, 1.1443, -0.17876, 0.0651577, 1.28507, 0.149698, 0.0765367, 1.12409, -0.182919, 0.0765367, 0.0024813, -0.184776, 0.0765367, 0.0024813, 0.184776, 0.0765367, 1.28088, 0.182919, 0.121861, 1.16038, -0.141253, 0.121861, 1.269, 0.112191, 0.141421, 1.14248, -0.14, 0.141421, 0.0024813, -0.141421, 0.141421, 0.0024813, 0.141421, 0.141421, 1.26248, 0.14, 0.160796, 1.1851, -0.0835676, 0.160796, 1.24427, 0.0545056, 0.174668, 1.21469, -0.014531, 0.184776, 0.0024813, -0.0765367, 0.184776, 0.0024813, 0.0765367, 0.184776, 1.17001, -0.0757675, 0.184776, 1.23495, 0.0757674, 0.2, 0.0024813, 0, 0.2, 1.20248, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cap"]
+resource_local_to_scene = true
+albedo_color = Color(0.75, 0, 0, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 0.17, 0.08, 1)
+emission_energy_multiplier = 0.35
+
+[node name="PedestalButton" type="StaticBody3D" unique_id=1754355655 node_paths=PackedStringArray("cap")]
+collision_mask = 0
+script = ExtResource("1_pedestal")
+cap = NodePath("Model/KERDL button1/Cap")
+cap_material = SubResource("StandardMaterial3D_cap")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=725338068]
+shape = SubResource("ConvexPolygonShape3D_body")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1076879363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, -0.06)
+light_color = Color(1, 0.17, 0.08, 1)
+light_energy = 0.4
+omni_range = 2.0
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="KERDL button1" parent="Model" unique_id=463585975 instance=ExtResource("2_r3rr2")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 0.6, 0, 1, 0, -4.371139e-08, 0, 0.6024813, 0)

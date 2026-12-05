@@ -1,0 +1,184 @@
+[gd_scene format=3 uid="uid://cd3pkvttmehwr"]
+
+[ext_resource type="Script" uid="uid://bj5yrksxjnblc" path="res://Scripts/Elements/elevator.gd" id="1_elevator"]
+[ext_resource type="Material" uid="uid://b1k8ac88e7086" path="res://Materials/surface_metal_moving.tres" id="2_metal"]
+[ext_resource type="PackedScene" uid="uid://t7axshhtlsbv" path="res://Models/KERDL elevator.blend" id="4_0nmby"]
+[ext_resource type="Material" path="res://Materials/trim_dark.tres" id="5_trim"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_facade_side"]
+material = ExtResource("2_metal")
+size = Vector3(1.75, 5.28, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_facade_top"]
+material = ExtResource("2_metal")
+size = Vector3(2.5, 1.9, 0.32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(4.6, 0.3, 4.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_back"]
+size = Vector3(4.6, 3.6, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_side"]
+size = Vector3(0.3, 3.6, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_facade_side"]
+size = Vector3(1.75, 5.3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_facade_top"]
+size = Vector3(2.5, 1.9, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door"]
+material = ExtResource("2_metal")
+size = Vector3(1.25, 3.1, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door_stripe"]
+material = ExtResource("5_trim")
+size = Vector3(1.1, 0.16, 0.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(1.25, 3.1, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_display_back"]
+material = ExtResource("5_trim")
+size = Vector3(2.4, 0.42, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_status"]
+size = Vector3(2.46, 0.08, 0.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_inside"]
+size = Vector3(3.6, 3, 3.2)
+
+[node name="Elevator" type="Node3D" unique_id=1920766606]
+script = ExtResource("1_elevator")
+
+[node name="Car" type="StaticBody3D" parent="." unique_id=1602758710]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="Car" unique_id=428573937]
+
+[node name="FacadeLeft" type="MeshInstance3D" parent="Car/Model" unique_id=1830590598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.125, 2.36, -2.16)
+mesh = SubResource("BoxMesh_facade_side")
+
+[node name="FacadeRight" type="MeshInstance3D" parent="Car/Model" unique_id=357746741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.125, 2.36, -2.16)
+mesh = SubResource("BoxMesh_facade_side")
+
+[node name="FacadeTop" type="MeshInstance3D" parent="Car/Model" unique_id=530472981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05, -2.16)
+mesh = SubResource("BoxMesh_facade_top")
+
+[node name="FloorShape" type="CollisionShape3D" parent="Car" unique_id=1430734506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="CeilingShape" type="CollisionShape3D" parent="Car" unique_id=320473487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="BackShape" type="CollisionShape3D" parent="Car" unique_id=1369920207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 2.15)
+shape = SubResource("BoxShape3D_back")
+
+[node name="LeftShape" type="CollisionShape3D" parent="Car" unique_id=685801584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 1.8, 0)
+shape = SubResource("BoxShape3D_side")
+
+[node name="RightShape" type="CollisionShape3D" parent="Car" unique_id=788951251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 1.8, 0)
+shape = SubResource("BoxShape3D_side")
+
+[node name="FacadeLeftShape" type="CollisionShape3D" parent="Car" unique_id=805240183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.125, 2.35, -2.15)
+shape = SubResource("BoxShape3D_facade_side")
+
+[node name="FacadeRightShape" type="CollisionShape3D" parent="Car" unique_id=2074606471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.125, 2.35, -2.15)
+shape = SubResource("BoxShape3D_facade_side")
+
+[node name="FacadeTopShape" type="CollisionShape3D" parent="Car" unique_id=444515909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05, -2.15)
+shape = SubResource("BoxShape3D_facade_top")
+
+[node name="DoorLeft" type="AnimatableBody3D" parent="." unique_id=1934006766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.625, 0, -2.15)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="DoorLeft" unique_id=456920875]
+
+[node name="Mesh" type="MeshInstance3D" parent="DoorLeft/Model" unique_id=1795133086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+mesh = SubResource("BoxMesh_door")
+
+[node name="Stripe" type="MeshInstance3D" parent="DoorLeft/Model" unique_id=1356476948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("BoxMesh_door_stripe")
+
+[node name="Shape" type="CollisionShape3D" parent="DoorLeft" unique_id=878316435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+shape = SubResource("BoxShape3D_door")
+
+[node name="DoorRight" type="AnimatableBody3D" parent="." unique_id=921833977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.625, 0, -2.15)
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="DoorRight" unique_id=1350838734]
+
+[node name="Mesh" type="MeshInstance3D" parent="DoorRight/Model" unique_id=811257950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+mesh = SubResource("BoxMesh_door")
+
+[node name="Stripe" type="MeshInstance3D" parent="DoorRight/Model" unique_id=1283140260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("BoxMesh_door_stripe")
+
+[node name="Shape" type="CollisionShape3D" parent="DoorRight" unique_id=1339179850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+shape = SubResource("BoxShape3D_door")
+
+[node name="InteriorLight" type="OmniLight3D" parent="." unique_id=402569847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0.3)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 1.5
+omni_range = 7.0
+
+[node name="InsideDisplayBack" type="MeshInstance3D" parent="." unique_id=1139659038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.32, -1.97)
+mesh = SubResource("BoxMesh_display_back")
+
+[node name="InsideDisplay" type="Label3D" parent="." unique_id=929068348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.32, -1.93)
+pixel_size = 0.0035
+modulate = Color(0.45, 1, 0.5, 1)
+text = "KERD TESTING INITIATIVE"
+font_size = 64
+outline_size = 0
+
+[node name="OutsideDisplayBack" type="MeshInstance3D" parent="." unique_id=329152867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.45, -2.33)
+mesh = SubResource("BoxMesh_display_back")
+
+[node name="OutsideDisplay" type="Label3D" parent="." unique_id=1814080304]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 4.45, -2.37)
+pixel_size = 0.0035
+modulate = Color(0.45, 1, 0.5, 1)
+text = "EXIT"
+font_size = 64
+outline_size = 0
+
+[node name="StatusStrip" type="MeshInstance3D" parent="." unique_id=2067174318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, -2.33)
+mesh = SubResource("BoxMesh_status")
+
+[node name="Inside" type="Area3D" parent="." unique_id=671426350]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Inside" unique_id=700402608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.4)
+shape = SubResource("BoxShape3D_inside")
+
+[node name="KERDL elevator" parent="." unique_id=1261886952 instance=ExtResource("4_0nmby")]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 0, 2.0044587, 0.5290332)

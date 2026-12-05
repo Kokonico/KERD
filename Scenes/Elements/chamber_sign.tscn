@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://dugpbotbumlpn"]
+
+[ext_resource type="Script" uid="uid://dn746631y786w" path="res://Scripts/Elements/chamber_sign.gd" id="1_sign"]
+[ext_resource type="Material" path="res://Materials/trim_dark.tres" id="2_trim"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_done"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame"]
+material = ExtResource("2_trim")
+size = Vector3(2.7, 3.8, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_face"]
+albedo_color = Color(0.86, 0.88, 0.9, 1)
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.85, 0.9, 0.95, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_face"]
+material = SubResource("StandardMaterial3D_face")
+size = Vector3(2.5, 3.6, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rule"]
+material = ExtResource("2_trim")
+size = Vector3(2.1, 0.03, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_todo"]
+albedo_color = Color(0.7, 0.72, 0.75, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_segment"]
+material = SubResource("StandardMaterial3D_todo")
+size = Vector3(0.15454546, 0.09, 0.02)
+
+[node name="ChamberSign" type="Node3D" unique_id=675605241]
+script = ExtResource("1_sign")
+completed_material = SubResource("StandardMaterial3D_done")
+
+[node name="Model" type="Node3D" parent="." unique_id=316717908]
+
+[node name="Frame" type="MeshInstance3D" parent="Model" unique_id=1291429009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+mesh = SubResource("BoxMesh_frame")
+
+[node name="Face" type="MeshInstance3D" parent="Model" unique_id=1927572217]
+mesh = SubResource("BoxMesh_face")
+
+[node name="Rule" type="MeshInstance3D" parent="Model" unique_id=1055641345]
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 1, 0, -0.25, -0.06)
+mesh = SubResource("BoxMesh_rule")
+
+[node name="NumberLabel" type="Label3D" parent="." unique_id=688514536]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.75, -0.06)
+modulate = Color(0.08, 0.08, 0.1, 1)
+text = "00"
+font_size = 300
+outline_size = 0
+
+[node name="TitleLabel" type="Label3D" parent="." unique_id=1119422182]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.62, -0.06)
+pixel_size = 0.004
+modulate = Color(0.1, 0.1, 0.12, 1)
+text = "Chamber"
+font_size = 64
+outline_size = 0
+autowrap_mode = 2
+width = 520.0
+
+[node name="ProgressLabel" type="Label3D" parent="." unique_id=2110630983]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -1.25, -0.06)
+pixel_size = 0.004
+modulate = Color(0.25, 0.26, 0.28, 1)
+text = "00 / 00"
+font_size = 40
+outline_size = 0
+
+[node name="ProgressBar" type="Node3D" parent="." unique_id=711511199]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -1.5, -0.06)
+
+[node name="Segment01" type="MeshInstance3D" parent="ProgressBar" unique_id=1830551035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9727273, 0, 0)
+mesh = SubResource("BoxMesh_segment")
+
+[node name="Segment02" type="MeshInstance3D" parent="ProgressBar" unique_id=158110039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7781818, 0, 0)
+mesh = SubResource("BoxMesh_segment")
+
+[node name="Segment03" type="MeshInstance3D" parent="ProgressBar" unique_id=1340972992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58363634, 0, 0)
+mesh = SubResource("BoxMesh_segment")
+
+[node name="Segment04" type="MeshInstance3D" parent="ProgressBar" unique_id=280081527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3890909, 0, 0)
+mesh = SubResource("BoxMesh_segment")
+
+[node name="Segment05" type="MeshInstance3D" parent="ProgressBar" unique_id=37496005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19454545, 0, 0)
+mesh = SubResource("BoxMesh_segment")
+
+[node name="Segment06" type="MeshInstance3D" parent="ProgressBar" unique_id=186631644]
+mesh = SubResource("BoxMesh_segment")
+
+[node name="Segment07" type="MeshInstance3D" parent="ProgressBar" unique_id=834522474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19454545, 0, 0)
+mesh = SubResource("BoxMesh_segment")
+
+[node name="Segment08" type="MeshInstance3D" parent="ProgressBar" unique_id=1318437921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3890909, 0, 0)
+mesh = SubResource("BoxMesh_segment")
+
+[node name="Segment09" type="MeshInstance3D" parent="ProgressBar" unique_id=1362796314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58363634, 0, 0)
+mesh = SubResource("BoxMesh_segment")
+
+[node name="Segment10" type="MeshInstance3D" parent="ProgressBar" unique_id=841757249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7781818, 0, 0)
+mesh = SubResource("BoxMesh_segment")
+
+[node name="Segment11" type="MeshInstance3D" parent="ProgressBar" unique_id=644668217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9727273, 0, 0)
+mesh = SubResource("BoxMesh_segment")

@@ -1,0 +1,2049 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/base_level.gd" id="1_f4i6e"]
+[ext_resource type="Script" path="res://Scripts/Elements/elevator_marker.gd" id="2_6fh61"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/level_block.tscn" id="3_ldloi"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/chamber_sign.tscn" id="4_exmap"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/hazard.tscn" id="5_1xerr"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/kill_zone.tscn" id="6_sgnbg"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/moving_platform.tscn" id="7_luuku"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/trigger_zone.tscn" id="8_hwauf"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/light_panel.tscn" id="9_td5xo"]
+
+[node name="Segfault" type="Node3D" unique_id=1774238790]
+script = ExtResource("1_f4i6e")
+chamber_title = "Segfault"
+ambient_color = Color(0.5, 0.58, 0.55, 1)
+ambient_energy = 0.68
+intro_line = &"ch10_intro"
+outro_line = &"ch10_outro"
+
+[node name="ElevatorEntryPoint" type="Marker3D" parent="." unique_id=1955505179]
+script = ExtResource("2_6fh61")
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=586103789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.5)
+
+[node name="ElevatorExitPoint" type="Marker3D" parent="." unique_id=1429761252]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 20, -170.3)
+script = ExtResource("2_6fh61")
+
+[node name="Geometry" type="Node3D" parent="." unique_id=1299430363]
+
+[node name="Floor" parent="Geometry" unique_id=218403987 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -4.8)
+size = Vector3(8, 1, 5)
+
+[node name="Ceiling" parent="Geometry" unique_id=434875476 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -4.8)
+size = Vector3(8, 1, 5)
+
+[node name="Wall" parent="Geometry" unique_id=1905201691 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2.5, -4.8)
+size = Vector3(1, 5, 5)
+
+[node name="Wall2" parent="Geometry" unique_id=2019823634 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2.5, -4.8)
+size = Vector3(1, 5, 5)
+
+[node name="Floor2" parent="Geometry" unique_id=1921255241 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-07, 19.5, -164.5)
+size = Vector3(8.000001, 1, 7)
+
+[node name="Ceiling2" parent="Geometry" unique_id=1431340975 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-07, 25.5, -164.5)
+size = Vector3(8.000001, 1, 7)
+
+[node name="Wall3" parent="Geometry" unique_id=699826940 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5000005, 22.5, -164.5)
+size = Vector3(1.0000007, 5, 7)
+surface = 2
+
+[node name="Wall4" parent="Geometry" unique_id=1793131183 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4999995, 22.5, -164.5)
+size = Vector3(1.0000005, 5, 7)
+surface = 2
+
+[node name="Floor3" parent="Geometry" unique_id=431700515 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, -0.5, -32.15)
+size = Vector3(1, 1, 49.7)
+
+[node name="Floor4" parent="Geometry" unique_id=1332479743 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -48.5)
+size = Vector3(24, 1, 17)
+
+[node name="Floor5" parent="Geometry" unique_id=252100403 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -13.65)
+size = Vector3(24, 1, 12.7)
+
+[node name="Floor6" parent="Geometry" unique_id=1433284990 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, -0.5, -32.15)
+size = Vector3(1, 1, 49.7)
+
+[node name="Ceiling3" parent="Geometry" unique_id=376990679 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 22.5, -32.15)
+size = Vector3(3, 1, 49.7)
+
+[node name="Ceiling4" parent="Geometry" unique_id=323986704 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 22.5, -37.5)
+size = Vector3(5, 1, 39)
+
+[node name="Ceiling5" parent="Geometry" unique_id=585609438 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 22.5, -10.65)
+size = Vector3(5, 1, 6.7)
+
+[node name="Ceiling6" parent="Geometry" unique_id=634210975 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.5, -32.15)
+size = Vector3(10, 1, 49.7)
+
+[node name="Ceiling7" parent="Geometry" unique_id=1444438970 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 22.5, -53.5)
+size = Vector3(5, 1, 7)
+
+[node name="Ceiling8" parent="Geometry" unique_id=1745163216 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 22.5, -25.65)
+size = Vector3(5, 1, 36.7)
+
+[node name="Ceiling9" parent="Geometry" unique_id=481040284 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 22.5, -32.15)
+size = Vector3(3, 1, 49.7)
+
+[node name="Wall5" parent="Geometry" unique_id=1298841835 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 11, -46.5)
+size = Vector3(1, 22, 21)
+surface = 0
+
+[node name="Wall6" parent="Geometry" unique_id=365032856 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 2.5, -34)
+size = Vector3(1, 5, 4)
+surface = 0
+
+[node name="Wall7" parent="Geometry" unique_id=919952285 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 15, -34)
+size = Vector3(1, 14, 4)
+surface = 0
+
+[node name="Wall8" parent="Geometry" unique_id=1847271577 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 11, -23.5)
+size = Vector3(1, 22, 17)
+surface = 0
+
+[node name="Wall9" parent="Geometry" unique_id=7777139 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 5, -13.5)
+size = Vector3(1, 10, 3)
+surface = 0
+
+[node name="Wall10" parent="Geometry" unique_id=351409079 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 18.5, -13.5)
+size = Vector3(1, 7, 3)
+surface = 0
+
+[node name="Wall11" parent="Geometry" unique_id=527215039 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 11, -9.65)
+size = Vector3(1, 22, 4.7)
+surface = 0
+
+[node name="Wall12" parent="Geometry" unique_id=897862305 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 11, -52.5)
+size = Vector3(1, 22, 9)
+surface = 0
+
+[node name="Wall13" parent="Geometry" unique_id=1705545699 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1.5, -46.5)
+size = Vector3(1, 3, 3)
+surface = 0
+
+[node name="Wall14" parent="Geometry" unique_id=1708792509 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 15.5, -46.5)
+size = Vector3(1, 13, 3)
+surface = 0
+
+[node name="Wall15" parent="Geometry" unique_id=1612176821 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 11, -31)
+size = Vector3(1, 22, 28)
+surface = 0
+
+[node name="Wall16" parent="Geometry" unique_id=538521238 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 6, -14.5)
+size = Vector3(1, 12, 5)
+surface = 0
+
+[node name="Wall17" parent="Geometry" unique_id=789316200 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 18.5, -14.5)
+size = Vector3(1, 7, 5)
+surface = 0
+
+[node name="Wall18" parent="Geometry" unique_id=812454151 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 11, -9.65)
+size = Vector3(1, 22, 4.7)
+surface = 0
+
+[node name="Wall19" parent="Geometry" unique_id=26123180 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 11, -56.5)
+size = Vector3(7, 22, 1)
+surface = 0
+
+[node name="Wall20" parent="Geometry" unique_id=581065492 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.5, -56.5)
+size = Vector3(10, 15, 1)
+surface = 0
+
+[node name="Wall21" parent="Geometry" unique_id=2045132412 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 11, -56.5)
+size = Vector3(7, 22, 1)
+surface = 0
+
+[node name="Wall22" parent="Geometry" unique_id=1606422155 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 11, -7.8)
+size = Vector3(9, 22, 1)
+surface = 0
+
+[node name="Wall23" parent="Geometry" unique_id=620961397 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.5, -7.8)
+size = Vector3(6, 17, 1)
+surface = 0
+
+[node name="Wall24" parent="Geometry" unique_id=2050614936 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 11, -7.8)
+size = Vector3(9, 22, 1)
+surface = 0
+
+[node name="ExposedFrame" parent="Geometry" unique_id=659250979 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 6.5, -34)
+size = Vector3(0.39999962, 3, 4)
+surface = 2
+
+[node name="ExposedFrame2" parent="Geometry" unique_id=63534667 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 12.5, -13.5)
+size = Vector3(0.39999962, 5, 3)
+surface = 2
+
+[node name="ExposedFrame3" parent="Geometry" unique_id=593640756 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 6, -46.5)
+size = Vector3(0.39999962, 6, 3)
+surface = 2
+
+[node name="ExposedFrame4" parent="Geometry" unique_id=962407273 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 13.5, -14.5)
+size = Vector3(0.39999962, 3, 5)
+surface = 2
+
+[node name="Plenum" parent="Geometry" unique_id=328182284 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.25, 24.5, -16)
+size = Vector3(0.5, 3, 5)
+
+[node name="Plenum2" parent="Geometry" unique_id=125745078 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 24.5, -16)
+size = Vector3(0.5, 3, 5)
+
+[node name="Plenum3" parent="Geometry" unique_id=350673421 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 24.5, -18.25)
+size = Vector3(5, 3, 0.5)
+
+[node name="Plenum4" parent="Geometry" unique_id=1107756100 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 24.5, -13.75)
+size = Vector3(5, 3, 0.5)
+
+[node name="Plenum5" parent="Geometry" unique_id=1755102326 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 26.25, -16)
+size = Vector3(6, 0.5, 5)
+surface = 2
+
+[node name="Duct" parent="Geometry" unique_id=399438366 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 24.8, -16)
+size = Vector3(5, 1.1999989, 1.2000008)
+surface = 2
+
+[node name="HangingTile" parent="Geometry" unique_id=1086098092 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, -7.5, 21.18, -17.45)
+size = Vector3(4.4, 0.12, 2)
+
+[node name="Plenum6" parent="Geometry" unique_id=898132240 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 24.5, -47)
+size = Vector3(0.5, 3, 7)
+
+[node name="Plenum7" parent="Geometry" unique_id=1340916356 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.25, 24.5, -47)
+size = Vector3(0.5, 3, 7)
+
+[node name="Plenum8" parent="Geometry" unique_id=1039008823 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 24.5, -50.25)
+size = Vector3(5, 3, 0.5)
+
+[node name="Plenum9" parent="Geometry" unique_id=841216218 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 24.5, -43.75)
+size = Vector3(5, 3, 0.5)
+
+[node name="Plenum10" parent="Geometry" unique_id=992353089 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 26.25, -47)
+size = Vector3(6, 0.5, 7)
+surface = 2
+
+[node name="Duct2" parent="Geometry" unique_id=2119331814 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 24.8, -47)
+size = Vector3(5, 1.1999989, 1.199997)
+surface = 2
+
+[node name="HangingTile2" parent="Geometry" unique_id=1474374755 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 7.5, 21.18, -49.45)
+size = Vector3(4.4, 0.12, 2)
+
+[node name="PitFloor" parent="Geometry" unique_id=2094776828 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.5, -30)
+size = Vector3(26, 1, 22)
+
+[node name="PitWall" parent="Geometry" unique_id=959008662 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, -7, -30)
+size = Vector3(1, 12, 22)
+
+[node name="PitWall2" parent="Geometry" unique_id=1939650380 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, -7, -30)
+size = Vector3(1, 12, 22)
+
+[node name="PitWall3" parent="Geometry" unique_id=1557719307 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7, -40.5)
+size = Vector3(24, 12, 1)
+
+[node name="PitWall4" parent="Geometry" unique_id=2099358613 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7, -19.5)
+size = Vector3(24, 12, 1)
+
+[node name="Joist" parent="Geometry" unique_id=265249943 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, -0.7, -30)
+size = Vector3(0.6000004, 0.6, 20)
+surface = 2
+
+[node name="Joist2" parent="Geometry" unique_id=280612842 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -0.7, -30)
+size = Vector3(0.6000004, 0.6, 20)
+surface = 2
+
+[node name="FallenPanel" parent="Geometry" unique_id=1791604829 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, 0, -9.5, -31)
+size = Vector3(11, 7, 11)
+surface = 0
+
+[node name="Rubble" parent="Geometry" unique_id=497245829 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.757652, -0.4365719, -0.48514786, 0.3634792, 0.8996425, -0.2419219, 0.54207593, 0.0069514513, 0.84030074, -7, -10.4, -24)
+size = Vector3(5, 6, 1.4)
+
+[node name="Rubble2" parent="Geometry" unique_id=1447445157 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.6524335, 0.07212067, 0.7544065, -0.30432233, 0.93660784, 0.17364818, -0.69405943, -0.34287664, 0.63302225, 8, -10.2, -37)
+size = Vector3(4, 6, 2)
+surface = 2
+
+[node name="BrokenEdge" parent="Geometry" unique_id=82143145 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.9945219, 0.032301072, 0.09941248, 0, 0.95105654, -0.309017, -0.104528464, 0.30732417, 0.94584656, -8, -0.6, -20.3)
+size = Vector3(5, 1.2, 1.4)
+
+[node name="BrokenEdge2" parent="Geometry" unique_id=694580279 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.9975641, 0.018054303, -0.06737958, 0, 0.9659258, 0.25881904, 0.06975647, -0.25818858, 0.9635729, 7, -0.5, -39.6)
+size = Vector3(6, 1, 1.2)
+
+[node name="Debris" parent="Geometry" unique_id=490698291 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.9013429, -0.09473496, 0.42261827, 0.104528464, 0.9945219, 0, -0.42030314, 0.04417564, 0.90630776, -8, 0.5, -13)
+size = Vector3(3, 1, 2)
+
+[node name="Debris2" parent="Geometry" unique_id=393211161 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.8660254, 0.08682409, 0.49240386, 0, 0.9848077, -0.17364818, -0.5, 0.15038373, 0.8528685, 9, 0.6, -50)
+size = Vector3(2.4, 1.2, 2.4)
+
+[node name="FallenPanel2" parent="Geometry" unique_id=1669428032 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.9781476, -0.2079117, 0, 0.18993679, 0.8935823, -0.40673664, 0.084565304, 0.3978485, 0.9135454, -9, 0.9, -47)
+size = Vector3(4, 0.3, 4)
+surface = 0
+
+[node name="Rubble3" parent="Geometry" unique_id=240058810 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.9191581, -0.19537309, 0.34202012, 0.2079117, 0.9781476, 0, -0.33454618, 0.07110999, 0.9396926, -5.6, 1.2, -56.5)
+size = Vector3(2, 2.4, 2.4)
+
+[node name="Rubble4" parent="Geometry" unique_id=1508401642 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.9027524, 0.09945516, -0.41850537, -0.17195824, 0.97522366, -0.1391731, 0.39429486, 0.1976043, 0.89748764, 5.4, 0.8, -56.4)
+size = Vector3(2.2, 1.6, 2)
+
+[node name="Rubble5" parent="Geometry" unique_id=829043418 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, 0, 0, 0, 1, -3.5, 7.2, -56.5)
+size = Vector3(3.5, 1, 1.2)
+
+[node name="Floor7" parent="Geometry" unique_id=283795027 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -36.5, -109)
+size = Vector3(50, 1, 104)
+
+[node name="Ceiling10" parent="Geometry" unique_id=1248231234 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32.5, -109)
+size = Vector3(50, 1, 104)
+
+[node name="Wall25" parent="Geometry" unique_id=706360411 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, -2, -153.5)
+size = Vector3(1, 68, 15)
+
+[node name="Wall26" parent="Geometry" unique_id=99482890 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, -7, -143)
+size = Vector3(1, 58, 6)
+
+[node name="Wall27" parent="Geometry" unique_id=1628657328 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 29, -143)
+size = Vector3(1, 6, 6)
+
+[node name="Wall28" parent="Geometry" unique_id=1885446213 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, -2, -131)
+size = Vector3(1, 68, 18)
+
+[node name="Wall29" parent="Geometry" unique_id=1401260918 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, -11, -117)
+size = Vector3(1, 50, 10)
+
+[node name="Wall30" parent="Geometry" unique_id=632960537 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 25, -117)
+size = Vector3(1, 14, 10)
+
+[node name="Wall31" parent="Geometry" unique_id=1409741600 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, -2, -100)
+size = Vector3(1, 68, 24)
+
+[node name="Wall32" parent="Geometry" unique_id=1714373451 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, -21, -86)
+size = Vector3(1, 30, 4)
+
+[node name="Wall33" parent="Geometry" unique_id=1816637799 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 17.5, -86)
+size = Vector3(1, 29, 4)
+
+[node name="Wall34" parent="Geometry" unique_id=64158559 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, -2, -70.5)
+size = Vector3(1, 68, 27)
+
+[node name="Wall35" parent="Geometry" unique_id=1729844933 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, -2, -146.5)
+size = Vector3(1, 68, 29)
+
+[node name="Wall36" parent="Geometry" unique_id=2039718566 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, -23, -129)
+size = Vector3(1, 26, 6)
+
+[node name="Wall37" parent="Geometry" unique_id=238113843 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 14.5, -129)
+size = Vector3(1, 35, 6)
+
+[node name="Wall38" parent="Geometry" unique_id=1005989546 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, -2, -98)
+size = Vector3(1, 68, 56)
+
+[node name="Wall39" parent="Geometry" unique_id=770908553 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, -8, -67.5)
+size = Vector3(1, 56, 5)
+
+[node name="Wall40" parent="Geometry" unique_id=860566066 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 29, -67.5)
+size = Vector3(1, 6, 5)
+
+[node name="Wall41" parent="Geometry" unique_id=1728285990 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, -2, -61)
+size = Vector3(1, 68, 8)
+
+[node name="Wall42" parent="Geometry" unique_id=451860025 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, -2, -160.5)
+size = Vector3(21, 68, 1)
+
+[node name="Wall43" parent="Geometry" unique_id=800518572 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8, -160.5)
+size = Vector3(6, 56, 1)
+
+[node name="Wall44" parent="Geometry" unique_id=24626816 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 28.5, -160.5)
+size = Vector3(6, 7, 1)
+
+[node name="Wall45" parent="Geometry" unique_id=737907269 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, -2, -160.5)
+size = Vector3(21, 68, 1)
+
+[node name="Wall46" parent="Geometry" unique_id=2003567881 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, -2, -57.5)
+size = Vector3(19, 68, 1)
+
+[node name="Wall47" parent="Geometry" unique_id=502178232 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -18, -57.5)
+size = Vector3(10, 36, 1)
+
+[node name="Wall48" parent="Geometry" unique_id=1747898493 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19.5, -57.5)
+size = Vector3(10, 25, 1)
+
+[node name="Wall49" parent="Geometry" unique_id=1825489800 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, -2, -57.5)
+size = Vector3(19, 68, 1)
+
+[node name="ExposedFrame5" parent="Geometry" unique_id=1581686674 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.8, -1.5, -86)
+size = Vector3(0.39999962, 9, 4)
+surface = 2
+
+[node name="ExposedFrame6" parent="Geometry" unique_id=990642722 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.8, 24, -143)
+size = Vector3(0.39999962, 4, 6)
+surface = 2
+
+[node name="ExposedFrame7" parent="Geometry" unique_id=1924728629 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.8, 23, -67.5)
+size = Vector3(0.39999962, 6, 5)
+surface = 2
+
+[node name="ExposedFrame8" parent="Geometry" unique_id=1736264108 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.8, -6.5, -129)
+size = Vector3(0.39999962, 7, 6)
+surface = 2
+
+[node name="Pilaster" parent="Geometry" unique_id=1521708820 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.75, -2, -156)
+size = Vector3(0.5, 68, 1.3999939)
+surface = 2
+
+[node name="Pilaster2" parent="Geometry" unique_id=174142466 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.75, -2, -142.57143)
+size = Vector3(0.5, 68, 1.3999939)
+surface = 2
+
+[node name="Pilaster3" parent="Geometry" unique_id=1515784077 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.75, -2, -129.14285)
+size = Vector3(0.5, 68, 1.3999939)
+surface = 2
+
+[node name="Pilaster4" parent="Geometry" unique_id=198167047 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.75, -2, -115.71428)
+size = Vector3(0.5, 68, 1.4000015)
+surface = 2
+
+[node name="Pilaster5" parent="Geometry" unique_id=1786595876 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.75, -2, -102.28572)
+size = Vector3(0.5, 68, 1.4000015)
+surface = 2
+
+[node name="Pilaster6" parent="Geometry" unique_id=1236811975 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.75, -2, -88.85715)
+size = Vector3(0.5, 68, 1.4000015)
+surface = 2
+
+[node name="Pilaster7" parent="Geometry" unique_id=1393120042 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.75, -2, -75.42857)
+size = Vector3(0.5, 68, 1.4000015)
+surface = 2
+
+[node name="Pilaster8" parent="Geometry" unique_id=539400705 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.75, -2, -62)
+size = Vector3(0.5, 68, 1.4000015)
+surface = 2
+
+[node name="Pilaster9" parent="Geometry" unique_id=2119494338 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.75, -2, -156)
+size = Vector3(0.5, 68, 1.3999939)
+surface = 2
+
+[node name="Pilaster10" parent="Geometry" unique_id=1736062401 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.75, -2, -142.57143)
+size = Vector3(0.5, 68, 1.3999939)
+surface = 2
+
+[node name="Pilaster11" parent="Geometry" unique_id=591779923 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.75, -2, -129.14285)
+size = Vector3(0.5, 68, 1.3999939)
+surface = 2
+
+[node name="Pilaster12" parent="Geometry" unique_id=1285622721 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.75, -2, -115.71428)
+size = Vector3(0.5, 68, 1.4000015)
+surface = 2
+
+[node name="Pilaster13" parent="Geometry" unique_id=1508398898 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.75, -2, -102.28572)
+size = Vector3(0.5, 68, 1.4000015)
+surface = 2
+
+[node name="Pilaster14" parent="Geometry" unique_id=2106631208 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.75, -2, -88.85715)
+size = Vector3(0.5, 68, 1.4000015)
+surface = 2
+
+[node name="Pilaster15" parent="Geometry" unique_id=1776106595 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.75, -2, -75.42857)
+size = Vector3(0.5, 68, 1.4000015)
+surface = 2
+
+[node name="Pilaster16" parent="Geometry" unique_id=91193824 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.75, -2, -62)
+size = Vector3(0.5, 68, 1.4000015)
+surface = 2
+
+[node name="Beam" parent="Geometry" unique_id=207430287 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.4, -60)
+size = Vector3(48, 1.2000008, 0.80000305)
+surface = 2
+
+[node name="Beam2" parent="Geometry" unique_id=885121820 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.4, -70.888885)
+size = Vector3(48, 1.2000008, 0.7999954)
+surface = 2
+
+[node name="Beam3" parent="Geometry" unique_id=640058721 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.4, -81.77778)
+size = Vector3(48, 1.2000008, 0.80000305)
+surface = 2
+
+[node name="Beam4" parent="Geometry" unique_id=558152257 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.4, -92.66667)
+size = Vector3(48, 1.2000008, 0.7999954)
+surface = 2
+
+[node name="Beam5" parent="Geometry" unique_id=865534757 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.4, -103.55556)
+size = Vector3(48, 1.2000008, 0.80000305)
+surface = 2
+
+[node name="Beam6" parent="Geometry" unique_id=964691753 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.4, -114.44444)
+size = Vector3(48, 1.2000008, 0.80000305)
+surface = 2
+
+[node name="Beam7" parent="Geometry" unique_id=759771214 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.4, -125.33333)
+size = Vector3(48, 1.2000008, 0.7999954)
+surface = 2
+
+[node name="Beam8" parent="Geometry" unique_id=1806706241 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.4, -136.22223)
+size = Vector3(48, 1.2000008, 0.80000305)
+surface = 2
+
+[node name="Beam9" parent="Geometry" unique_id=1959063026 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.4, -147.11111)
+size = Vector3(48, 1.2000008, 0.80000305)
+surface = 2
+
+[node name="Beam10" parent="Geometry" unique_id=408777937 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.4, -158)
+size = Vector3(48, 1.2000008, 0.7999878)
+surface = 2
+
+[node name="BreachLedge" parent="Geometry" unique_id=774363809 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -59)
+size = Vector3(12, 1, 2)
+
+[node name="Rubble6" parent="Geometry" unique_id=1810716768 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.8951949, 0.15322985, 0.41850537, -0.1035112, 0.98484325, -0.1391731, -0.43348768, 0.08126706, 0.89748764, -4.6, 0.5, -59.1)
+size = Vector3(1.8, 1.1, 1.4)
+
+[node name="Rubble7" parent="Geometry" unique_id=633078577 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.8604357, -0.107467905, -0.49809736, 0.1729874, 0.98106027, 0.08715574, 0.47929707, -0.16115648, 0.8627299, 4.7, 0.35, -59.2)
+size = Vector3(1.6, 0.8, 1.2)
+
+[node name="Catwalk" parent="Geometry" unique_id=615988546 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -72)
+size = Vector3(6, 0.5, 24)
+surface = 2
+
+[node name="Railing" parent="Geometry" unique_id=1467665371 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.025, 0.55, -72)
+size = Vector3(0.14999986, 1.1, 24)
+surface = 2
+
+[node name="Railing2" parent="Geometry" unique_id=1825616806 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.025, 0.55, -72)
+size = Vector3(0.14999986, 1.1, 24)
+surface = 2
+
+[node name="Girder" parent="Geometry" unique_id=1859719832 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, -1, -72)
+size = Vector3(0.4000001, 1, 24)
+surface = 2
+
+[node name="Girder2" parent="Geometry" unique_id=743639438 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, -1, -72)
+size = Vector3(0.4000001, 1, 24)
+surface = 2
+
+[node name="TrestleLeg" parent="Geometry" unique_id=1156709174 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, -19, -63)
+size = Vector3(0.5, 34, 0.5)
+surface = 2
+
+[node name="TrestleLeg2" parent="Geometry" unique_id=1922616593 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, -19, -63)
+size = Vector3(0.5, 34, 0.5)
+surface = 2
+
+[node name="TrestleCap" parent="Geometry" unique_id=585715680 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.75, -63)
+size = Vector3(6.4, 0.5, 0.5999985)
+surface = 2
+
+[node name="TrestleBrace" parent="Geometry" unique_id=778038060 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -6, -63)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace2" parent="Geometry" unique_id=1683190061 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -6, -63)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie" parent="Geometry" unique_id=151932132 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.125, -63)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="TrestleBrace3" parent="Geometry" unique_id=2085954786 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -14, -63)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace4" parent="Geometry" unique_id=125242941 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -14, -63)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie2" parent="Geometry" unique_id=532640162 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -18.125, -63)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="TrestleBrace5" parent="Geometry" unique_id=1348841926 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -22, -63)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace6" parent="Geometry" unique_id=1141003994 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -22, -63)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie3" parent="Geometry" unique_id=506404452 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -26.125, -63)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="TrestleLeg3" parent="Geometry" unique_id=1386451489 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, -19, -72)
+size = Vector3(0.5, 34, 0.5)
+surface = 2
+
+[node name="TrestleLeg4" parent="Geometry" unique_id=1786882049 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, -19, -72)
+size = Vector3(0.5, 34, 0.5)
+surface = 2
+
+[node name="TrestleCap2" parent="Geometry" unique_id=1666321091 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.75, -72)
+size = Vector3(6.4, 0.5, 0.6000061)
+surface = 2
+
+[node name="TrestleBrace7" parent="Geometry" unique_id=540171975 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -6, -72)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace8" parent="Geometry" unique_id=545121123 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -6, -72)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie4" parent="Geometry" unique_id=1296832904 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.125, -72)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="TrestleBrace9" parent="Geometry" unique_id=889138229 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -14, -72)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace10" parent="Geometry" unique_id=1557439729 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -14, -72)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie5" parent="Geometry" unique_id=1171292905 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -18.125, -72)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="TrestleBrace11" parent="Geometry" unique_id=1996004532 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -22, -72)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace12" parent="Geometry" unique_id=2036499044 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -22, -72)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie6" parent="Geometry" unique_id=162768021 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -26.125, -72)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="TrestleLeg5" parent="Geometry" unique_id=507491217 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, -19, -81)
+size = Vector3(0.5, 34, 0.5)
+surface = 2
+
+[node name="TrestleLeg6" parent="Geometry" unique_id=1384909250 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, -19, -81)
+size = Vector3(0.5, 34, 0.5)
+surface = 2
+
+[node name="TrestleCap3" parent="Geometry" unique_id=2062515099 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.75, -81)
+size = Vector3(6.4, 0.5, 0.6000061)
+surface = 2
+
+[node name="TrestleBrace13" parent="Geometry" unique_id=183060166 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -6, -81)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace14" parent="Geometry" unique_id=1903124767 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -6, -81)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie7" parent="Geometry" unique_id=1995956262 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.125, -81)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="TrestleBrace15" parent="Geometry" unique_id=417194168 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -14, -81)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace16" parent="Geometry" unique_id=2077872825 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -14, -81)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie8" parent="Geometry" unique_id=912273405 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -18.125, -81)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="TrestleBrace17" parent="Geometry" unique_id=1568163339 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -22, -81)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace18" parent="Geometry" unique_id=172073246 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -22, -81)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie9" parent="Geometry" unique_id=214891711 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -26.125, -81)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="BrokenGrating" parent="Geometry" unique_id=1648750795 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.95105654, -0.309017, 0, 0.2800645, 0.8619499, 0.42261827, -0.13059624, -0.40193388, 0.90630776, 1.8, -0.6, -84.6)
+size = Vector3(2.4, 0.5, 1.6)
+surface = 2
+
+[node name="BrokenRail" parent="Geometry" unique_id=227752445 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, -2.6, -0.9, -84.5)
+size = Vector3(0.16, 1.4, 1.2)
+surface = 2
+
+[node name="MaintenancePlatform" parent="Geometry" unique_id=2065184376 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, -94)
+size = Vector3(12, 1, 12)
+surface = 0
+
+[node name="PlatformFrame" parent="Geometry" unique_id=1442036691 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.3, -94)
+size = Vector3(12.6, 0.5999999, 12.600006)
+surface = 2
+
+[node name="GantryLeg" parent="Geometry" unique_id=769736845 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, -19.8, -98.6)
+size = Vector3(0.6999998, 32.4, 0.69999695)
+surface = 2
+
+[node name="GantryLeg2" parent="Geometry" unique_id=1674557751 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -19.8, -98.6)
+size = Vector3(0.6999998, 32.4, 0.69999695)
+surface = 2
+
+[node name="GantryLeg3" parent="Geometry" unique_id=106810464 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, -19.8, -89.4)
+size = Vector3(0.6999998, 32.4, 0.69999695)
+surface = 2
+
+[node name="GantryLeg4" parent="Geometry" unique_id=1462951157 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -19.8, -89.4)
+size = Vector3(0.6999998, 32.4, 0.69999695)
+surface = 2
+
+[node name="GantryBrace" parent="Geometry" unique_id=901296787 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.75460553, 0.6561787, 0, -0.6561787, 0.75460553, 0, 0, 0, 1, 0, -7.6, -98.6)
+size = Vector3(12.1918, 0.22, 0.22)
+surface = 2
+
+[node name="GantryBrace2" parent="Geometry" unique_id=799801600 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 0.75460553, 0.6561787, 0, -0.6561787, 0.75460553, -4.6, -7.6, -94)
+size = Vector3(0.22, 0.22, 12.1918)
+surface = 2
+
+[node name="GantryTie" parent="Geometry" unique_id=1294658173 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.75, -98.6)
+size = Vector3(9.2, 0.29999924, 0.3600006)
+surface = 2
+
+[node name="GantryTie2" parent="Geometry" unique_id=4892850 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6000004, -11.75, -94)
+size = Vector3(0.36000013, 0.29999924, 9.199997)
+surface = 2
+
+[node name="GantryBrace3" parent="Geometry" unique_id=768974262 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.75460553, -0.6561787, 0, 0.6561787, 0.75460553, 0, 0, 0, 1, 0, -7.6, -89.4)
+size = Vector3(12.1918, 0.22, 0.22)
+surface = 2
+
+[node name="GantryBrace4" parent="Geometry" unique_id=311052269 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 0.75460553, -0.6561787, 0, 0.6561787, 0.75460553, 4.6, -7.6, -94)
+size = Vector3(0.22, 0.22, 12.1918)
+surface = 2
+
+[node name="GantryTie3" parent="Geometry" unique_id=1564918177 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.75, -89.4)
+size = Vector3(9.2, 0.29999924, 0.3600006)
+surface = 2
+
+[node name="GantryTie4" parent="Geometry" unique_id=126553487 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6000004, -11.75, -94)
+size = Vector3(0.36000013, 0.29999924, 9.199997)
+surface = 2
+
+[node name="GantryBrace5" parent="Geometry" unique_id=1404141250 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.75460553, 0.6561787, 0, -0.6561787, 0.75460553, 0, 0, 0, 1, 0, -15.6, -98.6)
+size = Vector3(12.1918, 0.22, 0.22)
+surface = 2
+
+[node name="GantryBrace6" parent="Geometry" unique_id=99671788 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 0.75460553, 0.6561787, 0, -0.6561787, 0.75460553, -4.6, -15.6, -94)
+size = Vector3(0.22, 0.22, 12.1918)
+surface = 2
+
+[node name="GantryTie5" parent="Geometry" unique_id=1176338505 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -19.75, -98.6)
+size = Vector3(9.2, 0.29999924, 0.3600006)
+surface = 2
+
+[node name="GantryTie6" parent="Geometry" unique_id=1101354900 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6000004, -19.75, -94)
+size = Vector3(0.36000013, 0.29999924, 9.199997)
+surface = 2
+
+[node name="GantryBrace7" parent="Geometry" unique_id=254937538 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.75460553, -0.6561787, 0, 0.6561787, 0.75460553, 0, 0, 0, 1, 0, -15.6, -89.4)
+size = Vector3(12.1918, 0.22, 0.22)
+surface = 2
+
+[node name="GantryBrace8" parent="Geometry" unique_id=1838373322 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 0.75460553, -0.6561787, 0, 0.6561787, 0.75460553, 4.6, -15.6, -94)
+size = Vector3(0.22, 0.22, 12.1918)
+surface = 2
+
+[node name="GantryTie7" parent="Geometry" unique_id=1568362852 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -19.75, -89.4)
+size = Vector3(9.2, 0.29999924, 0.3600006)
+surface = 2
+
+[node name="GantryTie8" parent="Geometry" unique_id=298890413 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6000004, -19.75, -94)
+size = Vector3(0.36000013, 0.29999924, 9.199997)
+surface = 2
+
+[node name="GantryBrace9" parent="Geometry" unique_id=993123981 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.75460553, 0.6561787, 0, -0.6561787, 0.75460553, 0, 0, 0, 1, 0, -23.6, -98.6)
+size = Vector3(12.1918, 0.22, 0.22)
+surface = 2
+
+[node name="GantryBrace10" parent="Geometry" unique_id=1481910661 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 0.75460553, 0.6561787, 0, -0.6561787, 0.75460553, -4.6, -23.6, -94)
+size = Vector3(0.22, 0.22, 12.1918)
+surface = 2
+
+[node name="GantryTie9" parent="Geometry" unique_id=1474393962 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -27.75, -98.6)
+size = Vector3(9.2, 0.29999924, 0.3600006)
+surface = 2
+
+[node name="GantryTie10" parent="Geometry" unique_id=1148990039 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6000004, -27.75, -94)
+size = Vector3(0.36000013, 0.29999924, 9.199997)
+surface = 2
+
+[node name="GantryBrace11" parent="Geometry" unique_id=345510195 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.75460553, -0.6561787, 0, 0.6561787, 0.75460553, 0, 0, 0, 1, 0, -23.6, -89.4)
+size = Vector3(12.1918, 0.22, 0.22)
+surface = 2
+
+[node name="GantryBrace12" parent="Geometry" unique_id=1390091283 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 0.75460553, -0.6561787, 0, 0.6561787, 0.75460553, 4.6, -23.6, -94)
+size = Vector3(0.22, 0.22, 12.1918)
+surface = 2
+
+[node name="GantryTie11" parent="Geometry" unique_id=906055896 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -27.75, -89.4)
+size = Vector3(9.2, 0.29999924, 0.3600006)
+surface = 2
+
+[node name="GantryTie12" parent="Geometry" unique_id=1470466819 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6000004, -27.75, -94)
+size = Vector3(0.36000013, 0.29999924, 9.199997)
+surface = 2
+
+[node name="Ladder" parent="Geometry" unique_id=84312063 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0249996, -19.8, -94)
+size = Vector3(0.1500001, 32.4, 1.199997)
+surface = 2
+
+[node name="PumpHousing" parent="Geometry" unique_id=1794456726 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -32.75, -94)
+size = Vector3(6, 6.5, 6)
+surface = 2
+
+[node name="Catwalk2" parent="Geometry" unique_id=233490473 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.75, -115)
+size = Vector3(6, 0.5, 14)
+surface = 2
+
+[node name="Railing3" parent="Geometry" unique_id=1112379215 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.025, 6.55, -115)
+size = Vector3(0.14999986, 1.0999999, 14)
+surface = 2
+
+[node name="Railing4" parent="Geometry" unique_id=1241518707 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.025, 6.55, -115)
+size = Vector3(0.14999986, 1.0999999, 14)
+surface = 2
+
+[node name="Girder3" parent="Geometry" unique_id=1881066046 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 5, -115)
+size = Vector3(0.4000001, 1, 14)
+surface = 2
+
+[node name="Girder4" parent="Geometry" unique_id=1854373889 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 5, -115)
+size = Vector3(0.4000001, 1, 14)
+surface = 2
+
+[node name="Catwalk3" parent="Geometry" unique_id=302430613 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.75, -133.5)
+size = Vector3(6, 0.5, 13)
+surface = 2
+
+[node name="Railing5" parent="Geometry" unique_id=463892795 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.025, 6.55, -133.5)
+size = Vector3(0.14999986, 1.0999999, 13)
+surface = 2
+
+[node name="Railing6" parent="Geometry" unique_id=150069477 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.025, 6.55, -133.5)
+size = Vector3(0.14999986, 1.0999999, 13)
+surface = 2
+
+[node name="Girder5" parent="Geometry" unique_id=79883768 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 5, -133.5)
+size = Vector3(0.4000001, 1, 13)
+surface = 2
+
+[node name="Girder6" parent="Geometry" unique_id=589615334 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 5, -133.5)
+size = Vector3(0.4000001, 1, 13)
+surface = 2
+
+[node name="Girder7" parent="Geometry" unique_id=1403812444 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 5, -124.5)
+size = Vector3(0.4000001, 1, 5)
+surface = 2
+
+[node name="Girder8" parent="Geometry" unique_id=68993564 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 0.99026805, -0.1391731, 0, 0.1391731, 0.99026805, 2.8, 4.4, -124.5)
+size = Vector3(0.4, 1, 5.1)
+surface = 2
+
+[node name="BrokenGrating2" parent="Geometry" unique_id=68553352 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0.8, 5.18, -122.4)
+size = Vector3(2.2, 0.12, 1.2)
+surface = 2
+
+[node name="BrokenGrating3" parent="Geometry" unique_id=884205581 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 0.88294756, -0.46947157, 0, 0.46947157, 0.88294756, -1.2, 5.28, -126.7)
+size = Vector3(1.8, 0.12, 1)
+surface = 2
+
+[node name="TrestleLeg7" parent="Geometry" unique_id=928103128 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, -16, -110)
+size = Vector3(0.5, 40, 0.5)
+surface = 2
+
+[node name="TrestleLeg8" parent="Geometry" unique_id=1848601017 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, -16, -110)
+size = Vector3(0.5, 40, 0.5)
+surface = 2
+
+[node name="TrestleCap4" parent="Geometry" unique_id=923111920 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, -110)
+size = Vector3(6.4, 0.5, 0.6000061)
+surface = 2
+
+[node name="TrestleBrace19" parent="Geometry" unique_id=579122485 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, 0, -110)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace20" parent="Geometry" unique_id=832091870 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, 0, -110)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie10" parent="Geometry" unique_id=1439840460 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.125, -110)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="TrestleBrace21" parent="Geometry" unique_id=128206676 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -8, -110)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace22" parent="Geometry" unique_id=2178328 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -8, -110)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie11" parent="Geometry" unique_id=1675840751 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.125, -110)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="TrestleBrace23" parent="Geometry" unique_id=1072856683 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -16, -110)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace24" parent="Geometry" unique_id=2055860203 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -16, -110)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie12" parent="Geometry" unique_id=1691767735 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20.125, -110)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="TrestleBrace25" parent="Geometry" unique_id=417816604 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -24, -110)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace26" parent="Geometry" unique_id=266286804 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -24, -110)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie13" parent="Geometry" unique_id=1920982497 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -28.125, -110)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="TrestleLeg9" parent="Geometry" unique_id=2068521290 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, -16, -119)
+size = Vector3(0.5, 40, 0.5)
+surface = 2
+
+[node name="TrestleLeg10" parent="Geometry" unique_id=872832396 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, -16, -119)
+size = Vector3(0.5, 40, 0.5)
+surface = 2
+
+[node name="TrestleCap5" parent="Geometry" unique_id=1445625785 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, -119)
+size = Vector3(6.4, 0.5, 0.6000061)
+surface = 2
+
+[node name="TrestleBrace27" parent="Geometry" unique_id=1306130734 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, 0, -119)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace28" parent="Geometry" unique_id=421210563 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, 0, -119)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie14" parent="Geometry" unique_id=379063310 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.125, -119)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="TrestleBrace29" parent="Geometry" unique_id=1526044052 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -8, -119)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace30" parent="Geometry" unique_id=1649800895 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -8, -119)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie15" parent="Geometry" unique_id=1189444136 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.125, -119)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="TrestleBrace31" parent="Geometry" unique_id=2109880594 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -16, -119)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace32" parent="Geometry" unique_id=1527199124 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -16, -119)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie16" parent="Geometry" unique_id=821870274 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20.125, -119)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="TrestleBrace33" parent="Geometry" unique_id=1466963035 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -24, -119)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace34" parent="Geometry" unique_id=147490414 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -24, -119)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie17" parent="Geometry" unique_id=1672936255 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -28.125, -119)
+size = Vector3(5.6, 0.25, 0.30000305)
+surface = 2
+
+[node name="TrestleLeg11" parent="Geometry" unique_id=1478367590 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, -16, -130)
+size = Vector3(0.5, 40, 0.5)
+surface = 2
+
+[node name="TrestleLeg12" parent="Geometry" unique_id=186386427 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, -16, -130)
+size = Vector3(0.5, 40, 0.5)
+surface = 2
+
+[node name="TrestleCap6" parent="Geometry" unique_id=1406825528 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, -130)
+size = Vector3(6.4, 0.5, 0.6000061)
+surface = 2
+
+[node name="TrestleBrace35" parent="Geometry" unique_id=1648045325 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, 0, -130)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace36" parent="Geometry" unique_id=1307981516 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, 0, -130)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie18" parent="Geometry" unique_id=625570338 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.125, -130)
+size = Vector3(5.6, 0.25, 0.2999878)
+surface = 2
+
+[node name="TrestleBrace37" parent="Geometry" unique_id=1974139175 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -8, -130)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace38" parent="Geometry" unique_id=291416153 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -8, -130)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie19" parent="Geometry" unique_id=156091732 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.125, -130)
+size = Vector3(5.6, 0.25, 0.2999878)
+surface = 2
+
+[node name="TrestleBrace39" parent="Geometry" unique_id=38844330 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -16, -130)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace40" parent="Geometry" unique_id=1695677763 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -16, -130)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie20" parent="Geometry" unique_id=1235913189 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20.125, -130)
+size = Vector3(5.6, 0.25, 0.2999878)
+surface = 2
+
+[node name="TrestleBrace41" parent="Geometry" unique_id=1907838716 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -24, -130)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace42" parent="Geometry" unique_id=364901867 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -24, -130)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie21" parent="Geometry" unique_id=1707762600 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -28.125, -130)
+size = Vector3(5.6, 0.25, 0.2999878)
+surface = 2
+
+[node name="TrestleLeg13" parent="Geometry" unique_id=1780411146 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, -16, -138)
+size = Vector3(0.5, 40, 0.5)
+surface = 2
+
+[node name="TrestleLeg14" parent="Geometry" unique_id=944767657 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, -16, -138)
+size = Vector3(0.5, 40, 0.5)
+surface = 2
+
+[node name="TrestleCap7" parent="Geometry" unique_id=220293335 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, -138)
+size = Vector3(6.4, 0.5, 0.6000061)
+surface = 2
+
+[node name="TrestleBrace43" parent="Geometry" unique_id=169292851 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, 0, -138)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace44" parent="Geometry" unique_id=1795080390 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, 0, -138)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie22" parent="Geometry" unique_id=238784391 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.125, -138)
+size = Vector3(5.6, 0.25, 0.2999878)
+surface = 2
+
+[node name="TrestleBrace45" parent="Geometry" unique_id=1081644230 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -8, -138)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace46" parent="Geometry" unique_id=1912066795 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -8, -138)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie23" parent="Geometry" unique_id=536973220 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.125, -138)
+size = Vector3(5.6, 0.25, 0.2999878)
+surface = 2
+
+[node name="TrestleBrace47" parent="Geometry" unique_id=166875463 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -16, -138)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace48" parent="Geometry" unique_id=999954033 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -16, -138)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie24" parent="Geometry" unique_id=637839932 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20.125, -138)
+size = Vector3(5.6, 0.25, 0.2999878)
+surface = 2
+
+[node name="TrestleBrace49" parent="Geometry" unique_id=955347025 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0.8192319, 0.5734623, 0, 0, 0, 1, 0, -24, -138)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleBrace50" parent="Geometry" unique_id=1633226454 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.5734623, 0.8192319, 0, -0.8192319, 0.5734623, 0, 0, 0, 1, 0, -24, -138)
+size = Vector3(9.7652445, 0.18, 0.18)
+surface = 2
+
+[node name="TrestleTie25" parent="Geometry" unique_id=99627780 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -28.125, -138)
+size = Vector3(5.6, 0.25, 0.2999878)
+surface = 2
+
+[node name="BrokenGrating4" parent="Geometry" unique_id=1466054598 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.9659258, 0.25881904, 0, -0.23456971, 0.87542605, -0.42261827, -0.10938165, 0.4082179, 0.90630776, -1.5, 5.4, -107.4)
+size = Vector3(2.4, 0.5, 1.6)
+surface = 2
+
+[node name="LiftPost" parent="Geometry" unique_id=317269794 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, -6.5, -139.8)
+size = Vector3(0.4000001, 59, 0.3999939)
+surface = 2
+
+[node name="LiftPost2" parent="Geometry" unique_id=1849717076 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -6.5, -139.8)
+size = Vector3(0.4000001, 59, 0.3999939)
+surface = 2
+
+[node name="LiftPost3" parent="Geometry" unique_id=187463177 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, -6.5, -146.2)
+size = Vector3(0.4000001, 59, 0.3999939)
+surface = 2
+
+[node name="LiftPost4" parent="Geometry" unique_id=728403916 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -6.5, -146.2)
+size = Vector3(0.4000001, 59, 0.3999939)
+surface = 2
+
+[node name="LiftHead" parent="Geometry" unique_id=1503911021 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.3, -143)
+size = Vector3(7.2, 0.6000004, 6.799988)
+surface = 2
+
+[node name="LiftTie" parent="Geometry" unique_id=18871897 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 12.2, -143)
+size = Vector3(0.29999995, 0.39999962, 6.399994)
+surface = 2
+
+[node name="LiftTie2" parent="Geometry" unique_id=1967725704 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 12.2, -143)
+size = Vector3(0.29999995, 0.39999962, 6.399994)
+surface = 2
+
+[node name="Landing" parent="Geometry" unique_id=721691173 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19.5, -153.3)
+size = Vector3(16, 1, 13.399994)
+
+[node name="Landing2" parent="Geometry" unique_id=1788228633 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19.5, -146.3)
+size = Vector3(6.4, 1, 0.6000061)
+
+[node name="LandingPad" parent="Geometry" unique_id=375440447 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.005001, -153)
+size = Vector3(10, 0.050001144, 10)
+surface = 3
+
+[node name="LandingFrame" parent="Geometry" unique_id=1197258834 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.3, -153.3)
+size = Vector3(16.6, 1.3999996, 13.399994)
+surface = 2
+
+[node name="LandingColumn" parent="Geometry" unique_id=1600886303 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, -9.2, -151)
+size = Vector3(1, 53.6, 1)
+surface = 2
+
+[node name="LandingBrace" parent="Geometry" unique_id=266668660 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 0.745476, -0.66653246, 0, 0.66653246, 0.745476, -7.4, 13.8, -155.25)
+size = Vector3(0.4, 0.4, 11.4)
+surface = 2
+
+[node name="Railing7" parent="Geometry" unique_id=909922475 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 20.55, -153.3)
+size = Vector3(0.15999985, 1.1000004, 13.399994)
+surface = 2
+
+[node name="LandingColumn2" parent="Geometry" unique_id=454208794 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, -9.2, -151)
+size = Vector3(1, 53.6, 1)
+surface = 2
+
+[node name="LandingBrace2" parent="Geometry" unique_id=450465153 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 0.745476, -0.66653246, 0, 0.66653246, 0.745476, 7.4, 13.8, -155.25)
+size = Vector3(0.4, 0.4, 11.4)
+surface = 2
+
+[node name="Railing8" parent="Geometry" unique_id=311758051 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 20.55, -153.3)
+size = Vector3(0.15999985, 1.1000004, 13.399994)
+surface = 2
+
+[node name="Railing9" parent="Geometry" unique_id=1297457568 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 20.55, -146.675)
+size = Vector3(4.4, 1.1000004, 0.1499939)
+surface = 2
+
+[node name="Railing10" parent="Geometry" unique_id=1487618227 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 20.55, -146.675)
+size = Vector3(4.4, 1.1000004, 0.1499939)
+surface = 2
+
+[node name="Tank" parent="Geometry" unique_id=592629748 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, -21, -73)
+size = Vector3(9, 30, 10)
+surface = 2
+
+[node name="TankBand" parent="Geometry" unique_id=85005413 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, -27.7, -73)
+size = Vector3(9.5, 0.6000004, 10.5)
+
+[node name="TankBand2" parent="Geometry" unique_id=2075870444 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, -21.7, -73)
+size = Vector3(9.5, 0.6000004, 10.5)
+
+[node name="TankBand3" parent="Geometry" unique_id=1719411268 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, -15.7, -73)
+size = Vector3(9.5, 0.6000004, 10.5)
+
+[node name="TankBand4" parent="Geometry" unique_id=2013039624 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, -9.7, -73)
+size = Vector3(9.5, 0.6000004, 10.5)
+
+[node name="TankCap" parent="Geometry" unique_id=1731745874 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, -5.6, -73)
+size = Vector3(6, 0.8000002, 7)
+
+[node name="Pipe" parent="Geometry" unique_id=759205077 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, -3.1, -73)
+size = Vector3(7.5, 1, 1)
+surface = 2
+
+[node name="Pipe2" parent="Geometry" unique_id=1992021037 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, -4.3999996, -73)
+size = Vector3(1, 1.5999999, 1)
+surface = 2
+
+[node name="Tank2" parent="Geometry" unique_id=913314394 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -19, -106)
+size = Vector3(8, 34, 12)
+surface = 2
+
+[node name="TankBand5" parent="Geometry" unique_id=405081823 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -27.7, -106)
+size = Vector3(8.5, 0.6000004, 12.5)
+
+[node name="TankBand6" parent="Geometry" unique_id=679331970 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -21.7, -106)
+size = Vector3(8.5, 0.6000004, 12.5)
+
+[node name="TankBand7" parent="Geometry" unique_id=537595691 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -15.7, -106)
+size = Vector3(8.5, 0.6000004, 12.5)
+
+[node name="TankBand8" parent="Geometry" unique_id=1915328420 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -9.7, -106)
+size = Vector3(8.5, 0.6000004, 12.5)
+
+[node name="TankBand9" parent="Geometry" unique_id=1629169203 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -3.7, -106)
+size = Vector3(8.5, 0.5999999, 12.5)
+
+[node name="TankCap2" parent="Geometry" unique_id=1866789255 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -1.6, -106)
+size = Vector3(5, 0.79999995, 9)
+
+[node name="Pipe3" parent="Geometry" unique_id=1363809099 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 0.9, -106)
+size = Vector3(7, 1, 1)
+surface = 2
+
+[node name="Pipe4" parent="Geometry" unique_id=1712550831 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -0.40000004, -106)
+size = Vector3(1, 1.6, 1)
+surface = 2
+
+[node name="Tank3" parent="Geometry" unique_id=239050217 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, -23, -131)
+size = Vector3(8, 26, 10)
+surface = 2
+
+[node name="TankBand10" parent="Geometry" unique_id=219607831 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, -27.7, -131)
+size = Vector3(8.5, 0.6000004, 10.5)
+
+[node name="TankBand11" parent="Geometry" unique_id=1725531441 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, -21.7, -131)
+size = Vector3(8.5, 0.6000004, 10.5)
+
+[node name="TankBand12" parent="Geometry" unique_id=934410719 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, -15.7, -131)
+size = Vector3(8.5, 0.6000004, 10.5)
+
+[node name="TankCap3" parent="Geometry" unique_id=1440975656 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, -9.6, -131)
+size = Vector3(5, 0.8000002, 7)
+
+[node name="Pipe5" parent="Geometry" unique_id=14419441 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, -7.1, -131)
+size = Vector3(7, 1, 1)
+surface = 2
+
+[node name="Pipe6" parent="Geometry" unique_id=1226231945 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, -8.4, -131)
+size = Vector3(1, 1.5999999, 1)
+surface = 2
+
+[node name="Pipe7" parent="Geometry" unique_id=1227689430 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.9, 10.4, -109)
+size = Vector3(0.79999924, 0.8000002, 102)
+surface = 2
+
+[node name="Pipe8" parent="Geometry" unique_id=739174579 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.9, 12, -109)
+size = Vector3(0.79999924, 0.79999924, 102)
+surface = 2
+
+[node name="PipeBracket" parent="Geometry" unique_id=1888793133 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.9, 9.8, -156)
+size = Vector3(1.2000008, 0.39999962, 0.6000061)
+surface = 2
+
+[node name="PipeBracket2" parent="Geometry" unique_id=581913131 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.9, 9.8, -142.57143)
+size = Vector3(1.2000008, 0.39999962, 0.6000061)
+surface = 2
+
+[node name="PipeBracket3" parent="Geometry" unique_id=1136952001 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.9, 9.8, -129.14285)
+size = Vector3(1.2000008, 0.39999962, 0.6000061)
+surface = 2
+
+[node name="PipeBracket4" parent="Geometry" unique_id=819411331 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.9, 9.8, -115.71428)
+size = Vector3(1.2000008, 0.39999962, 0.5999985)
+surface = 2
+
+[node name="PipeBracket5" parent="Geometry" unique_id=1039725651 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.9, 9.8, -102.28572)
+size = Vector3(1.2000008, 0.39999962, 0.5999985)
+surface = 2
+
+[node name="PipeBracket6" parent="Geometry" unique_id=2014397165 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.9, 9.8, -88.85715)
+size = Vector3(1.2000008, 0.39999962, 0.5999985)
+surface = 2
+
+[node name="PipeBracket7" parent="Geometry" unique_id=1685904333 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.9, 9.8, -75.42857)
+size = Vector3(1.2000008, 0.39999962, 0.5999985)
+surface = 2
+
+[node name="PipeBracket8" parent="Geometry" unique_id=508122468 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.9, 9.8, -62)
+size = Vector3(1.2000008, 0.39999962, 0.5999985)
+surface = 2
+
+[node name="Pipe9" parent="Geometry" unique_id=289869967 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.9, 10.4, -109)
+size = Vector3(0.79999924, 0.8000002, 102)
+surface = 2
+
+[node name="Pipe10" parent="Geometry" unique_id=1668828474 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.9, 12, -109)
+size = Vector3(0.79999924, 0.79999924, 102)
+surface = 2
+
+[node name="PipeBracket9" parent="Geometry" unique_id=1269730541 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.9, 9.8, -156)
+size = Vector3(1.2000008, 0.39999962, 0.6000061)
+surface = 2
+
+[node name="PipeBracket10" parent="Geometry" unique_id=973691821 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.9, 9.8, -142.57143)
+size = Vector3(1.2000008, 0.39999962, 0.6000061)
+surface = 2
+
+[node name="PipeBracket11" parent="Geometry" unique_id=577173221 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.9, 9.8, -129.14285)
+size = Vector3(1.2000008, 0.39999962, 0.6000061)
+surface = 2
+
+[node name="PipeBracket12" parent="Geometry" unique_id=609712526 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.9, 9.8, -115.71428)
+size = Vector3(1.2000008, 0.39999962, 0.5999985)
+surface = 2
+
+[node name="PipeBracket13" parent="Geometry" unique_id=1028078930 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.9, 9.8, -102.28572)
+size = Vector3(1.2000008, 0.39999962, 0.5999985)
+surface = 2
+
+[node name="PipeBracket14" parent="Geometry" unique_id=1656223185 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.9, 9.8, -88.85715)
+size = Vector3(1.2000008, 0.39999962, 0.5999985)
+surface = 2
+
+[node name="PipeBracket15" parent="Geometry" unique_id=2111952078 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.9, 9.8, -75.42857)
+size = Vector3(1.2000008, 0.39999962, 0.5999985)
+surface = 2
+
+[node name="PipeBracket16" parent="Geometry" unique_id=1585191109 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.9, 9.8, -62)
+size = Vector3(1.2000008, 0.39999962, 0.5999985)
+surface = 2
+
+[node name="OldWalkway" parent="Geometry" unique_id=794220450 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 15.8, -78)
+size = Vector3(4, 0.39999962, 36)
+surface = 2
+
+[node name="Railing11" parent="Geometry" unique_id=1898075250 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.974998, 16.55, -78)
+size = Vector3(0.14999962, 1.1000004, 36)
+surface = 2
+
+[node name="WalkwayBracket" parent="Geometry" unique_id=237226174 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 15.475, -63)
+size = Vector3(3.5, 0.25, 0.23999786)
+surface = 2
+
+[node name="WalkwayBracket2" parent="Geometry" unique_id=1804185079 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.79758394, 0.603208, 0, -0.603208, 0.79758394, 0, 0, 0, 1, 22.15, 14, -63)
+size = Vector3(4.75, 0.22, 0.22)
+surface = 2
+
+[node name="WalkwayBracket3" parent="Geometry" unique_id=821628715 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 15.475, -71)
+size = Vector3(3.5, 0.25, 0.2400055)
+surface = 2
+
+[node name="WalkwayBracket4" parent="Geometry" unique_id=1482606469 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.79758394, 0.603208, 0, -0.603208, 0.79758394, 0, 0, 0, 1, 22.15, 14, -71)
+size = Vector3(4.75, 0.22, 0.22)
+surface = 2
+
+[node name="WalkwayBracket5" parent="Geometry" unique_id=121433349 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 15.475, -79)
+size = Vector3(3.5, 0.25, 0.2400055)
+surface = 2
+
+[node name="WalkwayBracket6" parent="Geometry" unique_id=114707175 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.79758394, 0.603208, 0, -0.603208, 0.79758394, 0, 0, 0, 1, 22.15, 14, -79)
+size = Vector3(4.75, 0.22, 0.22)
+surface = 2
+
+[node name="WalkwayBracket7" parent="Geometry" unique_id=362269861 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 15.475, -87)
+size = Vector3(3.5, 0.25, 0.2400055)
+surface = 2
+
+[node name="WalkwayBracket8" parent="Geometry" unique_id=2097207107 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.79758394, 0.603208, 0, -0.603208, 0.79758394, 0, 0, 0, 1, 22.15, 14, -87)
+size = Vector3(4.75, 0.22, 0.22)
+surface = 2
+
+[node name="OldWalkway2" parent="Geometry" unique_id=2081615122 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 15.8, -132)
+size = Vector3(4, 0.39999962, 52)
+surface = 2
+
+[node name="Railing12" parent="Geometry" unique_id=1501494821 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.974998, 16.55, -132)
+size = Vector3(0.14999962, 1.1000004, 52)
+surface = 2
+
+[node name="WalkwayBracket9" parent="Geometry" unique_id=1721867743 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 15.475, -109)
+size = Vector3(3.5, 0.25, 0.2400055)
+surface = 2
+
+[node name="WalkwayBracket10" parent="Geometry" unique_id=1917741308 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.79758394, 0.603208, 0, -0.603208, 0.79758394, 0, 0, 0, 1, 22.15, 14, -109)
+size = Vector3(4.75, 0.22, 0.22)
+surface = 2
+
+[node name="WalkwayBracket11" parent="Geometry" unique_id=1484093399 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 15.475, -117)
+size = Vector3(3.5, 0.25, 0.2400055)
+surface = 2
+
+[node name="WalkwayBracket12" parent="Geometry" unique_id=838640878 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.79758394, 0.603208, 0, -0.603208, 0.79758394, 0, 0, 0, 1, 22.15, 14, -117)
+size = Vector3(4.75, 0.22, 0.22)
+surface = 2
+
+[node name="WalkwayBracket13" parent="Geometry" unique_id=1586423206 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 15.475, -125)
+size = Vector3(3.5, 0.25, 0.2400055)
+surface = 2
+
+[node name="WalkwayBracket14" parent="Geometry" unique_id=600914068 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.79758394, 0.603208, 0, -0.603208, 0.79758394, 0, 0, 0, 1, 22.15, 14, -125)
+size = Vector3(4.75, 0.22, 0.22)
+surface = 2
+
+[node name="WalkwayBracket15" parent="Geometry" unique_id=1707786319 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 15.475, -133)
+size = Vector3(3.5, 0.25, 0.23999023)
+surface = 2
+
+[node name="WalkwayBracket16" parent="Geometry" unique_id=1906191251 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.79758394, 0.603208, 0, -0.603208, 0.79758394, 0, 0, 0, 1, 22.15, 14, -133)
+size = Vector3(4.75, 0.22, 0.22)
+surface = 2
+
+[node name="WalkwayBracket17" parent="Geometry" unique_id=1858524426 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 15.475, -141)
+size = Vector3(3.5, 0.25, 0.23999023)
+surface = 2
+
+[node name="WalkwayBracket18" parent="Geometry" unique_id=834611051 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.79758394, 0.603208, 0, -0.603208, 0.79758394, 0, 0, 0, 1, 22.15, 14, -141)
+size = Vector3(4.75, 0.22, 0.22)
+surface = 2
+
+[node name="WalkwayBracket19" parent="Geometry" unique_id=894848931 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 15.475, -149)
+size = Vector3(3.5, 0.25, 0.23999023)
+surface = 2
+
+[node name="WalkwayBracket20" parent="Geometry" unique_id=936729709 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.79758394, 0.603208, 0, -0.603208, 0.79758394, 0, 0, 0, 1, 22.15, 14, -149)
+size = Vector3(4.75, 0.22, 0.22)
+surface = 2
+
+[node name="FallenWalkway" parent="Geometry" unique_id=1208139839 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 0.42261824, 0.9063078, 0, -0.9063078, 0.42261824, 22, 11.17, -98.31)
+size = Vector3(4, 0.4, 10)
+surface = 2
+
+[node name="ObservationFloor" parent="Geometry" unique_id=1607311339 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 13.5, -117)
+size = Vector3(7, 1, 14)
+
+[node name="ObservationCeiling" parent="Geometry" unique_id=1668782538 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 19.5, -117)
+size = Vector3(7, 1, 14)
+
+[node name="ObservationWall" parent="Geometry" unique_id=162340827 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.5, 16.5, -117)
+size = Vector3(1, 5, 14)
+
+[node name="ObservationWall2" parent="Geometry" unique_id=205172511 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 16.5, -123.5)
+size = Vector3(6, 5, 1)
+
+[node name="ObservationWall3" parent="Geometry" unique_id=987250580 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 16.5, -110.5)
+size = Vector3(6, 5, 1)
+
+[node name="ObservationGlass" parent="Geometry" unique_id=1083830836 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 16, -117)
+size = Vector3(0.11999893, 4, 10)
+surface = 4
+
+[node name="Console" parent="Geometry" unique_id=623374263 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.3, 14.5, -117)
+size = Vector3(1.8000011, 1, 8)
+surface = 2
+
+[node name="ConsolePanel" parent="Geometry" unique_id=613212751 instance=ExtResource("3_ldloi")]
+transform = Transform3D(0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 0, 0, 1, -26, 15.3, -117)
+size = Vector3(0.8, 0.6, 6.4)
+
+[node name="Cabinet" parent="Geometry" unique_id=1486214201 instance=ExtResource("3_ldloi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 14.8, -115.3)
+size = Vector3(1.2000008, 1.6000004, 1.4000015)
+surface = 2
+
+[node name="TippedChair" parent="Geometry" unique_id=1869289117 instance=ExtResource("3_ldloi")]
+transform = Transform3D(-3.7855173e-08, -0.8660254, 0.5, 1, -4.371139e-08, 0, 2.1855694e-08, 0.5, 0.8660254, -28.6, 14.3, -119.2)
+size = Vector3(0.6, 0.8, 0.6)
+surface = 2
+
+[node name="Elements" type="Node3D" parent="." unique_id=1516241979]
+
+[node name="ChamberSign" parent="Elements" unique_id=1832002948 instance=ExtResource("4_exmap")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.92, 2.6, -5)
+
+[node name="Goo" parent="Elements" unique_id=1185884658 instance=ExtResource("5_1xerr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9, -30)
+size = Vector3(24, 4, 20)
+
+[node name="Goo2" parent="Elements" unique_id=1490641498 instance=ExtResource("5_1xerr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -32, -109)
+size = Vector3(48, 4, 102)
+
+[node name="KillZone" parent="Elements" unique_id=1018286714 instance=ExtResource("6_sgnbg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, -109)
+size = Vector3(48, 8, 102)
+
+[node name="Lift" parent="Elements" unique_id=930231773 instance=ExtResource("7_luuku")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7, -143)
+size = Vector3(6, 0.6, 6)
+surface = 1
+travel = Vector3(0, 14, 0)
+pause_time = 2.5
+
+[node name="Checkpoint" parent="Elements" unique_id=1267912359 instance=ExtResource("8_hwauf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17)
+size = Vector3(24, 6, 2)
+checkpoint = true
+
+[node name="Checkpoint2" parent="Elements" unique_id=677272097 instance=ExtResource("8_hwauf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -46)
+size = Vector3(24, 6, 6)
+checkpoint = true
+
+[node name="Trigger" parent="Elements" unique_id=199099682 instance=ExtResource("8_hwauf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+size = Vector3(24, 6, 4)
+announcer_line = &"ch10_breach"
+
+[node name="Checkpoint3" parent="Elements" unique_id=1338852978 instance=ExtResource("8_hwauf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -63)
+size = Vector3(6, 4, 4)
+checkpoint = true
+
+[node name="Trigger2" parent="Elements" unique_id=1523712324 instance=ExtResource("8_hwauf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -61)
+size = Vector3(6, 4, 2)
+announcer_line = &"ch10_outside"
+
+[node name="Trigger3" parent="Elements" unique_id=2057007043 instance=ExtResource("8_hwauf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -76)
+size = Vector3(6, 4, 4)
+announcer_line = &"ch10_gap"
+
+[node name="Checkpoint4" parent="Elements" unique_id=1215775557 instance=ExtResource("8_hwauf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -114)
+size = Vector3(6, 4, 8)
+checkpoint = true
+
+[node name="Checkpoint5" parent="Elements" unique_id=700439217 instance=ExtResource("8_hwauf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -131)
+size = Vector3(6, 4, 4)
+checkpoint = true
+
+[node name="Trigger4" parent="Elements" unique_id=1859181251 instance=ExtResource("8_hwauf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -134)
+size = Vector3(6, 4, 4)
+announcer_line = &"ch10_lift"
+
+[node name="Checkpoint6" parent="Elements" unique_id=370241118 instance=ExtResource("8_hwauf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, -152)
+size = Vector3(16, 6, 10)
+checkpoint = true
+
+[node name="Lights" type="Node3D" parent="." unique_id=520082032]
+
+[node name="Light" parent="Lights" unique_id=1926815859 instance=ExtResource("9_td5xo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -4.8)
+size = Vector2(2.4, 0.7)
+energy = 1.4
+light_range = 9.0
+
+[node name="Light2" parent="Lights" unique_id=1457676841 instance=ExtResource("9_td5xo")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 5.070521e-07, 25, -164.5)
+size = Vector2(2.4, 0.7)
+energy = 1.4
+light_range = 9.0
+
+[node name="Light3" parent="Lights" unique_id=1270417934 instance=ExtResource("9_td5xo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22, -31)
+size = Vector2(3, 3)
+color = Color(1, 0.95, 0.82, 1)
+energy = 4.0
+light_range = 40.0
+shadows = true
+
+[node name="Light4" parent="Lights" unique_id=1294609647 instance=ExtResource("9_td5xo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6, 22, -12)
+energy = 1.8
+light_range = 18.0
+flicker = true
+
+[node name="Light5" parent="Lights" unique_id=659261373 instance=ExtResource("9_td5xo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.5, 22, -46)
+energy = 1.8
+light_range = 18.0
+flicker = true
+
+[node name="Light6" parent="Lights" unique_id=384879083 instance=ExtResource("9_td5xo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6, 22, -52)
+energy = 1.8
+light_range = 18.0
+flicker = true
+
+[node name="Light7" parent="Lights" unique_id=99352850 instance=ExtResource("9_td5xo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 32, -65)
+size = Vector2(3, 1)
+energy = 3.6
+light_range = 60.0
+
+[node name="Light8" parent="Lights" unique_id=2021843290 instance=ExtResource("9_td5xo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32, -98)
+size = Vector2(3, 3)
+color = Color(1, 0.95, 0.82, 1)
+energy = 6.0
+light_range = 60.0
+shadows = true
+
+[node name="Light9" parent="Lights" unique_id=21617747 instance=ExtResource("9_td5xo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 32, -120)
+size = Vector2(3, 1)
+energy = 3.4
+light_range = 60.0
+flicker = true
+
+[node name="Light10" parent="Lights" unique_id=147814650 instance=ExtResource("9_td5xo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 32, -141.5)
+size = Vector2(3, 1)
+energy = 3.8
+light_range = 60.0
+
+[node name="Light11" parent="Lights" unique_id=1051172543 instance=ExtResource("9_td5xo")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 23.95, 6, -82.2)
+energy = 1.4
+light_range = 22.0
+flicker = true
+
+[node name="Light12" parent="Lights" unique_id=1921429814 instance=ExtResource("9_td5xo")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 23.95, 6, -109)
+energy = 1.4
+light_range = 22.0
+flicker = true
+
+[node name="Light13" parent="Lights" unique_id=375172200 instance=ExtResource("9_td5xo")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 23.95, 6, -135.9)
+energy = 1.4
+light_range = 22.0
+flicker = true
+
+[node name="Light14" parent="Lights" unique_id=788897567 instance=ExtResource("9_td5xo")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -23.95, 6, -95.6)
+energy = 1.4
+light_range = 22.0
+
+[node name="Light15" parent="Lights" unique_id=1784449935 instance=ExtResource("9_td5xo")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -23.95, 6, -149.3)
+energy = 1.4
+light_range = 22.0
+flicker = true
+
+[node name="Light16" parent="Lights" unique_id=165901627 instance=ExtResource("9_td5xo")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -11, 12, -58.05)
+size = Vector2(4, 0.8)
+energy = 2.0
+light_range = 30.0
+
+[node name="Light17" parent="Lights" unique_id=920163476 instance=ExtResource("9_td5xo")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 11, 12, -58.05)
+size = Vector2(4, 0.8)
+energy = 2.0
+light_range = 30.0
+
+[node name="Light18" parent="Lights" unique_id=1268696740 instance=ExtResource("9_td5xo")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 27.5, -159.95)
+size = Vector2(5, 0.8)
+energy = 2.4
+light_range = 26.0
+
+[node name="Light19" parent="Lights" unique_id=1141637959 instance=ExtResource("9_td5xo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28, 19, -117)
+size = Vector2(2, 0.6)
+color = Color(1, 0.9, 0.75, 1)
+energy = 1.3
+light_range = 9.0
+flicker = true

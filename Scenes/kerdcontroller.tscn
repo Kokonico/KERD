@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://blm0tdxbgt7lu"]
 
 [ext_resource type="Script" uid="uid://bhjwmqqe0nwws" path="res://Scripts/kerdcontroller.gd" id="1_jxr70"]
-[ext_resource type="PackedScene" uid="uid://cgtfkuo165vto" path="res://Models/KERD KERDL.blend" id="2_kkc3g"]
-[ext_resource type="AudioStream" uid="uid://dje6g2t5yciqr" path="res://Audio/SFX/u_xg7ssi08yr-laser-381976.mp3" id="3_mpn3t"]
+[ext_resource type="PackedScene" uid="uid://dojvm3r0b4428" path="res://Models/KERDL V2 DEMO.blend" id="3_26vli"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://Scenes/Effects/kerdl_fx.tscn" id="4_fx"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_evqjr"]
 
@@ -55,6 +56,8 @@ radius = 0.25
 
 [node name="KERDCONTROLLER" type="CharacterBody3D" unique_id=1074140629]
 collision_layer = 4
+collision_mask = 9
+floor_snap_length = 0.3
 script = ExtResource("1_jxr70")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1465338134]
@@ -68,9 +71,6 @@ shape = SubResource("CapsuleShape3D_evqjr")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 
 [node name="Gun" type="Node3D" parent="ViewModel" unique_id=566331036]
-
-[node name="KERD KERDL" parent="ViewModel/Gun" unique_id=1190322333 instance=ExtResource("2_kkc3g")]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.25, -0.25, -0.5)
 
 [node name="ShootingEverywhere" type="GPUParticles3D" parent="ViewModel/Gun" unique_id=391455321]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.15, -0.77)
@@ -86,13 +86,19 @@ process_material = SubResource("ParticleProcessMaterial_mpn3t")
 draw_pass_1 = SubResource("TubeTrailMesh_7quhj")
 
 [node name="HoldSpring" type="SpringArm3D" parent="ViewModel/Gun" unique_id=1827364519]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.3, 0)
 shape = SubResource("SphereShape3D_hold")
-spring_length = 1.5
+spring_length = 2.6
 margin = 0.05
 
 [node name="HoldPoint" type="Node3D" parent="ViewModel/Gun/HoldSpring" unique_id=1364074628]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.6)
+
+[node name="KERDL V2 DEMO" parent="ViewModel/Gun" unique_id=1203231292 instance=ExtResource("3_26vli")]
+transform = Transform3D(0.14780061, 0, 0.025592536, 0.0050556203, 0.14704415, -0.029196942, -0.025088217, 0.02963141, 0.14488809, 0.3701947, -0.3327982, -0.23423806)
+
+[node name="KerdlFX" parent="ViewModel/Gun" unique_id=475278243 instance=ExtResource("4_fx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, -0.25, -0.84)
 
 [node name="Pivot" type="Node3D" parent="." unique_id=76908039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
@@ -101,5 +107,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 fov = 90.0
 far = 400000.0
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=251292888]
-stream = ExtResource("3_mpn3t")
+[node name="HUD" parent="." unique_id=776945230 instance=ExtResource("3_hud")]
+
+[editable path="ViewModel/Gun/KERDL V2 DEMO"]

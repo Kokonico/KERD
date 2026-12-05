@@ -3,14 +3,18 @@
 [ext_resource type="Script" uid="uid://cc5dqpm7sdp51" path="res://Scripts/main_menu.gd" id="1_menu"]
 [ext_resource type="Texture2D" uid="uid://cdplkohcxnwll" path="res://Textures/Pasted 2026-11-15 at 17.33.29.png" id="2_1ehe0"]
 [ext_resource type="Texture2D" uid="uid://b0mts7pe3thqt" path="res://Textures/titile.png" id="2_48xlc"]
+[ext_resource type="Theme" path="res://UI/theme.tres" id="4_theme"]
 
-[sub_resource type="Gradient" id="Gradient_ce3w2"]
-colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+[sub_resource type="Gradient" id="Gradient_side"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0, 0, 0, 0.88, 0, 0, 0, 0.55, 0, 0, 0, 0)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_evqjr"]
-gradient = SubResource("Gradient_ce3w2")
-fill = 1
-fill_from = Vector2(0.5304878, 0.49390244)
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_side"]
+gradient = SubResource("Gradient_side")
+
+[sub_resource type="LabelSettings" id="LabelSettings_heading"]
+font_size = 30
+font_color = Color(0.42, 0.95, 0.45, 1)
 
 [node name="MainMenu" type="Control" unique_id=907841187]
 layout_mode = 3
@@ -19,6 +23,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("4_theme")
 script = ExtResource("1_menu")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1006938594]
@@ -29,55 +34,105 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_1ehe0")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="TextureRect2" type="TextureRect" parent="." unique_id=905216892]
+[node name="SideShade" type="TextureRect" parent="."]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 9
 anchor_bottom = 1.0
-offset_left = 344.5
-offset_right = -348.0
-offset_bottom = -466.0
-grow_horizontal = 2
+offset_right = 760.0
 grow_vertical = 2
-texture = SubResource("GradientTexture2D_evqjr")
+texture = SubResource("GradientTexture2D_side")
+expand_mode = 1
 
-[node name="Label" type="TextureRect" parent="." unique_id=1242654601]
+[node name="Content" type="VBoxContainer" parent="."]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -231.5
-offset_right = 1312.5
-offset_bottom = 660.0
-grow_horizontal = 2
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("2_48xlc")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1006376383]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = 4
 anchor_top = 0.5
-anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
+offset_left = 72.0
+offset_top = -300.0
+offset_right = 532.0
+offset_bottom = 300.0
 grow_vertical = 2
+theme_override_constants/separation = 26
 alignment = 1
 
-[node name="New Game" type="Button" parent="VBoxContainer" unique_id=412659124]
+[node name="Title" type="TextureRect" parent="Content" unique_id=1242654601]
+custom_minimum_size = Vector2(440, 188)
+layout_mode = 2
+texture = ExtResource("2_48xlc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MainButtons" type="VBoxContainer" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NewGame" type="Button" parent="Content/MainButtons" unique_id=412659124]
+unique_name_in_owner = true
 layout_mode = 2
 text = "New Game"
+alignment = 0
 
-[node name="Continue Game" type="Button" parent="VBoxContainer" unique_id=1498114890]
+[node name="ContinueGame" type="Button" parent="Content/MainButtons" unique_id=1498114890]
+unique_name_in_owner = true
 layout_mode = 2
 disabled = true
-text = "Continue Game"
+text = "Continue"
+alignment = 0
 
-[node name="Settings" type="Button" parent="VBoxContainer" unique_id=318934414]
+[node name="ChapterSelect" type="Button" parent="Content/MainButtons"]
+unique_name_in_owner = true
 layout_mode = 2
-text = "Settings"
+text = "Chamber Select"
+alignment = 0
+
+[node name="Settings" type="Button" parent="Content/MainButtons" unique_id=318934414]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Options"
+alignment = 0
+
+[node name="Quit" type="Button" parent="Content/MainButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quit"
+alignment = 0
+
+[node name="ChapterPanel" type="VBoxContainer" parent="Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="Content/ChapterPanel"]
+layout_mode = 2
+text = "Chamber Select"
+label_settings = SubResource("LabelSettings_heading")
+
+[node name="Scroll" type="ScrollContainer" parent="Content/ChapterPanel"]
+custom_minimum_size = Vector2(0, 330)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="ChapterList" type="VBoxContainer" parent="Content/ChapterPanel/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="ChapterBack" type="Button" parent="Content/ChapterPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Back"
+
+[connection signal="pressed" from="Content/MainButtons/NewGame" to="." method="_new_game"]
+[connection signal="pressed" from="Content/MainButtons/ContinueGame" to="." method="_continue_game"]
+[connection signal="pressed" from="Content/MainButtons/ChapterSelect" to="." method="_show_chapters"]
+[connection signal="pressed" from="Content/MainButtons/Settings" to="." method="_open_settings"]
+[connection signal="pressed" from="Content/MainButtons/Quit" to="." method="_quit"]
+[connection signal="pressed" from="Content/ChapterPanel/ChapterBack" to="." method="_hide_chapters"]

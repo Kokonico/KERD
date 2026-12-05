@@ -1,0 +1,494 @@
+[gd_scene format=3 uid="uid://dh8fhlw73ybp1"]
+
+[ext_resource type="Script" uid="uid://dvq8dlg82xjc1" path="res://Scripts/base_level.gd" id="1_8p7md"]
+[ext_resource type="Script" uid="uid://b8r6sl1a2oy2y" path="res://Scripts/Elements/elevator_marker.gd" id="2_jlybf"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/level_block.tscn" id="3_aibjy"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/chamber_sign.tscn" id="4_oujr3"]
+[ext_resource type="PackedScene" uid="uid://cdkfp1xh3dbn0" path="res://Scenes/kerd.tscn" id="5_f428i"]
+[ext_resource type="PackedScene" uid="uid://bqhn6h0fj0brv" path="res://Scenes/Elements/hazard.tscn" id="6_dgngm"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/puzzle_door.tscn" id="7_shysp"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/trigger_zone.tscn" id="8_rr6dh"]
+[ext_resource type="PackedScene" path="res://Scenes/Elements/light_panel.tscn" id="9_krqt2"]
+
+[node name="SpringLoaded" type="Node3D" unique_id=917742648]
+script = ExtResource("1_8p7md")
+chamber_title = "Spring Loaded"
+player_has_kerdl = false
+intro_line = &"ch01_intro"
+outro_line = &"ch01_outro"
+
+[node name="ElevatorEntryPoint" type="Marker3D" parent="." unique_id=1715833982]
+script = ExtResource("2_jlybf")
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=461092642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.5)
+
+[node name="ElevatorExitPoint" type="Marker3D" parent="." unique_id=798507381]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 8, -120.3)
+script = ExtResource("2_jlybf")
+
+[node name="Geometry" type="Node3D" parent="." unique_id=1045063067]
+
+[node name="Floor" parent="Geometry" unique_id=1004857751 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -4.8)
+size = Vector3(8, 1, 5)
+
+[node name="Ceiling" parent="Geometry" unique_id=1064210904 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -4.8)
+size = Vector3(8, 1, 5)
+
+[node name="Wall" parent="Geometry" unique_id=1583985282 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2.5, -4.8)
+size = Vector3(1, 5, 5)
+
+[node name="Wall2" parent="Geometry" unique_id=1656341789 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2.5, -4.8)
+size = Vector3(1, 5, 5)
+
+[node name="Floor2" parent="Geometry" unique_id=1902432715 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-07, 7.5, -114.5)
+size = Vector3(8.000001, 1, 7)
+
+[node name="Ceiling2" parent="Geometry" unique_id=66518978 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-07, 13.5, -114.5)
+size = Vector3(8.000001, 1, 7)
+
+[node name="Wall3" parent="Geometry" unique_id=1512923984 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5000005, 10.5, -114.5)
+size = Vector3(1.0000007, 5, 7)
+
+[node name="Wall4" parent="Geometry" unique_id=767030414 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4999995, 10.5, -114.5)
+size = Vector3(1.0000005, 5, 7)
+
+[node name="Floor3" parent="Geometry" unique_id=642964713 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -59.15)
+size = Vector3(22, 1, 103.7)
+
+[node name="Ceiling3" parent="Geometry" unique_id=2094300466 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24.5, -59.15)
+size = Vector3(22, 1, 103.7)
+
+[node name="Wall5" parent="Geometry" unique_id=1604975251 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 12, -59.15)
+size = Vector3(1, 24, 103.7)
+surface = 0
+
+[node name="Wall6" parent="Geometry" unique_id=1824078927 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 12, -87.5)
+size = Vector3(1, 24, 47)
+surface = 0
+
+[node name="Wall7" parent="Geometry" unique_id=418698137 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 7, -58)
+size = Vector3(1, 14, 12)
+surface = 0
+
+[node name="Wall8" parent="Geometry" unique_id=98106134 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 21, -58)
+size = Vector3(1, 6, 12)
+surface = 0
+
+[node name="Wall9" parent="Geometry" unique_id=31930246 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 12, -29.65)
+size = Vector3(1, 24, 44.7)
+surface = 0
+
+[node name="Wall10" parent="Geometry" unique_id=1649123483 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 12, -110.5)
+size = Vector3(8, 24, 1)
+surface = 0
+
+[node name="Wall11" parent="Geometry" unique_id=1538005349 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -110.5)
+size = Vector3(4, 8, 1)
+surface = 0
+
+[node name="Wall12" parent="Geometry" unique_id=1367273542 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, -110.5)
+size = Vector3(4, 12, 1)
+surface = 0
+
+[node name="Wall13" parent="Geometry" unique_id=684493800 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 12, -110.5)
+size = Vector3(8, 24, 1)
+surface = 0
+
+[node name="Wall14" parent="Geometry" unique_id=567004038 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 12, -7.8)
+size = Vector3(7, 24, 1)
+surface = 0
+
+[node name="Wall15" parent="Geometry" unique_id=1955832565 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.5, -7.8)
+size = Vector3(6, 19, 1)
+surface = 0
+
+[node name="Wall16" parent="Geometry" unique_id=1764942031 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 12, -7.8)
+size = Vector3(7, 24, 1)
+surface = 0
+
+[node name="Deck" parent="Geometry" unique_id=1177053199 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -31)
+size = Vector3(20, 8, 18)
+
+[node name="Deck2" parent="Geometry" unique_id=1713439171 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9, -93)
+size = Vector3(20, 7.8, 34)
+
+[node name="DeckTop" parent="Geometry" unique_id=225984533 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 7.9, -93)
+size = Vector3(5, 0.19999981, 34)
+
+[node name="DeckTop2" parent="Geometry" unique_id=884402057 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.9, -105)
+size = Vector3(10, 0.19999981, 10)
+
+[node name="DeckTop3" parent="Geometry" unique_id=823351504 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.9, -81)
+size = Vector3(10, 0.19999981, 10)
+
+[node name="DeckTop4" parent="Geometry" unique_id=949224231 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 7.9, -93)
+size = Vector3(5, 0.19999981, 34)
+
+[node name="LandingPad" parent="Geometry" unique_id=1262848779 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.9, -93)
+size = Vector3(10, 0.19999981, 14)
+surface = 3
+
+[node name="Pillar" parent="Geometry" unique_id=164425357 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, -58)
+size = Vector3(3, 6.8, 3)
+surface = 2
+
+[node name="PillarCap" parent="Geometry" unique_id=1238827822 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9, -58)
+size = Vector3(4, 0.19999981, 4)
+surface = 2
+
+[node name="BoothFloor" parent="Geometry" unique_id=1878841716 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 13, -58)
+size = Vector3(7, 1, 18)
+
+[node name="BoothCeiling" parent="Geometry" unique_id=66753401 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 20, -58)
+size = Vector3(7, 1, 18)
+
+[node name="BoothWall" parent="Geometry" unique_id=2104095727 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 16.5, -58)
+size = Vector3(1, 6, 16)
+
+[node name="BoothWall2" parent="Geometry" unique_id=1014765660 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 16.5, -66.5)
+size = Vector3(7, 6, 1)
+
+[node name="BoothWall3" parent="Geometry" unique_id=2070434211 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 16.5, -49.5)
+size = Vector3(7, 6, 1)
+
+[node name="Window" parent="Geometry" unique_id=971807643 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 16, -58)
+size = Vector3(0.20000076, 4, 12)
+surface = 4
+
+[node name="Console" parent="Geometry" unique_id=1423734669 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 14.05, -58)
+size = Vector3(1, 1.1000004, 8)
+surface = 2
+
+[node name="Pilaster" parent="Geometry" unique_id=1574213083 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.825, 12, -14)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster2" parent="Geometry" unique_id=72263395 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.825, 12, -25.5)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster3" parent="Geometry" unique_id=1708793429 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.825, 12, -37)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster4" parent="Geometry" unique_id=1447096009 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.825, 12, -48.5)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster5" parent="Geometry" unique_id=334393634 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.825, 12, -60)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster6" parent="Geometry" unique_id=1315855591 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.825, 12, -71.5)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster7" parent="Geometry" unique_id=360102133 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.825, 12, -83)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster8" parent="Geometry" unique_id=2043843025 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.825, 12, -94.5)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster9" parent="Geometry" unique_id=857164389 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.825, 12, -106)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster10" parent="Geometry" unique_id=1398551154 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.825, 12, -14)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster11" parent="Geometry" unique_id=556002010 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.825, 12, -25.5)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster12" parent="Geometry" unique_id=1304019116 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.825, 12, -37)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster13" parent="Geometry" unique_id=1525679202 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.825, 12, -48.5)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster14" parent="Geometry" unique_id=1491109242 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.825, 12, -60)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster15" parent="Geometry" unique_id=1448938080 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.825, 12, -71.5)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster16" parent="Geometry" unique_id=1320057748 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.825, 12, -83)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster17" parent="Geometry" unique_id=1498608436 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.825, 12, -94.5)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Pilaster18" parent="Geometry" unique_id=139127598 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.825, 12, -106)
+size = Vector3(0.35000038, 24, 1)
+surface = 2
+
+[node name="Beam" parent="Geometry" unique_id=1949400314 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.65, -14)
+size = Vector3(20, 0.70000076, 0.79999924)
+surface = 2
+
+[node name="Beam2" parent="Geometry" unique_id=459784284 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.65, -25.5)
+size = Vector3(20, 0.70000076, 0.79999924)
+surface = 2
+
+[node name="Beam3" parent="Geometry" unique_id=878761142 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.65, -37)
+size = Vector3(20, 0.70000076, 0.80000305)
+surface = 2
+
+[node name="Beam4" parent="Geometry" unique_id=81845773 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.65, -48.5)
+size = Vector3(20, 0.70000076, 0.80000305)
+surface = 2
+
+[node name="Beam5" parent="Geometry" unique_id=1220802418 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.65, -60)
+size = Vector3(20, 0.70000076, 0.80000305)
+surface = 2
+
+[node name="Beam6" parent="Geometry" unique_id=628872755 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.65, -71.5)
+size = Vector3(20, 0.70000076, 0.80000305)
+surface = 2
+
+[node name="Beam7" parent="Geometry" unique_id=935333504 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.65, -83)
+size = Vector3(20, 0.70000076, 0.80000305)
+surface = 2
+
+[node name="Beam8" parent="Geometry" unique_id=1895281417 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.65, -94.5)
+size = Vector3(20, 0.70000076, 0.80000305)
+surface = 2
+
+[node name="Beam9" parent="Geometry" unique_id=1603006042 instance=ExtResource("3_aibjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.65, -106)
+size = Vector3(20, 0.70000076, 0.80000305)
+surface = 2
+
+[node name="Elements" type="Node3D" parent="." unique_id=1682942880]
+
+[node name="ChamberSign" parent="Elements" unique_id=195471479 instance=ExtResource("4_oujr3")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.92, 2.6, -5)
+
+[node name="KERD" parent="Elements" unique_id=1694294831 instance=ExtResource("5_f428i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -16)
+
+[node name="KERD2" parent="Elements" unique_id=734749387 instance=ExtResource("5_f428i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.9, -58)
+
+[node name="Goo" parent="Elements" unique_id=1185884658 instance=ExtResource("6_dgngm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -58)
+size = Vector3(20, 6.5, 36)
+
+[node name="Door" parent="Elements" unique_id=1582114294 instance=ExtResource("7_shysp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -110.5)
+
+[node name="Checkpoint" parent="Elements" unique_id=661233938 instance=ExtResource("8_rr6dh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -34)
+size = Vector3(20, 6, 4)
+checkpoint = true
+
+[node name="Trigger" parent="Elements" unique_id=1831385242 instance=ExtResource("8_rr6dh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -37.5)
+size = Vector3(20, 6, 3)
+announcer_line = &"ch01_goo"
+
+[node name="Trigger2" parent="Elements" unique_id=1139998776 node_paths=PackedStringArray("targets") instance=ExtResource("8_rr6dh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -93)
+size = Vector3(20, 10, 34)
+targets = [NodePath("../Door")]
+call_method = &"open"
+
+[node name="Checkpoint2" parent="Elements" unique_id=207187192 instance=ExtResource("8_rr6dh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -82)
+size = Vector3(20, 10, 10)
+checkpoint = true
+
+[node name="Lights" type="Node3D" parent="." unique_id=972567850]
+
+[node name="Light" parent="Lights" unique_id=121120103 instance=ExtResource("9_krqt2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -4.8)
+size = Vector2(2.4, 0.7)
+energy = 1.4
+light_range = 9.0
+
+[node name="Light2" parent="Lights" unique_id=1262194963 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 5.070521e-07, 13, -114.5)
+size = Vector2(2.4, 0.7)
+energy = 1.4
+light_range = 9.0
+
+[node name="Light3" parent="Lights" unique_id=1140946543 instance=ExtResource("9_krqt2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 19.5, -58)
+size = Vector2(2, 2)
+color = Color(1, 0.85, 0.65, 1)
+energy = 1.2
+light_range = 9.0
+
+[node name="Light4" parent="Lights" unique_id=327189845 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 24, -19.75)
+size = Vector2(5, 1.2)
+energy = 3.2
+light_range = 32.0
+shadows = true
+
+[node name="Light5" parent="Lights" unique_id=3609485 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 24, -31.25)
+size = Vector2(5, 1.2)
+energy = 3.2
+light_range = 32.0
+
+[node name="Light6" parent="Lights" unique_id=539838814 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 24, -42.75)
+size = Vector2(5, 1.2)
+energy = 3.2
+light_range = 32.0
+
+[node name="Light7" parent="Lights" unique_id=2077791107 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 24, -54.25)
+size = Vector2(5, 1.2)
+energy = 3.2
+light_range = 32.0
+
+[node name="Light8" parent="Lights" unique_id=583135804 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 24, -65.75)
+size = Vector2(5, 1.2)
+energy = 3.2
+light_range = 32.0
+shadows = true
+
+[node name="Light9" parent="Lights" unique_id=1058929906 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 24, -77.25)
+size = Vector2(5, 1.2)
+energy = 3.2
+light_range = 32.0
+
+[node name="Light10" parent="Lights" unique_id=307437608 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 24, -88.75)
+size = Vector2(5, 1.2)
+energy = 3.2
+light_range = 32.0
+
+[node name="Light11" parent="Lights" unique_id=1064329580 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 24, -100.25)
+size = Vector2(5, 1.2)
+energy = 3.2
+light_range = 32.0
+
+[node name="Light12" parent="Lights" unique_id=1849619913 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 24, -19.75)
+size = Vector2(5, 1.2)
+energy = 3.2
+light_range = 32.0
+shadows = true
+
+[node name="Light13" parent="Lights" unique_id=927670118 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 24, -31.25)
+size = Vector2(5, 1.2)
+energy = 3.2
+light_range = 32.0
+
+[node name="Light14" parent="Lights" unique_id=1092527538 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 24, -42.75)
+size = Vector2(5, 1.2)
+energy = 3.2
+light_range = 32.0
+
+[node name="Light15" parent="Lights" unique_id=2087780389 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 24, -54.25)
+size = Vector2(5, 1.2)
+energy = 3.2
+light_range = 32.0
+
+[node name="Light16" parent="Lights" unique_id=12560120 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 24, -65.75)
+size = Vector2(5, 1.2)
+energy = 3.2
+light_range = 32.0
+shadows = true
+
+[node name="Light17" parent="Lights" unique_id=2139495207 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 24, -77.25)
+size = Vector2(5, 1.2)
+energy = 3.2
+light_range = 32.0
+
+[node name="Light18" parent="Lights" unique_id=533366665 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 24, -88.75)
+size = Vector2(5, 1.2)
+energy = 3.2
+light_range = 32.0
+
+[node name="Light19" parent="Lights" unique_id=673451935 instance=ExtResource("9_krqt2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 24, -100.25)
+size = Vector2(5, 1.2)
+energy = 3.2
+light_range = 32.0

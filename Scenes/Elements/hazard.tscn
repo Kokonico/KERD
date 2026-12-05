@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bqhn6h0fj0brv"]
+
+[ext_resource type="Script" uid="uid://bfw5evkt2b6ba" path="res://Scripts/Elements/hazard.gd" id="1_hazard"]
+
+[ext_resource type="Shader" path="res://Shaders/goo.gdshader" id="2_surface"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hazard"]
+resource_local_to_scene = true
+size = Vector3(10, 4, 10)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_surface"]
+resource_local_to_scene = true
+shader = ExtResource("2_surface")
+shader_parameter/deep_color = Color(0.04, 0.1, 0.03, 1)
+shader_parameter/glow_color = Color(0.55, 1, 0.15, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_surface"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_surface")
+size = Vector2(10, 10)
+subdivide_width = 10
+subdivide_depth = 10
+
+[node name="Hazard" type="Area3D" unique_id=1185884658]
+collision_layer = 16
+collision_mask = 12
+script = ExtResource("1_hazard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.15, 0)
+shape = SubResource("BoxShape3D_hazard")
+
+[node name="Surface" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_surface")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+light_color = Color(0.5, 1, 0.3, 1)
+light_energy = 1.2
+omni_range = 10.0
+omni_attenuation = 1.5

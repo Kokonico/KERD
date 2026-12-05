@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bls4yfa8vcyki"]
+
+[ext_resource type="Script" uid="uid://dim6mnrip685s" path="res://Scripts/Elements/fizzler.gd" id="1_fizzler"]
+
+[ext_resource type="Shader" path="res://Shaders/fizzler.gdshader" id="2_field"]
+[ext_resource type="Material" path="res://Materials/trim_dark.tres" id="3_trim"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_field"]
+resource_local_to_scene = true
+size = Vector3(4, 4, 0.4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_field"]
+resource_local_to_scene = true
+shader = ExtResource("2_field")
+
+[sub_resource type="QuadMesh" id="QuadMesh_field"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_field")
+size = Vector2(4, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_post"]
+resource_local_to_scene = true
+material = ExtResource("3_trim")
+size = Vector3(0.3, 4, 0.5)
+
+[node name="Fizzler" type="Area3D" unique_id=1046238528]
+collision_layer = 16
+collision_mask = 12
+script = ExtResource("1_fizzler")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_field")
+
+[node name="Field" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_field")
+
+[node name="LeftPost" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 2, 0)
+mesh = SubResource("BoxMesh_post")
+
+[node name="RightPost" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 2, 0)
+mesh = SubResource("BoxMesh_post")

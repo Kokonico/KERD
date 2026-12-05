@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Elements/light_panel.gd" id="1_light"]
+
+[ext_resource type="Material" path="res://Materials/trim_dark.tres" id="2_trim"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame"]
+resource_local_to_scene = true
+material = ExtResource("2_trim")
+size = Vector3(3.2, 0.14, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_panel"]
+resource_local_to_scene = true
+albedo_color = Color(0.92, 0.96, 1, 1)
+emission_enabled = true
+emission = Color(0.92, 0.96, 1, 1)
+emission_energy_multiplier = 3.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_panel"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_panel")
+size = Vector3(3, 0.05, 0.8)
+
+[node name="LightPanel" type="Node3D"]
+script = ExtResource("1_light")
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0)
+mesh = SubResource("BoxMesh_frame")
+
+[node name="Panel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_panel")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 1.6
+light_specular = 0.3
+omni_range = 14.0
+omni_attenuation = 0.75

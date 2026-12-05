@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://qnltqmopt77y"]
+
+[ext_resource type="Texture2D" uid="uid://l8g3a0wrgwrd" path="res://Models/textures/AntipanelKERDL.png" id="1_albedo"]
+
+[resource]
+albedo_texture = ExtResource("1_albedo")
+roughness = 0.25
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+texture_filter = 5

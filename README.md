@@ -30,6 +30,6 @@ The Web build defaults to 100% 3D render scale. Render Scale and Local Shadows a
 
 ## Try It
 
-Try it (here!)[https://kknc.itch.io/kerdl]
+Try it [here!]([https://kknc.itch.io/kerdl)
 
 Tweak settings if theres lag, especially depending on what device you have.

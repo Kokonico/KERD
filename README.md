@@ -1,7 +1,7 @@
  # KERDL
 > Kinetic Energy Redirection Device Launcher
 
-> *developer notes below*
+> *developer notes & extras below*
 
 ```
 We did everything hoorary -K 12/4

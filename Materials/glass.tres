@@ -1,22 +1,21 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://b8b4pvh0nk67"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b8b4pvh0nk67"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_y451n"]
-frequency = 0.1045
-domain_warp_enabled = true
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_m0coc"]
-noise = SubResource("FastNoiseLite_y451n")
+[ext_resource type="Shader" uid="uid://yux0a5xk4sjp" path="res://Shaders/glass.gdshader" id="1_glass"]
 
 [resource]
-transparency = 1
-cull_mode = 2
-albedo_color = Color(0.72, 0.88, 0.95, 0.16)
-metallic = 1.0
-metallic_specular = 1.0
-roughness = 0.04
-normal_enabled = true
-normal_scale = 0.1
-normal_texture = SubResource("NoiseTexture2D_m0coc")
-rim_enabled = true
-rim = 0.35
-refraction_enabled = true
+render_priority = 0
+shader = ExtResource("1_glass")
+shader_parameter/transmission_tint = Color(0.985, 1, 0.99, 1)
+shader_parameter/ior = 1.5
+shader_parameter/roughness = 0.065
+shader_parameter/absorption = 0.015
+shader_parameter/wear = 0.58
+shader_parameter/scratch_amount = 0.42
+shader_parameter/smudge_amount = 0.28
+shader_parameter/edge_wear = 0.32
+shader_parameter/refraction_strength = 1.0
+shader_parameter/refraction_pixels = 12.0
+shader_parameter/normal_strength = 1.8
+shader_parameter/wear_scale = Vector2(1, 1)
+shader_parameter/optical_thickness = 1.0
+shader_parameter/reversed_z = true

@@ -347,12 +347,13 @@ func _lose_it() -> void:
 	for light in _lights:
 		light.hide()
 	if blast.has_signal("engulfed"):
-		await blast.engulfed
+		if not blast.has_method("has_engulfed") or not blast.has_engulfed():
+			await blast.engulfed
 	else:
 		await _wait(1.0)
 	var game := get_tree().get_first_node_in_group("game")
 	if game and game.has_method("roll_ending"):
-		game.roll_ending(2.2)
+		game.roll_ending(0.8)
 
 func _wait(seconds: float) -> bool:
 	await get_tree().create_timer(seconds, false).timeout

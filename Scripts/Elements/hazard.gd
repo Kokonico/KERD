@@ -5,8 +5,8 @@ extends Area3D
 enum Kind { GOO, FIRE }
 
 const COLORS := {
-	Kind.GOO: {"deep": Color(0.04, 0.1, 0.03), "glow": Color(0.55, 1.0, 0.15), "light": Color(0.5, 1.0, 0.3)},
-	Kind.FIRE: {"deep": Color(0.18, 0.03, 0.0), "glow": Color(1.0, 0.45, 0.05), "light": Color(1.0, 0.5, 0.15)},
+	Kind.GOO: {"deep": Color(0.04, 0.1, 0.03), "glow": Color(0.55, 1.0, 0.15), "light": Color(0.5, 1.0, 0.3), "strength": 0.15},
+	Kind.FIRE: {"deep": Color(0.18, 0.03, 0.0), "glow": Color(1.0, 0.45, 0.05), "light": Color(1.0, 0.5, 0.15), "strength": 10.0},
 }
 
 @export var size := Vector3(10, 4, 10):
@@ -105,6 +105,7 @@ func _update_geometry() -> void:
 	var material := plane.material as ShaderMaterial
 	material.set_shader_parameter(&"deep_color", colors.deep)
 	material.set_shader_parameter(&"glow_color", colors.glow)
+	material.set_shader_parameter(&"glow_strength", colors.strength)
 	_light.light_color = colors.light
 	_light.light_energy = light_energy
 	_light.omni_range = maxf(size.x, size.z) * 0.6 + 4.0

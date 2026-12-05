@@ -9,7 +9,7 @@ const MATERIALS := {
 	Surface.ANTI: preload("res://Materials/new/Antipanels.tres"),
 	Surface.METAL: preload("res://Materials/new/metal.tres"),
 	Surface.DAMPENING: preload("res://Materials/surface_dampening.tres"),
-	Surface.GLASS: preload("res://Materials/glass.tres"),
+	Surface.GLASS: preload("res://Materials/glass_panel.tres"),
 }
 
 const MOVING_MATERIALS := {
@@ -17,7 +17,7 @@ const MOVING_MATERIALS := {
 	Surface.ANTI: preload("res://Materials/surface_anti_moving.tres"),
 	Surface.METAL: preload("res://Materials/surface_metal_moving.tres"),
 	Surface.DAMPENING: preload("res://Materials/surface_dampening_moving.tres"),
-	Surface.GLASS: preload("res://Materials/glass.tres"),
+	Surface.GLASS: preload("res://Materials/glass_panel.tres"),
 }
 
 static var _web_unit_box: BoxMesh

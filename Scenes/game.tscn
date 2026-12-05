@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://blm0tdxbgt7lu" path="res://Scenes/kerdcontroller.tscn" id="3_player"]
 [ext_resource type="PackedScene" uid="uid://clfq47axiqa2j" path="res://Scenes/universal_environment.tscn" id="4_3dryh"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/pause_menu.tscn" id="5_pause"]
+[ext_resource type="AudioStream" path="res://Audio/Music/AMBIENT.wav" id="6_ambience"]
 
 [node name="Game" type="Node3D" unique_id=716253576 groups=["game"]]
 script = ExtResource("1_game")
@@ -14,6 +15,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.6)
 [node name="UniversalEnvironment" parent="." unique_id=280978105 instance=ExtResource("4_3dryh")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("5_pause")]
+
+[node name="ChamberAmbience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_ambience")
+volume_db = 4.0
+bus = &"Music"
 
 [connection signal="restart_requested" from="PauseMenu" to="." method="restart_level"]
 [connection signal="main_menu_requested" from="PauseMenu" to="." method="_bail_to_menu"]

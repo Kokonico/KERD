@@ -27,6 +27,7 @@ const INSIDE_SPAWN := Vector3(0.0, 0.0, 0.6)
 @onready var outside_display: Label3D = $OutsideDisplay
 @onready var status_strip: MeshInstance3D = $StatusStrip
 @onready var interior_light: OmniLight3D = $InteriorLight
+@onready var music: AudioStreamPlayer3D = $Music
 
 var role := Role.ARRIVAL
 var doors_open := false
@@ -86,6 +87,8 @@ func close_doors() -> Tween:
 
 func snap_doors(open: bool) -> void:
 	doors_open = open
+	if not open:
+		music.stop()
 	door_left.position.x = -(DOOR_OPEN_X if open else DOOR_CLOSED_X)
 	door_right.position.x = DOOR_OPEN_X if open else DOOR_CLOSED_X
 	Wiring.light_lamp(_status_material, open)
@@ -106,6 +109,8 @@ func arm() -> void:
 func send_it() -> void:
 	riding = true
 	_scroll_target = SCROLL_SPEED
+	if not music.playing:
+		music.play()
 	Audio.play_at(&"elevator_start", global_position + Vector3.UP * 1.5)
 	if not is_instance_valid(_ride_sound):
 		_ride_sound = Audio.play_loop(&"elevator_ride", null, -2.0)
@@ -154,4 +159,5 @@ func _process(delta: float) -> void:
 		_outside_time = _outside_time + delta if not _player_inside else 0.0
 		if _outside_time >= LEAVE_DELAY:
 			close_doors()
+			music.stop()
 			player_left.emit()

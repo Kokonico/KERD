@@ -12,6 +12,7 @@ const RESTART_FADE_TIME := 0.35
 @onready var player: KerdController = $KERDCONTROLLER
 @onready var pause_menu: PauseMenu = $PauseMenu
 @onready var environment_root: Node3D = $UniversalEnvironment
+@onready var chamber_ambience: AudioStreamPlayer = $ChamberAmbience
 
 var current_level: BaseLevel
 var current_index := 0
@@ -49,6 +50,8 @@ func _ride_over(started_msec: int, ride_time: float) -> void:
 	arrival_elevator.park()
 	await get_tree().create_timer(0.9, false).timeout
 	arrival_elevator.open_doors()
+	if current_level and current_index < Levels.count() - 1:
+		chamber_ambience.play()
 	_busy = false
 	if current_level and current_level.intro_line != &"":
 		Announcer.say(current_level.intro_line)
@@ -120,6 +123,7 @@ func _player_got_in() -> void:
 	if current_level.outro_line != &"":
 		Announcer.say(current_level.outro_line)
 	await _wait_till_shes_done()
+	chamber_ambience.stop()
 	elevator.send_it()
 	var started := Time.get_ticks_msec()
 	await get_tree().create_timer(0.5, false).timeout

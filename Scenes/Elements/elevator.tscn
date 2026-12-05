@@ -4,6 +4,7 @@
 [ext_resource type="Material" uid="uid://b1k8ac88e7086" path="res://Materials/surface_metal_moving.tres" id="2_metal"]
 [ext_resource type="PackedScene" uid="uid://t7axshhtlsbv" path="res://Models/KERDL elevator.blend" id="4_0nmby"]
 [ext_resource type="Material" path="res://Materials/trim_dark.tres" id="5_trim"]
+[ext_resource type="AudioStream" uid="uid://sbulao8cv2pn" path="res://Audio/Music/elevator.wav" id="5_xx55t"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_facade_side"]
 material = ExtResource("2_metal")
@@ -138,9 +139,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
 shape = SubResource("BoxShape3D_door")
 
 [node name="InteriorLight" type="OmniLight3D" parent="." unique_id=402569847]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45739, 0.3)
 light_color = Color(1, 0.93, 0.82, 1)
-light_energy = 1.5
+light_energy = 10.0
 omni_range = 7.0
 
 [node name="InsideDisplayBack" type="MeshInstance3D" parent="." unique_id=1139659038]
@@ -182,3 +183,10 @@ shape = SubResource("BoxShape3D_inside")
 
 [node name="KERDL elevator" parent="." unique_id=1261886952 instance=ExtResource("4_0nmby")]
 transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 0, 2.0044587, 0.5290332)
+
+[node name="Music" type="AudioStreamPlayer3D" parent="." unique_id=1587575079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4568248, 0)
+stream = ExtResource("5_xx55t")
+volume_db = -5.0
+unit_size = 4.0
+bus = &"Music"

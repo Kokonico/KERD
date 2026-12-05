@@ -3,14 +3,15 @@ extends Node3D
 signal engulfed
 
 @export var wave_speed := 32.0
-@export var flash_energy := 60.0
-@export var ripple_speed := 70.0
+@export var flash_energy := 82.0
+@export var ripple_speed := 95.0
 
 @onready var fireball: Node = get_node_or_null("Fireball")
 @onready var column: Node3D = get_node_or_null("Column")
 @onready var flash: OmniLight3D = get_node_or_null("Flash")
 @onready var white_core: MeshInstance3D = get_node_or_null("WhiteCore")
 @onready var shockwave: MeshInstance3D = get_node_or_null("Shockwave")
+@onready var echo_ring: MeshInstance3D = get_node_or_null("EchoRing")
 @onready var pressure_wave: MeshInstance3D = get_node_or_null("PressureWave")
 
 var _wave_radius := 0.0
@@ -33,20 +34,29 @@ func play() -> void:
 		create_tween().tween_property(flash, ^"light_energy", 0.0, 3.0).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 	if white_core:
 		white_core.scale = Vector3.ONE * 0.5
-		var tween := create_tween()
-		tween.tween_property(white_core, ^"scale", Vector3.ONE * 20.0, 1.1).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-		tween.tween_property(white_core, ^"transparency", 1.0, 1.4)
+		var tween := create_tween().set_parallel()
+		tween.tween_property(white_core, ^"scale", Vector3.ONE * 54.0, 0.65).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		tween.tween_property(white_core, ^"transparency", 1.0, 1.3).set_delay(0.15)
 	if shockwave:
-		var material := shockwave.material_override as ShaderMaterial
-		if material:
-			create_tween().tween_property(material, ^"shader_parameter/progress", 1.0, 1.6)
-		shockwave.scale = Vector3.ONE
-		create_tween().tween_property(shockwave, ^"scale", Vector3.ONE * 160.0, 1.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		_expand_ring(shockwave, 195.0, 2.1, 0.0)
+	if echo_ring:
+		_expand_ring(echo_ring, 155.0, 2.6, 0.28)
 	if pressure_wave:
 		_wave_material = pressure_wave.material_override as ShaderMaterial
 	for player in get_tree().get_nodes_in_group("player"):
 		player.shake(1.0)
 	get_tree().create_timer(10.0, false).timeout.connect(queue_free)
+
+func has_engulfed() -> bool:
+	return _engulfed
+
+func _expand_ring(ring: MeshInstance3D, radius: float, duration: float, delay: float) -> void:
+	var material := ring.material_override as ShaderMaterial
+	var tween := create_tween()
+	tween.tween_callback(ring.show).set_delay(delay)
+	tween.tween_property(ring, ^"scale", Vector3.ONE * radius, duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	tween.parallel().tween_property(material, ^"shader_parameter/progress", 1.0, duration)
+	tween.tween_callback(ring.hide)
 
 func _process(delta: float) -> void:
 	if not _running:

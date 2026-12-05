@@ -11,7 +11,9 @@ const ENTRIES: Array = [
 	["", ""],
 	["Design, Code & Art", "Kokonico, and RobertFlexx"],
 	["Models", "Spillypasta"],
-	["Music", "Custom"],
+	["Music", "\"Bet You Can ver 2\" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/, Robertflexx"],
 	["Sound Effects · OpenGameArt", "Kenney, rubberduck, yd, fvcalderan\nTinyWorlds, Luke.RUSTLTD"],
 	["Sound Effects · Pixabay", "Universfield, u_xg7ssi08yr"],
 	["Explosion Shader", "gennai (gennai.itch.io)"],

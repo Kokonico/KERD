@@ -100,9 +100,9 @@ common/physics_ticks_per_second=120
 
 [rendering]
 
+rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_etc2_astc=true
 limits/opengl/max_lights_per_object.web=4
 limits/opengl/max_renderable_elements.web=8192
 mesh_lod/lod_change/threshold_pixels.web=2.0
-rendering_device/driver.windows="d3d12"
 textures/default_filters/anisotropic_filtering_level.web=0
-textures/vram_compression/import_etc2_astc=true

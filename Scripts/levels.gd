@@ -35,6 +35,7 @@ const TITLES: Array[String] = [
 var start_index := 0
 var direct_scene_path := ""
 var furthest_reached := 0
+var _starting_game := false
 
 func _ready() -> void:
 	var config := ConfigFile.new()
@@ -62,16 +63,35 @@ func mark_reached(index: int) -> void:
 	config.save(SAVE_PATH)
 
 func start_game(index: int) -> void:
-	start_index = clampi(index, 0, LEVELS.size() - 1)
-	direct_scene_path = ""
-	get_tree().paused = false
-	get_tree().change_scene_to_file(GAME_SCENE)
+	_open_game(clampi(index, 0, LEVELS.size() - 1), "")
 
 func jump_straight_in(path: String) -> void:
 	var index := find_index(path)
-	start_index = maxi(index, 0)
-	direct_scene_path = path if index == -1 else ""
-	get_tree().change_scene_to_file(GAME_SCENE)
+	_open_game(maxi(index, 0), path if index == -1 else "")
+
+func load_scene(path: String) -> PackedScene:
+	if not OS.has_feature("nothreads") and ResourceLoader.load_threaded_request(path, "PackedScene") == OK:
+		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			await get_tree().process_frame
+		return ResourceLoader.load_threaded_get(path) as PackedScene
+	return load(path) as PackedScene
+
+func _open_game(index: int, path: String) -> void:
+	if _starting_game:
+		return
+	_starting_game = true
+	var previous_scene := get_tree().current_scene
+	var scene := await load_scene(GAME_SCENE)
+	_starting_game = false
+	if not is_instance_valid(previous_scene) or get_tree().current_scene != previous_scene:
+		return
+	if scene == null:
+		push_error("Couldn't load " + GAME_SCENE)
+		return
+	start_index = index
+	direct_scene_path = path
+	get_tree().paused = false
+	get_tree().change_scene_to_packed(scene)
 
 func go_to_main_menu() -> void:
 	get_tree().paused = false

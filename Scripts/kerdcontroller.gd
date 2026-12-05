@@ -116,6 +116,7 @@ var wind: AudioStreamPlayer
 @export var catch_range := 6.0
 @export var catch_angle := 40.0
 const CATCH_BUFFER_TIME := 0.3
+const HOLD_MARGIN := 0.001
 var catch_buffer := 0.0
 var held_body: RigidBody3D
 
@@ -555,7 +556,7 @@ func _grab(body: RigidBody3D) -> void:
 	held_saved_freeze_mode = body.freeze_mode
 	# dont crap yourself
 	body.collision_layer = 0
-	body.collision_mask = 0
+	body.collision_mask = held_saved_mask & hold_spring.collision_mask
 	body.freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
 	body.freeze = true
 	held_local = global_transform.affine_inverse() * body.global_transform
@@ -620,12 +621,17 @@ func _update_held(delta: float) -> void:
 			kerdl_fx.beam_onto(null)
 		return
 	# keep whatever spin it had relative to us when grabbed
-	var local_target := Transform3D(held_local.basis, to_local(hold_point.global_position))
 	var weight := 1.0 - exp(-hold_follow_speed * delta)
-	held_local = held_local.interpolate_with(local_target, weight)
-	var new_transform := global_transform * held_local
-	held_velocity = (new_transform.origin - held_body.global_position) / delta
-	held_body.global_transform = new_transform
+	held_local.origin = held_local.origin.lerp(to_local(hold_point.global_position), weight)
+	var target := global_transform * held_local
+	var from := held_body.global_position
+	held_body.move_and_collide(target.origin - from)
+	target.origin = held_body.global_position
+	if not target.basis.is_equal_approx(held_body.global_basis):
+		if not held_body.test_move(target, Vector3.ZERO, null, HOLD_MARGIN, true):
+			held_body.global_basis = target.basis
+	held_local.origin = to_local(target.origin)
+	held_velocity = (target.origin - from) / delta
 
 func _catchable_bomb() -> RigidBody3D:
 	var from := camera_3d.global_position
@@ -688,7 +694,14 @@ func _bounding_radius(body: RigidBody3D) -> float:
 	var radius := 0.0
 	for child in body.get_children():
 		if child is CollisionShape3D and child.shape:
-			var shape_aabb: AABB = child.transform * child.shape.get_debug_mesh().get_aabb()
+			var shape: Shape3D = child.shape
+			var size := Vector3.ZERO
+			if shape is BoxShape3D:
+				size = shape.size
+			elif shape is SphereShape3D:
+				size = Vector3.ONE * shape.radius * 2.0
+			var bounds := shape.get_debug_mesh().get_aabb() if size == Vector3.ZERO else AABB(-size * 0.5, size)
+			var shape_aabb: AABB = child.transform * bounds
 			for i in 8:
 				radius = maxf(radius, shape_aabb.get_endpoint(i).length())
 	var body_scale := body.global_basis.get_scale()

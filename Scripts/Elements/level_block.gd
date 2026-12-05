@@ -20,7 +20,7 @@ const MOVING_MATERIALS := {
 	Surface.GLASS: preload("res://Materials/glass_panel.tres"),
 }
 
-static var _web_unit_box: BoxMesh
+static var _unit_box: BoxMesh
 
 @export var size := Vector3(4, 1, 4):
 	set(value):
@@ -44,13 +44,14 @@ func _ready() -> void:
 func _update_geometry() -> void:
 	if not is_node_ready():
 		return
-	if OS.has_feature("web") and world_space_textures:
-		if _web_unit_box == null:
-			_web_unit_box = BoxMesh.new()
-		_mesh_instance.mesh = _web_unit_box
+	var share_mesh := world_space_textures and (OS.has_feature("web") or (not Engine.is_editor_hint() and surface != Surface.GLASS))
+	if share_mesh:
+		if _unit_box == null:
+			_unit_box = BoxMesh.new()
+		_mesh_instance.mesh = _unit_box
 		_mesh_instance.scale = size
 	else:
-		if _mesh_instance.mesh == _web_unit_box:
+		if _mesh_instance.mesh == _unit_box:
 			_mesh_instance.mesh = BoxMesh.new()
 			_mesh_instance.scale = Vector3.ONE
 		(_mesh_instance.mesh as BoxMesh).size = size

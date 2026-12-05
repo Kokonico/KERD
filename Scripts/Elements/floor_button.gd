@@ -21,6 +21,7 @@ var _pad_tween: Tween
 var _glow: StandardMaterial3D
 
 func _ready() -> void:
+	set_physics_process(false)
 	if model_scene:
 		ModelSwap.apply(model, model_scene)
 		pad = ModelSwap.part(model, "Pad") as MeshInstance3D
@@ -57,6 +58,7 @@ func _recheck() -> void:
 	if pressed == active:
 		return
 	active = pressed
+	set_physics_process(active)
 	if _glow:
 		_glow.emission = Wiring.COLOR_ON if active else Wiring.COLOR_OFF
 		_glow.emission_energy_multiplier = 2.5 if active else 0.4

@@ -48,14 +48,13 @@ var _render_scale_timer: Timer
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	vsync = DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED
-	if OS.has_feature("web"):
-		_render_scale_timer = Timer.new()
-		_render_scale_timer.one_shot = true
-		_render_scale_timer.wait_time = 0.12
-		_render_scale_timer.timeout.connect(func() -> void:
-			apply()
-			save())
-		add_child(_render_scale_timer)
+	_render_scale_timer = Timer.new()
+	_render_scale_timer.one_shot = true
+	_render_scale_timer.wait_time = 0.12
+	_render_scale_timer.timeout.connect(func() -> void:
+		apply()
+		save())
+	add_child(_render_scale_timer)
 	_load()
 	_window_was_fullscreen = _is_window_fullscreen()
 	apply()

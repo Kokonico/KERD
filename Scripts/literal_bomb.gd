@@ -30,6 +30,7 @@ const NORMAL_GRAVITY_SCALE := 2.0
 const THROW_ASSIST_ANGLE := 0.26
 const BEEP_SLOW := 0.6
 const BEEP_FAST := 0.07
+const EXPLOSION_SCENE := preload("res://Scenes/Effects/explosion.tscn")
 
 @onready var light: OmniLight3D = get_node_or_null("Light")
 @onready var trail: GPUParticles3D = get_node_or_null("Trail")
@@ -227,7 +228,7 @@ func explode(impact: Node = null) -> void:
 			player.let_go()
 	var parent := get_parent()
 	if parent:
-		Explosion.boom(parent, global_position, explosion_size)
+		Explosion.boom(EXPLOSION_SCENE, parent, global_position, explosion_size)
 	if not harmless:
 		_hurt_everyone_nearby(holder if was_held else null)
 	if not harmless and thrown_by_player and impact:

@@ -45,17 +45,17 @@ func _process(delta: float) -> void:
 	if vignette:
 		var low := clampf((0.6 - health) / 0.6, 0.0, 1.0) * 0.75
 		var amount := maxf(_flash, low)
-		if _web:
-			vignette.visible = amount > 0.001
-		if not _web or vignette.visible:
+		vignette.visible = amount > (0.001 if _web else 0.0)
+		if vignette.visible:
 			(vignette.material as ShaderMaterial).set_shader_parameter(&"amount", amount)
+	var bar_was_visible := _bar_alpha > 0.01
 	_bar_alpha = move_toward(_bar_alpha, 1.0 if health < 0.995 else 0.0, delta * (4.0 if health < 0.995 else 1.2))
 	for i in range(_hit_markers.size() - 1, -1, -1):
 		_hit_markers[i].y -= delta
 		if _hit_markers[i].y <= 0.0:
 			_hit_markers.remove_at(i)
 	crosshair.queue_redraw()
-	if health_bar:
+	if health_bar and (bar_was_visible or _bar_alpha > 0.01):
 		health_bar.queue_redraw()
 
 func set_prompt(text: String) -> void:

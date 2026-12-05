@@ -48,6 +48,7 @@ signal destroyed
 
 const TRIM := preload("res://Materials/trim_dark.tres")
 const PANEL := preload("res://Materials/surface_metal_moving.tres")
+const EXPLOSION_SCENE := preload("res://Scenes/Effects/explosion.tscn")
 const SHIELD_PANELS := 12
 const SHIELD_IDLE_SPEED := 3.0
 const SHIELD_MAX_SPEED := 9.0
@@ -199,7 +200,7 @@ func _lob_one(player: Node3D) -> void:
 	if bomb.has_method("lob"):
 		bomb.lob(from, target + Vector3.UP * 0.5, [self, _shield_body, _weak_point])
 	_live.append(bomb)
-	Explosion.boom(get_parent(), from, 1.0, &"bomb_launch", 0.0)
+	Explosion.boom(EXPLOSION_SCENE, get_parent(), from, 1.0, &"bomb_launch", 0.0)
 	_port_light.global_position = from
 	_port_light.light_energy = 10.0
 	create_tween().tween_property(_port_light, ^"light_energy", 0.0, 0.5)
@@ -366,7 +367,7 @@ func _pop(progress: float) -> void:
 	var toward := atan2(to_local(player.global_position).x, to_local(player.global_position).z) if player else 0.0
 	var direction := Vector3.BACK.rotated(Vector3.UP, toward + randf_range(-1.3, 1.3))
 	var at := to_global(direction * (radius + 0.3) + Vector3.UP * y)
-	Explosion.boom(get_parent(), at, lerpf(2.5, 6.5, progress) * randf_range(0.8, 1.2), &"core_burst", 0.25 + progress * 0.25)
+	Explosion.boom(EXPLOSION_SCENE, get_parent(), at, lerpf(2.5, 6.5, progress) * randf_range(0.8, 1.2), &"core_burst", 0.25 + progress * 0.25)
 
 func _smash_shield() -> void:
 	_shield_body.collision_layer = 0
@@ -396,7 +397,7 @@ func _smash_shield() -> void:
 	for i in 4:
 		var angle := yaw + randf_range(-PI * 0.45, PI * 0.45)
 		var at := to_global(Vector3(sin(angle), 0.0, cos(angle)) * shell + Vector3.UP * clampf(around + randf_range(-12.0, 12.0), 2.0, shield_top))
-		Explosion.boom(get_parent(), at, 4.5, &"core_burst", 0.5)
+		Explosion.boom(EXPLOSION_SCENE, get_parent(), at, 4.5, &"core_burst", 0.5)
 
 func _rain_junk() -> void:
 	var chunk := MeshInstance3D.new()

@@ -19,6 +19,9 @@ var current_index := 0
 var arrival_elevator: Elevator
 var departure_elevator: Elevator
 var _busy := false
+var _level_scene: PackedScene
+var _next_level: PackedScene
+var _next_level_path := ""
 
 func _ready() -> void:
 	get_tree().paused = false
@@ -37,9 +40,9 @@ func _ride_in(ride_time: float) -> void:
 	var started := Time.get_ticks_msec()
 	arrival_elevator.send_it()
 	await get_tree().process_frame
-	_load_level(current_index)
-	if OS.has_feature("web"):
-		await Audio.warm_web_samples()
+	if not await _load_level(current_index):
+		return
+	await Audio.warm_sounds()
 	await _ride_over(started, ride_time)
 
 func _ride_over(started_msec: int, ride_time: float) -> void:
@@ -56,16 +59,23 @@ func _ride_over(started_msec: int, ride_time: float) -> void:
 	if current_level and current_level.intro_line != &"":
 		Announcer.say(current_level.intro_line)
 
-func _load_level(index: int) -> void:
-	var scene := _level_scene(index)
-	if scene == null:
-		push_error("Couldn't load level %d (%s), returning to the menu" % [index + 1, Levels.LEVELS[index]])
+func _load_level(index: int) -> bool:
+	var path := Levels.direct_scene_path if Levels.direct_scene_path != "" else Levels.LEVELS[index]
+	if _level_scene == null or _level_scene.resource_path != path:
+		_level_scene = _next_level if _next_level_path == path else null
+		if _level_scene == null:
+			_level_scene = await Levels.load_scene(path)
+	var level := _level_scene.instantiate() if _level_scene else null
+	var entry := (level as BaseLevel).get_entry_point() if level is BaseLevel else null
+	if entry == null:
+		if level:
+			level.free()
+		push_error("Couldn't load level %d (%s), returning to the menu" % [index + 1, path])
 		_bail_to_menu.call_deferred()
-		return
-	current_level = scene.instantiate()
+		return false
+	current_level = level
+	current_level.transform = global_transform.affine_inverse() * arrival_elevator.global_transform * entry.transform.affine_inverse()
 	add_child(current_level)
-	var entry_local := current_level.global_transform.affine_inverse() * current_level.get_entry_point().global_transform
-	current_level.global_transform = arrival_elevator.global_transform * entry_local.affine_inverse()
 	if OS.has_feature("web"):
 		WEB_LEVEL_RENDERING.optimize(current_level)
 
@@ -79,31 +89,34 @@ func _load_level(index: int) -> void:
 	if index + 1 < Levels.count():
 		_park_exit_elevator(index + 1)
 		if not OS.has_feature("nothreads"):
-			ResourceLoader.load_threaded_request(Levels.LEVELS[index + 1])
+			_prepare_next_level(Levels.LEVELS[index + 1])
+	return true
 
-func _level_scene(index: int) -> PackedScene:
-	var path := Levels.direct_scene_path if Levels.direct_scene_path != "" else Levels.LEVELS[index]
-	if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-		var threaded := ResourceLoader.load_threaded_get(path) as PackedScene
-		if threaded:
-			return threaded
-	return load(path) as PackedScene
+func _prepare_next_level(path: String) -> void:
+	if path == _next_level_path:
+		return
+	_next_level_path = path
+	_next_level = null
+	var scene := await Levels.load_scene(path)
+	if _next_level_path == path:
+		_next_level = scene
 
 func _park_exit_elevator(next_index: int) -> void:
 	var exit_point := current_level.get_exit_point()
 	if exit_point == null:
 		return
-	departure_elevator = _make_elevator(Elevator.Role.DEPARTURE)
-	departure_elevator.global_transform = exit_point.global_transform
+	var at := global_transform.affine_inverse() * exit_point.global_transform
+	departure_elevator = _make_elevator(Elevator.Role.DEPARTURE, at)
 	departure_elevator.snap_doors(true)
 	departure_elevator.set_display("NEXT: %02d %s" % [next_index + 1, Levels.title(next_index).to_upper()], "EXIT")
 	departure_elevator.player_boarded.connect(_player_got_in)
 
-func _make_elevator(role: Elevator.Role) -> Elevator:
+func _make_elevator(role: Elevator.Role, at := Transform3D.IDENTITY) -> Elevator:
 	var elevator: Elevator = ELEVATOR.instantiate()
-	add_child(elevator)
+	elevator.transform = at
 	elevator.role = role
 	elevator.player = player
+	add_child(elevator)
 	return elevator
 
 func _player_got_in() -> void:
@@ -137,7 +150,9 @@ func _player_got_in() -> void:
 	current_index += 1
 	Levels.direct_scene_path = ""
 
-	_load_level(current_index)
+	await get_tree().process_frame
+	if not await _load_level(current_index):
+		return
 	await _ride_over(started, RIDE_TIME)
 
 func _wait_till_shes_done() -> void:
@@ -171,7 +186,9 @@ func restart_level() -> void:
 		departure_elevator.queue_free()
 		departure_elevator = null
 	arrival_elevator.snap_doors(false)
-	_load_level(current_index)
+	await get_tree().process_frame
+	if not await _load_level(current_index):
+		return
 	player.teleport(current_level.where_to_respawn())
 	await get_tree().create_timer(0.15, false).timeout
 	player.controls_enabled = true

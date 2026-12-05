@@ -1,7 +1,6 @@
 class_name Explosion
 extends Node3D
 
-const SCENE_PATH := "res://Scenes/Effects/explosion.tscn"
 const BASE_SIZE := 4.0
 
 @export var size := 4.0
@@ -16,8 +15,8 @@ const BASE_SIZE := 4.0
 @onready var flash: OmniLight3D = get_node_or_null("Flash")
 @onready var shockwave: MeshInstance3D = get_node_or_null("Shockwave")
 
-static func boom(parent: Node, at: Vector3, blast_size := BASE_SIZE, sound_id := &"bomb_explode", shake_amount := 0.9) -> Explosion:
-	var explosion: Explosion = (load(SCENE_PATH) as PackedScene).instantiate()
+static func boom(scene: PackedScene, parent: Node, at: Vector3, blast_size := BASE_SIZE, sound_id := &"bomb_explode", shake_amount := 0.9) -> Explosion:
+	var explosion: Explosion = scene.instantiate()
 	explosion.size = blast_size
 	explosion.sound = sound_id
 	explosion.shake = shake_amount

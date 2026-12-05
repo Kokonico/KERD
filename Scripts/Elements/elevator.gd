@@ -86,6 +86,8 @@ func close_doors() -> Tween:
 	return _slide_doors(DOOR_CLOSED_X)
 
 func snap_doors(open: bool) -> void:
+	if _door_tween and _door_tween.is_valid():
+		_door_tween.kill()
 	doors_open = open
 	if not open:
 		music.stop()
@@ -118,6 +120,7 @@ func send_it() -> void:
 
 func park() -> void:
 	riding = false
+	interior_light.light_energy = _light_energy
 	_scroll_target = 0.0
 	if is_instance_valid(_ride_sound):
 		var sound: AudioStreamPlayer = _ride_sound
@@ -145,8 +148,6 @@ func _process(delta: float) -> void:
 			_rumble_timer = randf_range(0.15, 0.4)
 			_kick(randf_range(0.04, 0.12))
 			interior_light.light_energy = _light_energy * randf_range(0.85, 1.0)
-	else:
-		interior_light.light_energy = _light_energy
 
 	if not doors_open:
 		return

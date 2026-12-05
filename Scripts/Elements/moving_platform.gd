@@ -68,7 +68,9 @@ func _physics_process(delta: float) -> void:
 		var goal := 1.0 if _target_end else 0.0
 		_moving = not is_equal_approx(_progress, goal)
 		_progress = move_toward(_progress, goal, delta / travel_time)
-	position = _start + travel * smoothstep(0.0, 1.0, _progress)
+	var next_position := _start + travel * smoothstep(0.0, 1.0, _progress)
+	if position != next_position:
+		position = next_position
 	if _moving != was_moving:
 		_should_i_move()
 

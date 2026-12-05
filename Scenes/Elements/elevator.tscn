@@ -105,6 +105,7 @@ shape = SubResource("BoxShape3D_facade_top")
 [node name="DoorLeft" type="AnimatableBody3D" parent="." unique_id=1934006766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.625, 0, -2.15)
 collision_mask = 0
+sync_to_physics = false
 
 [node name="Model" type="Node3D" parent="DoorLeft" unique_id=456920875]
 
@@ -123,6 +124,7 @@ shape = SubResource("BoxShape3D_door")
 [node name="DoorRight" type="AnimatableBody3D" parent="." unique_id=921833977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.625, 0, -2.15)
 collision_mask = 0
+sync_to_physics = false
 
 [node name="Model" type="Node3D" parent="DoorRight" unique_id=1350838734]
 

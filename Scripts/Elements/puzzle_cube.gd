@@ -19,7 +19,7 @@ func _physics_process(_delta: float) -> void:
 	_last_velocity = linear_velocity
 
 func _on_body_entered(body: Node) -> void:
-	if _fizzling:
+	if _fizzling or freeze:
 		return
 	if body.has_method("bounce") and body.is_launch_contact(global_position):
 		linear_velocity = body.bounce(_last_velocity)

@@ -61,10 +61,10 @@ https://robertflexx.dev
 
 # Downloads
 
-**[Linux (x86-64)](https://github.com/Kokonico/KERD/releases/download/1.0/KERDL-linux-x86_64.zip)**
+**[Linux (x86-64)](https://github.com/Kokonico/KERD/releases/download/1.0.1/KERDL-linux-x86_64.zip)**
 
-**[Windows (x86-64)](https://github.com/Kokonico/KERD/releases/download/1.0/KERDL-windows-x86_64.zip)**
+**[Windows (x86-64)](https://github.com/Kokonico/KERD/releases/download/1.0.1/KERDL-windows-x86_64.zip)**
 
-**[MacOS (Universal)](https://github.com/Kokonico/KERD/releases/download/1.0/KERDL-macos-universal.zip)**
+**[MacOS (Universal)](https://github.com/Kokonico/KERD/releases/download/1.0.1/KERDL-macos-universal.zip)**
 
 > all builds are for amd64, macOS supports intel and silicon macs.

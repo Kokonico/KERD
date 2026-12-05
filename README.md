@@ -1,5 +1,8 @@
  # KERDL
 > Kinetic Energy Redirection Device Launcher
+
+> *developer notes below*
+
 ```
 We did everything hoorary -K 12/4
 
@@ -14,6 +17,7 @@ S if we're getting disqualified thats on you entirely :sob: -K 12/4
 Try it [here!](https://kknc.itch.io/kerdl)
 
 Tweak settings if theres lag, especially depending on what device you have.
+Zen browser on some clients tend to run worse than Firefox, or Chrome (example)
 
 ## Thanks! (if you played)
 
@@ -35,3 +39,22 @@ Hope you escaped fine. wont happen next time.
 https://kokonico.me
 
 https://robertflexx.dev
+
+# Table of contents
+**Source entrypoints**
+
+[Textures](https://github.com/Kokonico/KERD/tree/main/Textures)
+
+[UI](https://github.com/Kokonico/KERD/tree/main/UI)
+
+[Shaders](https://github.com/Kokonico/KERD/tree/main/Shaders)
+
+[Scripts](https://github.com/Kokonico/KERD/tree/main/Scripts)
+
+[Scenes](https://github.com/Kokonico/KERD/tree/main/Scenes)
+
+[Models](https://github.com/Kokonico/KERD/tree/main/Models)
+
+[Materials](https://github.com/Kokonico/KERD/tree/main/Materials)
+
+[Audio](https://github.com/Kokonico/KERD/tree/main/Audio)

@@ -13,6 +13,7 @@ const SOUNDS := {
 	&"death": {"files": [SFX_DIR + "death.wav"], "volume_db": -3.5},
 	&"respawn": {"files": [SFX_DIR + "respawn.wav"], "volume_db": -5.0},
 	&"wind": {"files": [SFX_DIR + "wind_loop.wav"], "volume_db": -7.5, "loop": true},
+	&"slide_scrape": {"files": [SFX_DIR + "slide_scrape.wav"], "volume_db": -3.5, "loop": true, "distance": 10.0},
 	&"grab": {"files": [SFX_DIR + "grab.wav"], "volume_db": -6.5},
 	&"drop": {"files": [SFX_DIR + "drop.wav"], "volume_db": -5.5},
 	&"throw": {"files": [SFX_DIR + "throw.wav"], "volume_db": -10.0, "pitch": [0.95, 1.1]},
@@ -76,6 +77,7 @@ const SOUNDS := {
 	&"ui_slider": {"files": [SFX_DIR + "ui_slider.wav"], "volume_db": -5.5, "bus": &"UI"},
 	&"pause_open": {"files": [SFX_DIR + "pause_open.wav"], "volume_db": 1.0, "bus": &"UI"},
 	&"pause_close": {"files": [SFX_DIR + "pause_close.wav"], "volume_db": 4.0, "bus": &"UI"},
+	&"achievement": {"files": [SFX_DIR + "achievement.ogg"], "volume_db": -8.0, "bus": &"UI"},
 
 	&"announcer_chime": {"files": [SFX_DIR + "announcer_chime.wav"], "volume_db": -7.0, "bus": &"Dialog"},
 	&"announcer_voice": {"files": [SFX_DIR + "announcer_voice_placeholder.wav"], "volume_db": -4.5, "bus": &"Dialog", "pitch": [0.9, 1.1]},

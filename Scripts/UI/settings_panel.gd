@@ -34,6 +34,9 @@ func _ready() -> void:
 	_add_slider(controls_grid, "Mouse Sensitivity", "mouse_sensitivity", 0.1, 3.0, 0.05, func(v: float) -> String: return "%.2fx" % v)
 	_add_slider(controls_grid, "Field of View", "field_of_view", 70.0, 110.0, 1.0, func(v: float) -> String: return "%d°" % roundi(v))
 	_add_check(controls_grid, "Subtitles", "subtitles")
+	_add_check(controls_grid, "Chamber Timer", "show_run_timer")
+	_add_label(controls_grid, "Slide")
+	_add_label(controls_grid, "Hold Ctrl or C")
 
 	Settings.changed.connect(_on_settings_changed)
 

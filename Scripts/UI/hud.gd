@@ -10,6 +10,7 @@ const HIT_MARKER_TIME := 1.1
 @onready var prompt_label: Label = $Prompt
 @onready var vignette: ColorRect = get_node_or_null("DamageVignette")
 @onready var health_bar: Control = get_node_or_null("HealthBar")
+@onready var run_timer: Label = $RunTimer
 
 var has_kerdl := false
 var placeable := false
@@ -25,6 +26,26 @@ var _hit_markers: Array[Vector2] = []
 var _time := 0.0
 var _web := OS.has_feature("web")
 var _redraw_elapsed := 0.0
+var _timed_chamber := -1
+var _timer_tick := -1
+var _split_finished := false
+
+func _ready() -> void:
+	Settings.changed.connect(_update_timer_visibility)
+
+func set_run_time(chamber: int, time_msec: int, finished := false) -> void:
+	var tick := time_msec if finished else floori(time_msec / 100.0)
+	if _timed_chamber == chamber and _timer_tick == tick and _split_finished == finished:
+		return
+	_timed_chamber = chamber
+	_timer_tick = tick
+	_split_finished = finished
+	var caption := "Split" if finished else "Chamber"
+	run_timer.text = "%s %02d  ·  %s" % [caption, chamber + 1, RunStats.format_time(time_msec, not finished)]
+	_update_timer_visibility()
+
+func _update_timer_visibility() -> void:
+	run_timer.visible = Settings.show_run_timer and _timed_chamber >= 0
 
 func _process(delta: float) -> void:
 	if _web:

@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/achievement_toast.gd" id="1_toast"]
+[ext_resource type="Theme" path="res://UI/theme.tres" id="2_theme"]
+
+[node name="AchievementToast" type="CanvasLayer"]
+process_mode = 3
+layer = 125
+script = ExtResource("1_toast")
+
+[node name="Toast" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -346.0
+offset_top = 18.0
+offset_right = -18.0
+grow_horizontal = 0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="Text" type="VBoxContainer" parent="Toast"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Kind" type="Label" parent="Toast/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.95, 0.45, 1)
+theme_override_font_sizes/font_size = 14
+text = "ACHIEVEMENT UNLOCKED"
+
+[node name="Title" type="Label" parent="Toast/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+
+[node name="Description" type="Label" parent="Toast/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3

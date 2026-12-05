@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cdplkohcxnwll" path="res://Textures/Pasted 2026-11-15 at 17.33.29.png" id="2_1ehe0"]
 [ext_resource type="Texture2D" uid="uid://b0mts7pe3thqt" path="res://Textures/titile.png" id="2_48xlc"]
 [ext_resource type="Theme" path="res://UI/theme.tres" id="4_theme"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/achievement_toast.tscn" id="5_toast"]
 
 [sub_resource type="Gradient" id="Gradient_side"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -84,10 +85,23 @@ disabled = true
 text = "Continue"
 alignment = 0
 
+[node name="Records" type="Label" parent="Content/MainButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.95, 0.45, 1)
+theme_override_font_sizes/font_size = 16
+text = "Best time  —  ·  Best score  —"
+
 [node name="ChapterSelect" type="Button" parent="Content/MainButtons"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Chamber Select"
+alignment = 0
+
+[node name="Achievements" type="Button" parent="Content/MainButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Achievements"
 alignment = 0
 
 [node name="Settings" type="Button" parent="Content/MainButtons" unique_id=318934414]
@@ -130,9 +144,41 @@ layout_mode = 2
 size_flags_horizontal = 0
 text = "Back"
 
+[node name="AchievementPanel" type="VBoxContainer" parent="Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="Content/AchievementPanel"]
+layout_mode = 2
+text = "Achievements"
+label_settings = SubResource("LabelSettings_heading")
+
+[node name="Scroll" type="ScrollContainer" parent="Content/AchievementPanel"]
+custom_minimum_size = Vector2(0, 288)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Content/AchievementPanel/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="AchievementBack" type="Button" parent="Content/AchievementPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Back"
+
+[node name="AchievementToast" parent="." instance=ExtResource("5_toast")]
+
 [connection signal="pressed" from="Content/MainButtons/NewGame" to="." method="_new_game"]
 [connection signal="pressed" from="Content/MainButtons/ContinueGame" to="." method="_continue_game"]
 [connection signal="pressed" from="Content/MainButtons/ChapterSelect" to="." method="_show_chapters"]
+[connection signal="pressed" from="Content/MainButtons/Achievements" to="." method="_show_achievements"]
 [connection signal="pressed" from="Content/MainButtons/Settings" to="." method="_open_settings"]
 [connection signal="pressed" from="Content/MainButtons/Quit" to="." method="_quit"]
 [connection signal="pressed" from="Content/ChapterPanel/ChapterBack" to="." method="_hide_chapters"]
+[connection signal="pressed" from="Content/AchievementPanel/AchievementBack" to="." method="_hide_achievements"]

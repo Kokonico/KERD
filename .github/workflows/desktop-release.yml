@@ -1,0 +1,116 @@
+name: Desktop release
+
+on:
+  push:
+    tags:
+      - '**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-release-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GODOT_VERSION: 4.7.2
+      BLENDER_VERSION: 5.3.0
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install Godot and export templates
+        shell: bash
+        run: |
+          tools_dir="$RUNNER_TEMP/kerdl"
+          echo "XDG_CONFIG_HOME=$tools_dir/config" >> "$GITHUB_ENV"
+          echo "XDG_DATA_HOME=$tools_dir/data" >> "$GITHUB_ENV"
+          template_dir="$tools_dir/data/godot/export_templates/$GODOT_VERSION.stable"
+          mkdir -p "$template_dir"
+          release="$GODOT_VERSION-stable"
+          url="https://github.com/godotengine/godot-builds/releases/download/$release"
+          editor="Godot_v${release}_linux.x86_64"
+          curl -fLsS --retry 3 "$url/$editor.zip" -o "$tools_dir/godot.zip"
+          unzip -q "$tools_dir/godot.zip" -d "$tools_dir"
+          mv "$tools_dir/$editor" "$tools_dir/godot"
+          chmod +x "$tools_dir/godot"
+          curl -fLsS --retry 3 "$url/Godot_v${release}_export_templates.tpz" -o "$tools_dir/templates.tpz"
+          unzip -qj "$tools_dir/templates.tpz" \
+            templates/linux_release.x86_64 \
+            'templates/windows_release_x86_64*.exe' \
+            templates/macos.zip -d "$template_dir"
+          echo "$tools_dir" >> "$GITHUB_PATH"
+
+      - name: Set up Blender for model imports
+        shell: bash
+        run: |
+          tools_dir="$RUNNER_TEMP/kerdl"
+          blender_series="${BLENDER_VERSION%.*}"
+          blender_build="blender-$BLENDER_VERSION-linux-x64"
+          curl -fLsS --retry 3 "https://mirror.blender.org/release/Blender$blender_series/$blender_build.tar.xz" \
+            -o "$tools_dir/blender.tar.xz"
+          tar -xJf "$tools_dir/blender.tar.xz" -C "$tools_dir"
+          blender="$tools_dir/$blender_build/blender"
+          "$blender" --version
+          mkdir -p "$XDG_CONFIG_HOME/godot"
+          godot_series="${GODOT_VERSION%.*}"
+          cat > "$XDG_CONFIG_HOME/godot/editor_settings-$godot_series.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          filesystem/import/blender/blender_path = "$blender"
+          filesystem/import/blender/rpc_port = 0
+          EOF
+
+      - name: Import and export the game
+        shell: bash
+        run: |
+          output="$RUNNER_TEMP/kerdl/build"
+          mkdir -p "$output"/{linux,windows,archives}
+          godot --headless --path "$GITHUB_WORKSPACE" --import
+
+          godot --headless --path "$GITHUB_WORKSPACE" --export-release Linux "$output/linux/KERDL.x86_64"
+          test -x "$output/linux/KERDL.x86_64"
+          test -s "$output/linux/KERDL.pck"
+          (cd "$output/linux" && zip -q -r ../archives/KERDL-linux-x86_64.zip .)
+
+          godot --headless --path "$GITHUB_WORKSPACE" --export-release "Windows Desktop" "$output/windows/KERDL.exe"
+          test -s "$output/windows/KERDL.exe"
+          test -s "$output/windows/KERDL.pck"
+          (cd "$output/windows" && zip -q -r ../archives/KERDL-windows-x86_64.zip .)
+
+          godot --headless --path "$GITHUB_WORKSPACE" --export-release macOS "$output/archives/KERDL-macos-universal.zip"
+          unzip -tq "$output/archives/KERDL-macos-universal.zip" 'KERDL.app/Contents/MacOS/KERDL'
+          unzip -tq "$output/archives/KERDL-macos-universal.zip" 'KERDL.app/Contents/Resources/KERDL.pck'
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: KERDL-desktop-builds
+          path: ${{ runner.temp }}/kerdl/build/archives/*.zip
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+
+  publish:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: KERDL-desktop-builds
+          path: archives
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: gh release create --verify-tag --generate-notes --title "$RELEASE_TAG" -- "$RELEASE_TAG" archives/*.zip

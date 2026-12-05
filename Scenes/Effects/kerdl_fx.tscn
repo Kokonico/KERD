@@ -210,6 +210,7 @@ size = Vector2(0.08, 0.08)
 script = ExtResource("1_script")
 
 [node name="FlashLight" type="OmniLight3D" parent="."]
+visible = false
 light_color = Color(0.45, 1, 0.5, 1)
 light_energy = 0.0
 omni_range = 3.5

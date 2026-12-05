@@ -1,11 +1,22 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://bgo52xn6kymqx"]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b8b4pvh0nk67"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_y451n"]
+frequency = 0.1045
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_m0coc"]
+noise = SubResource("FastNoiseLite_y451n")
 
 [resource]
 transparency = 1
 cull_mode = 2
 albedo_color = Color(0.72, 0.88, 0.95, 0.16)
-metallic = 0.2
+metallic = 1.0
 metallic_specular = 1.0
 roughness = 0.04
+normal_enabled = true
+normal_scale = 0.1
+normal_texture = SubResource("NoiseTexture2D_m0coc")
 rim_enabled = true
 rim = 0.35
+refraction_enabled = true

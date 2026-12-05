@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dvq8dlg82xjc1" path="res://Scripts/base_level.gd" id="1_qqmxu"]
 [ext_resource type="Script" uid="uid://b8r6sl1a2oy2y" path="res://Scripts/Elements/elevator_marker.gd" id="2_fgw70"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/level_block.tscn" id="3_schtb"]
-[ext_resource type="PackedScene" path="res://Scenes/Elements/chamber_sign.tscn" id="4_5laxw"]
+[ext_resource type="PackedScene" uid="uid://dugpbotbumlpn" path="res://Scenes/Elements/chamber_sign.tscn" id="4_5laxw"]
 [ext_resource type="PackedScene" uid="uid://dh10dgsq7dfp8" path="res://Scenes/Elements/facility_core.tscn" id="5_2hk6f"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/trigger_zone.tscn" id="6_ds8mj"]
 [ext_resource type="PackedScene" uid="uid://bqhn6h0fj0brv" path="res://Scenes/Elements/hazard.tscn" id="7_ey03m"]

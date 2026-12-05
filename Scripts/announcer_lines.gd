@@ -34,7 +34,7 @@ const LINES := {
 	&"ch06_outro": "Despite my pessimism, you have succeeded. Well done.",
 
 	&"ch07_intro": "In this test you will deliver a cube to a button. Good luck.",
-	&"ch07_top": "You most likely know what to do here. Good luck./",
+	&"ch07_top": "You most likely know what to do here. Good luck.",
 	&"ch07_landed": "Speedy cube goes in, speedy cube comes out.",
 	&"ch07_forgot": "You appear to have forgotten the cube. The cleaning solution will return you to it. Please hold your breath.",
 	&"ch07_outro": "Momentum is conserved.",

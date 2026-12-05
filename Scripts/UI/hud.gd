@@ -23,8 +23,16 @@ var _shown_health := 1.0
 var _bar_alpha := 0.0
 var _hit_markers: Array[Vector2] = []
 var _time := 0.0
+var _web := OS.has_feature("web")
+var _redraw_elapsed := 0.0
 
 func _process(delta: float) -> void:
+	if _web:
+		_redraw_elapsed += delta
+		if _redraw_elapsed < 1.0 / 30.0:
+			return
+		delta = _redraw_elapsed
+		_redraw_elapsed = 0.0
 	_time += delta
 	if placeable and not _was_placeable:
 		_ring_scale = 1.35
@@ -36,7 +44,11 @@ func _process(delta: float) -> void:
 	_shown_health = lerpf(_shown_health, health, 1.0 - exp(-6.0 * delta))
 	if vignette:
 		var low := clampf((0.6 - health) / 0.6, 0.0, 1.0) * 0.75
-		(vignette.material as ShaderMaterial).set_shader_parameter(&"amount", maxf(_flash, low))
+		var amount := maxf(_flash, low)
+		if _web:
+			vignette.visible = amount > 0.001
+		if not _web or vignette.visible:
+			(vignette.material as ShaderMaterial).set_shader_parameter(&"amount", amount)
 	_bar_alpha = move_toward(_bar_alpha, 1.0 if health < 0.995 else 0.0, delta * (4.0 if health < 0.995 else 1.2))
 	for i in range(_hit_markers.size() - 1, -1, -1):
 		_hit_markers[i].y -= delta

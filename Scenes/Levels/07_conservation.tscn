@@ -1,16 +1,24 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cavby6jv5u3cg"]
 
-[ext_resource type="Script" path="res://Scripts/base_level.gd" id="1_6oclu"]
-[ext_resource type="Script" path="res://Scripts/Elements/elevator_marker.gd" id="2_kymsr"]
+[ext_resource type="Script" uid="uid://dvq8dlg82xjc1" path="res://Scripts/base_level.gd" id="1_6oclu"]
+[ext_resource type="Script" uid="uid://b8r6sl1a2oy2y" path="res://Scripts/Elements/elevator_marker.gd" id="2_kymsr"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/level_block.tscn" id="3_qak7j"]
-[ext_resource type="PackedScene" path="res://Scenes/Elements/chamber_sign.tscn" id="4_f7f48"]
-[ext_resource type="PackedScene" path="res://Scenes/Elements/pedestal_button.tscn" id="5_ug2fj"]
+[ext_resource type="PackedScene" uid="uid://dugpbotbumlpn" path="res://Scenes/Elements/chamber_sign.tscn" id="4_f7f48"]
+[ext_resource type="PackedScene" uid="uid://efiovpxofsmt" path="res://Scenes/Elements/pedestal_button.tscn" id="5_ug2fj"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/item_dispenser.tscn" id="6_6c7m3"]
-[ext_resource type="PackedScene" path="res://Scenes/Elements/hazard.tscn" id="7_dj35r"]
+[ext_resource type="PackedScene" uid="uid://bqhn6h0fj0brv" path="res://Scenes/Elements/hazard.tscn" id="7_dj35r"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/floor_button.tscn" id="8_gy6h1"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/puzzle_door.tscn" id="9_0f5o5"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/trigger_zone.tscn" id="10_usu5v"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/light_panel.tscn" id="11_iaf8d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6oclu"]
+resource_local_to_scene = true
+albedo_color = Color(0.75, 0, 0, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 0.17, 0.08, 1)
+emission_energy_multiplier = 0.35
 
 [node name="Conservation" type="Node3D" unique_id=1596600485]
 script = ExtResource("1_6oclu")
@@ -351,6 +359,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.9
 [node name="DispenserRequest" parent="Elements" unique_id=1593275127 instance=ExtResource("5_ug2fj")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9, 16, -39)
 interact_prompt = "Request new cube"
+cap_material = SubResource("StandardMaterial3D_6oclu")
 
 [node name="Dispenser" parent="Elements" unique_id=590145776 node_paths=PackedStringArray("inputs") instance=ExtResource("6_6c7m3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 32, -43)

@@ -59,6 +59,7 @@ collision_layer = 4
 collision_mask = 9
 floor_snap_length = 0.3
 script = ExtResource("1_jxr70")
+shot_trail_mesh = SubResource("TubeTrailMesh_7quhj")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1465338134]
 visible = false
@@ -80,10 +81,8 @@ lifetime = 0.6
 one_shot = true
 explosiveness = 1.0
 local_coords = true
-trail_enabled = true
 trail_lifetime = 0.2
 process_material = SubResource("ParticleProcessMaterial_mpn3t")
-draw_pass_1 = SubResource("TubeTrailMesh_7quhj")
 
 [node name="HoldSpring" type="SpringArm3D" parent="ViewModel/Gun" unique_id=1827364519]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.3, 0)

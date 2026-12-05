@@ -3,6 +3,7 @@ extends Node3D
 
 const ELEVATOR := preload("res://Scenes/Elements/elevator.tscn")
 const CREDITS := preload("res://Scenes/UI/credits.tscn")
+const WEB_LEVEL_RENDERING := preload("res://Scripts/web_level_rendering.gd")
 
 const RIDE_TIME := 3.4
 const FIRST_RIDE_TIME := 2.2
@@ -36,6 +37,8 @@ func _ride_in(ride_time: float) -> void:
 	arrival_elevator.send_it()
 	await get_tree().process_frame
 	_load_level(current_index)
+	if OS.has_feature("web"):
+		await Audio.warm_web_samples()
 	await _ride_over(started, ride_time)
 
 func _ride_over(started_msec: int, ride_time: float) -> void:
@@ -60,6 +63,8 @@ func _load_level(index: int) -> void:
 	add_child(current_level)
 	var entry_local := current_level.global_transform.affine_inverse() * current_level.get_entry_point().global_transform
 	current_level.global_transform = arrival_elevator.global_transform * entry_local.affine_inverse()
+	if OS.has_feature("web"):
+		WEB_LEVEL_RENDERING.optimize(current_level)
 
 	player.set_has_kerdl(current_level.player_has_kerdl)
 	environment_root.apply_level(current_level)
@@ -70,7 +75,8 @@ func _load_level(index: int) -> void:
 
 	if index + 1 < Levels.count():
 		_park_exit_elevator(index + 1)
-		ResourceLoader.load_threaded_request(Levels.LEVELS[index + 1])
+		if not OS.has_feature("nothreads"):
+			ResourceLoader.load_threaded_request(Levels.LEVELS[index + 1])
 
 func _level_scene(index: int) -> PackedScene:
 	var path := Levels.direct_scene_path if Levels.direct_scene_path != "" else Levels.LEVELS[index]

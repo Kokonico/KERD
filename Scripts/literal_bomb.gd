@@ -49,6 +49,11 @@ func _ready() -> void:
 		ModelSwap.apply(get_node_or_null("Model"), model_scene)
 	elif glow_mesh:
 		_glow = glow_mesh.get_surface_override_material(glow_surface) as StandardMaterial3D
+	if OS.has_feature("web"):
+		for particles: GPUParticles3D in [trail, fuse_sparks]:
+			if particles:
+				particles.amount = maxi(2, ceili(particles.amount * 0.5))
+				particles.fixed_fps = 20
 
 func lob(from: Vector3, to: Vector3, ignore: Array = []) -> float:
 	global_position = from

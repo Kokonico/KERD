@@ -22,6 +22,7 @@ signal health_changed(health: float, max_health: float)
 @export var gravity_scale := 2.0
 @export var mouse_sensitivity := 0.003
 @export var has_kerdl := true
+@export var shot_trail_mesh: Mesh
 
 @export_group("Health")
 @export var max_health := 100.0
@@ -126,6 +127,8 @@ var held_saved_freeze := false
 var held_saved_freeze_mode := RigidBody3D.FREEZE_MODE_STATIC
 var hold_spring_shape: SphereShape3D
 var hold_spring_default_radius := 0.0
+var _web := OS.has_feature("web")
+var _hud_update_elapsed := 0.0
 
 func _ready() -> void:
 	add_to_group("player")
@@ -133,6 +136,9 @@ func _ready() -> void:
 	gravity = ProjectSettings.get_setting("physics/3d/default_gravity") * gravity_scale
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	set_has_kerdl(has_kerdl)
+	if shot_trail_mesh and RenderingServer.get_current_rendering_method() != "gl_compatibility":
+		shooting_everywhere.draw_pass_1 = shot_trail_mesh
+		shooting_everywhere.trail_enabled = true
 
 	hold_spring.add_excluded_object(get_rid())
 	hold_spring_shape = hold_spring.shape.duplicate()
@@ -198,6 +204,11 @@ func _process(delta: float) -> void:
 	_wobble_camera(delta)
 	_bob_gun(delta)
 	_whoosh()
+	if _web:
+		_hud_update_elapsed += delta
+		if _hud_update_elapsed < 1.0 / 30.0:
+			return
+		_hud_update_elapsed = 0.0
 	_poke_hud()
 
 func _physics_process(delta: float) -> void:
@@ -287,7 +298,8 @@ func _shoot() -> void:
 	Audio.play(&"kerdl_shoot")
 	_kick(1.0)
 	_kerdl_anim(ANIM_FIRE)
-	shooting_everywhere.restart()
+	if shooting_everywhere.trail_enabled:
+		shooting_everywhere.restart()
 	if kerdl_fx:
 		kerdl_fx.pew()
 	var flying_kerd: FlyingKerd = FLYING_KERD.instantiate()

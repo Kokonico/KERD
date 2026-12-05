@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dvq8dlg82xjc1" path="res://Scripts/base_level.gd" id="1_maqpn"]
 [ext_resource type="Script" uid="uid://b8r6sl1a2oy2y" path="res://Scripts/Elements/elevator_marker.gd" id="2_5s0k8"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/level_block.tscn" id="3_dfg12"]
-[ext_resource type="PackedScene" path="res://Scenes/Elements/chamber_sign.tscn" id="4_fbn40"]
+[ext_resource type="PackedScene" uid="uid://dugpbotbumlpn" path="res://Scenes/Elements/chamber_sign.tscn" id="4_fbn40"]
 [ext_resource type="PackedScene" uid="uid://cdkfp1xh3dbn0" path="res://Scenes/kerd.tscn" id="5_8xalt"]
 [ext_resource type="PackedScene" uid="uid://bqhn6h0fj0brv" path="res://Scenes/Elements/hazard.tscn" id="6_hjer2"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/puzzle_door.tscn" id="7_f0h28"]
@@ -353,7 +353,7 @@ transform = Transform3D(1, 0, 0, 0, 0.7071067, 0.7071069, 0, -0.7071069, 0.70710
 
 [node name="Goo2" parent="Elements" unique_id=1731381655 instance=ExtResource("6_hjer2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.6, -77)
-size = Vector3(24, 1.3, 18)
+size = Vector3(24, 1.3, 26)
 
 [node name="Door" parent="Elements" unique_id=140350377 instance=ExtResource("7_f0h28")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -112.5)

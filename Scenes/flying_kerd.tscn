@@ -27,6 +27,8 @@ emission = Color(0, 1, 0, 1)
 material = SubResource("StandardMaterial3D_2krfu")
 radius = 0.1
 height = 0.2
+radial_segments = 12
+rings = 6
 
 [node name="FlyingKerd" type="Node3D" unique_id=1847248206]
 script = ExtResource("1_jhddm")

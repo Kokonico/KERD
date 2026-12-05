@@ -19,8 +19,11 @@ func _ready() -> void:
 	_add_slider(graphics_grid, "Render Scale", "render_scale", 0.25, 2.0, 0.05, _percent)
 	_add_option(graphics_grid, "MSAA", "msaa", MSAA_OPTIONS, MSAA_LABELS)
 	_add_check(graphics_grid, "FXAA", "fxaa")
-	_add_check(graphics_grid, "Ambient Occlusion", "ssao")
-	_add_check(graphics_grid, "Indirect Lighting", "ssil")
+	if OS.has_feature("web"):
+		_add_check(graphics_grid, "Local Shadows", "web_shadows")
+	else:
+		_add_check(graphics_grid, "Ambient Occlusion", "ssao")
+		_add_check(graphics_grid, "Indirect Lighting", "ssil")
 	_add_check(graphics_grid, "Glow", "glow")
 
 	_add_slider(audio_grid, "Master Volume", "master_volume", 0.0, 1.0, 0.01, _percent)

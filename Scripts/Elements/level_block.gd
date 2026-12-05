@@ -20,6 +20,8 @@ const MOVING_MATERIALS := {
 	Surface.GLASS: preload("res://Materials/glass.tres"),
 }
 
+static var _web_unit_box: BoxMesh
+
 @export var size := Vector3(4, 1, 4):
 	set(value):
 		size = value.max(Vector3.ONE * 0.01)
@@ -42,7 +44,16 @@ func _ready() -> void:
 func _update_geometry() -> void:
 	if not is_node_ready():
 		return
-	(_mesh_instance.mesh as BoxMesh).size = size
+	if OS.has_feature("web") and world_space_textures:
+		if _web_unit_box == null:
+			_web_unit_box = BoxMesh.new()
+		_mesh_instance.mesh = _web_unit_box
+		_mesh_instance.scale = size
+	else:
+		if _mesh_instance.mesh == _web_unit_box:
+			_mesh_instance.mesh = BoxMesh.new()
+			_mesh_instance.scale = Vector3.ONE
+		(_mesh_instance.mesh as BoxMesh).size = size
 	var materials := MATERIALS if world_space_textures else MOVING_MATERIALS
 	_mesh_instance.material_override = materials[surface]
 	_mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if surface == Surface.GLASS else GeometryInstance3D.SHADOW_CASTING_SETTING_ON

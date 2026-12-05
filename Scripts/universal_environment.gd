@@ -4,6 +4,9 @@ extends Node3D
 @onready var sun: DirectionalLight3D = $DirectionalLight3D
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		# The doors start closed. Apply outdoor lighting when a chamber needs it.
+		sun.hide()
 	Settings.changed.connect(_apply_settings)
 	_apply_settings()
 

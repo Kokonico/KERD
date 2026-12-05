@@ -2,10 +2,18 @@
 
 [ext_resource type="Texture2D" uid="uid://l8g3a0wrgwrd" path="res://Models/textures/AntipanelKERDL.png" id="1_5t4yy"]
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_aidpu"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xom6m"]
+noise = SubResource("FastNoiseLite_aidpu")
+
 [resource]
 resource_name = "Antipanels"
 albedo_texture = ExtResource("1_5t4yy")
 roughness = 0.25
+normal_enabled = true
+normal_scale = 0.1
+normal_texture = SubResource("NoiseTexture2D_xom6m")
 uv1_scale = Vector3(0.25, 0.25, 0.25)
 uv1_triplanar = true
 uv1_world_triplanar = true

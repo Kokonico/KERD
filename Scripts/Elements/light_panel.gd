@@ -22,7 +22,11 @@ extends Node3D
 	set(value):
 		shadows = value
 		_update_geometry()
-@export var flicker := false
+@export var flicker := false:
+	set(value):
+		flicker = value
+		if is_node_ready():
+			set_process(flicker and not Engine.is_editor_hint())
 
 @export var model_scene: PackedScene:
 	set(value):
@@ -38,6 +42,7 @@ var _flicker_timer := 0.0
 
 func _ready() -> void:
 	_update_geometry()
+	set_process(flicker and not Engine.is_editor_hint())
 
 func _update_geometry() -> void:
 	if not is_node_ready():
@@ -56,8 +61,6 @@ func _update_geometry() -> void:
 	_panel.visible = _model == null
 
 func _process(delta: float) -> void:
-	if Engine.is_editor_hint() or not flicker:
-		return
 	_flicker_timer -= delta
 	if _flicker_timer > 0.0:
 		return

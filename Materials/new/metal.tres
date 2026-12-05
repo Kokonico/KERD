@@ -2,10 +2,18 @@
 
 [ext_resource type="Texture2D" uid="uid://cxbtnqjialqdu" path="res://Models/textures/metalKERDL2.png" id="1_gtma0"]
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_mgwej"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_summ7"]
+noise = SubResource("FastNoiseLite_mgwej")
+
 [resource]
 resource_name = "metal"
 albedo_texture = ExtResource("1_gtma0")
 roughness = 0.25
+normal_enabled = true
+normal_scale = 0.1
+normal_texture = SubResource("NoiseTexture2D_summ7")
 uv1_scale = Vector3(0.5, 0.5, 0.5)
 uv1_triplanar = true
 uv1_world_triplanar = true

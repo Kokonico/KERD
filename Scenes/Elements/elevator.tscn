@@ -149,7 +149,7 @@ mesh = SubResource("BoxMesh_display_back")
 
 [node name="InsideDisplay" type="Label3D" parent="." unique_id=929068348]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.32, -1.93)
-pixel_size = 0.0035
+pixel_size = 0.002
 modulate = Color(0.45, 1, 0.5, 1)
 text = "KERD TESTING INITIATIVE"
 font_size = 64

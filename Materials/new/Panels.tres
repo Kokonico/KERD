@@ -2,10 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://dcd2pnodu772p" path="res://Models/textures/PanelsKERDL.png" id="1_nml2s"]
 
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ykjt2"]
+
 [resource]
 resource_name = "Panels"
 albedo_texture = ExtResource("1_nml2s")
 roughness = 0.5
+normal_texture = SubResource("NoiseTexture2D_ykjt2")
 uv1_scale = Vector3(0.25, 0.25, 0.25)
 uv1_triplanar = true
 uv1_world_triplanar = true

@@ -3,11 +3,13 @@ extends Node
 
 const DEFAULT_DISTANCE := 40.0
 const MIN_REPEAT_TIME := 0.03
+const WEB_SAMPLE_BUDGET_USEC := 3000
 
 var _streams := {}
 var _looping_streams := {}
 var _last_played := {}
 var _missing_warned := {}
+var _web_samples_started := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -15,6 +17,21 @@ func _ready() -> void:
 
 func has_sound(id: StringName) -> bool:
 	return SoundBank.SOUNDS.has(id)
+
+func warm_web_samples() -> void:
+	if not OS.has_feature("web") or _web_samples_started:
+		return
+	_web_samples_started = true
+	var deadline := Time.get_ticks_usec() + WEB_SAMPLE_BUDGET_USEC
+	for sound: Dictionary in SoundBank.SOUNDS.values():
+		var looping: bool = sound.get("loop", false)
+		for path: String in sound.files:
+			var stream := _stream_at_path(path, looping)
+			if stream and stream.can_be_sampled() and not AudioServer.is_stream_registered_as_sample(stream):
+				AudioServer.register_stream_as_sample(stream)
+			if Time.get_ticks_usec() >= deadline:
+				await get_tree().process_frame
+				deadline = Time.get_ticks_usec() + WEB_SAMPLE_BUDGET_USEC
 
 func play(id: StringName, volume_db := 0.0, pitch_scale := 1.0) -> AudioStreamPlayer:
 	var stream := _grab_stream(id, false)
@@ -97,7 +114,9 @@ func _grab_stream(id: StringName, looping: bool) -> AudioStream:
 	var files: Array = SoundBank.SOUNDS[id].files
 	if files.is_empty():
 		return null
-	var path: String = files.pick_random()
+	return _stream_at_path(files.pick_random(), looping)
+
+func _stream_at_path(path: String, looping: bool) -> AudioStream:
 	if looping:
 		if not _looping_streams.has(path):
 			var base := _load(path)

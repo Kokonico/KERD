@@ -1,17 +1,33 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://wggttgp8ge03"]
 
-[ext_resource type="Script" path="res://Scripts/base_level.gd" id="1_7cl86"]
-[ext_resource type="Script" path="res://Scripts/Elements/elevator_marker.gd" id="2_q17w4"]
+[ext_resource type="Script" uid="uid://dvq8dlg82xjc1" path="res://Scripts/base_level.gd" id="1_7cl86"]
+[ext_resource type="Script" uid="uid://b8r6sl1a2oy2y" path="res://Scripts/Elements/elevator_marker.gd" id="2_q17w4"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/level_block.tscn" id="3_8h865"]
-[ext_resource type="PackedScene" path="res://Scenes/Elements/chamber_sign.tscn" id="4_bkvfm"]
-[ext_resource type="PackedScene" path="res://Scenes/Elements/fizzler.tscn" id="5_e3df8"]
-[ext_resource type="PackedScene" path="res://Scenes/Elements/pedestal_button.tscn" id="6_c4r6l"]
+[ext_resource type="PackedScene" uid="uid://dugpbotbumlpn" path="res://Scenes/Elements/chamber_sign.tscn" id="4_bkvfm"]
+[ext_resource type="PackedScene" uid="uid://bls4yfa8vcyki" path="res://Scenes/Elements/fizzler.tscn" id="5_e3df8"]
+[ext_resource type="PackedScene" uid="uid://efiovpxofsmt" path="res://Scenes/Elements/pedestal_button.tscn" id="6_c4r6l"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/item_dispenser.tscn" id="7_sguqw"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/floor_button.tscn" id="8_evrc4"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/puzzle_door.tscn" id="9_vgyr6"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/kerd_target.tscn" id="10_65smg"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/trigger_zone.tscn" id="11_cd57y"]
 [ext_resource type="PackedScene" path="res://Scenes/Elements/light_panel.tscn" id="12_1q68u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7cl86"]
+resource_local_to_scene = true
+albedo_color = Color(0.75, 0, 0, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 0.17, 0.08, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q17w4"]
+resource_local_to_scene = true
+albedo_color = Color(0.75, 0, 0, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 0.17, 0.08, 1)
+emission_energy_multiplier = 0.35
 
 [node name="CleanSlate" type="Node3D" unique_id=313174017]
 script = ExtResource("1_7cl86")
@@ -240,7 +256,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 13, -50.5)
 size = Vector3(10, 30, 1)
 
 [node name="Floor8" parent="Geometry" unique_id=1512237849 instance=ExtResource("3_8h865")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -68.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004547119, 3.0030098, -68.496376)
 size = Vector3(24, 10, 35)
 
 [node name="WhitePatch2" parent="Geometry" unique_id=901857515 instance=ExtResource("3_8h865")]
@@ -249,18 +265,13 @@ size = Vector3(8, 0.05000019, 6)
 surface = 0
 
 [node name="GlassWall" parent="Geometry" unique_id=9902918 instance=ExtResource("3_8h865")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 11, -70.5)
-size = Vector3(10, 6, 1)
-surface = 4
-
-[node name="GlassWall2" parent="Geometry" unique_id=1297633988 instance=ExtResource("3_8h865")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, -70.5)
-size = Vector3(4, 2, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.000218, 11, -70.499695)
+size = Vector3(9.9, 5.9, 1)
 surface = 4
 
 [node name="GlassWall3" parent="Geometry" unique_id=591300879 instance=ExtResource("3_8h865")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 11, -70.5)
-size = Vector3(10, 6, 1)
+size = Vector3(9.9, 5.9, 1)
 surface = 4
 
 [node name="GlassCap" parent="Geometry" unique_id=1788183412 instance=ExtResource("3_8h865")]
@@ -304,10 +315,12 @@ size = Vector2(6, 5)
 
 [node name="Fizzler2" parent="Elements" unique_id=652902064 instance=ExtResource("5_e3df8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -70.5)
+size = Vector2(4, 6)
 
 [node name="DispenserRequest" parent="Elements" unique_id=1821172275 instance=ExtResource("6_c4r6l")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.5, 8, -53)
+transform = Transform3D(-4.371138e-08, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -4.371138e-08, 10.5, 8, -53)
 interact_prompt = "Request new cube"
+cap_material = SubResource("StandardMaterial3D_7cl86")
 
 [node name="Dispenser" parent="Elements" unique_id=1783880796 node_paths=PackedStringArray("inputs") instance=ExtResource("7_sguqw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 28, -56)
@@ -332,6 +345,7 @@ inputs = [NodePath("../Target")]
 [node name="DispenserRequest2" parent="Elements" unique_id=1523919033 instance=ExtResource("6_c4r6l")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.5, 8, -90)
 interact_prompt = "Request new cube"
+cap_material = SubResource("StandardMaterial3D_q17w4")
 
 [node name="Dispenser2" parent="Elements" unique_id=602215319 node_paths=PackedStringArray("inputs") instance=ExtResource("7_sguqw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 28, -92)

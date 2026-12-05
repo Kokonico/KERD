@@ -25,6 +25,8 @@ func _ready() -> void:
 	_update_geometry()
 	if Engine.is_editor_hint():
 		return
+	if OS.has_feature("web"):
+		_field_material.shader = load("res://Shaders/fizzler_web.gdshader") as Shader
 	body_entered.connect(_on_body_entered)
 	_hum = Audio.play_loop(&"fizzler_hum", self)
 	if not inputs.is_empty():

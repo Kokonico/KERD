@@ -17,8 +17,13 @@ var _beam_material: ShaderMaterial
 var _motes_material: ParticleProcessMaterial
 var _ring_material: StandardMaterial3D
 var _hold_light_energy := 1.0
+var _flash_tween: Tween
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		for particles: GPUParticles3D in find_children("*", "GPUParticles3D", false, false):
+			particles.amount = maxi(2, ceili(particles.amount * 0.5))
+			particles.fixed_fps = 20
 	for node: Node3D in [beam, beam_motes, hold_swirl, hold_light]:
 		if node:
 			node.top_level = true
@@ -46,8 +51,13 @@ func pew() -> void:
 		if particles:
 			particles.restart()
 	if flash_light:
+		if _flash_tween:
+			_flash_tween.kill()
+		flash_light.show()
 		flash_light.light_energy = FLASH_ENERGY
-		create_tween().tween_property(flash_light, ^"light_energy", 0.0, 0.14).set_ease(Tween.EASE_OUT)
+		_flash_tween = create_tween()
+		_flash_tween.tween_property(flash_light, ^"light_energy", 0.0, 0.14).set_ease(Tween.EASE_OUT)
+		_flash_tween.tween_callback(flash_light.hide)
 	if muzzle_ring:
 		muzzle_ring.visible = true
 		muzzle_ring.scale = Vector3.ONE * 0.15

@@ -27,6 +27,10 @@ static func boom(parent: Node, at: Vector3, blast_size := BASE_SIZE, sound_id :=
 	return explosion
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		for particles: GPUParticles3D in find_children("*", "GPUParticles3D", false, false):
+			particles.amount = maxi(2, ceili(particles.amount * 0.5))
+			particles.fixed_fps = 20
 	if play_on_ready:
 		play.call_deferred()
 

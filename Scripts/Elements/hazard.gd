@@ -34,7 +34,12 @@ var _rising := false
 var _delay_left := 0.0
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		var material := _surface.mesh.material as ShaderMaterial
+		material.shader = load("res://Shaders/goo_web.gdshader") as Shader
+		material.set_shader_parameter(&"noise_cells", load("res://Textures/goo_noise_cells.png"))
 	_update_geometry()
+	set_physics_process(false)
 	if Engine.is_editor_hint():
 		return
 	_start_y = position.y
@@ -52,22 +57,27 @@ func rise_up() -> void:
 		return
 	_rising = true
 	_delay_left = rise_delay
+	set_physics_process(true)
 	Audio.play_at(&"hazard_alarm", global_position + Vector3.UP * 4.0)
 
 func reset() -> void:
 	_rising = false
+	set_physics_process(false)
 	position.y = _start_y
 	for node in get_tree().get_nodes_in_group("reset_on_death"):
 		if node is TriggerZone and node.targets.has(self):
 			node.rearm()
 
 func _physics_process(delta: float) -> void:
-	if Engine.is_editor_hint() or not _rising:
+	if Engine.is_editor_hint():
 		return
 	if _delay_left > 0.0:
 		_delay_left -= delta
 		return
-	position.y = minf(position.y + rise_speed * delta, _start_y + rise_height)
+	var top := _start_y + rise_height
+	position.y = minf(position.y + rise_speed * delta, top)
+	if position.y >= top:
+		set_physics_process(false)
 
 func _on_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
@@ -86,8 +96,11 @@ func _update_geometry() -> void:
 	_shape.position.y = -size.y * 0.5 - 0.15
 	var plane := _surface.mesh as PlaneMesh
 	plane.size = Vector2(size.x, size.z)
-	plane.subdivide_width = clampi(int(size.x), 1, 64)
-	plane.subdivide_depth = clampi(int(size.z), 1, 64)
+	var web := OS.has_feature("web")
+	var density := 0.5 if web else 1.0
+	var limit := 24 if web else 64
+	plane.subdivide_width = clampi(int(size.x * density), 1, limit)
+	plane.subdivide_depth = clampi(int(size.z * density), 1, limit)
 	var colors: Dictionary = COLORS[kind]
 	var material := plane.material as ShaderMaterial
 	material.set_shader_parameter(&"deep_color", colors.deep)

@@ -21,6 +21,11 @@ var exclude: Array[RID] = []
 var visual_offset := Vector3.ZERO
 var spent := false
 
+func _ready() -> void:
+	if OS.has_feature("web"):
+		gpu_particles_3d.amount = 40
+		gpu_particles_3d.fixed_fps = 20
+
 static func sticks_to(collider: Object) -> bool:
 	return collider is Node and (collider as Node).is_in_group("KERDable")
 

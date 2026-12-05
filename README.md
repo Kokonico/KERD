@@ -29,7 +29,7 @@ Hope you escaped fine. wont happen next time.
 
 **Kokonico** - ***Lead Developer, Idea, Design***
 
-**RobertFlexx** - ***Secondary Developer, Shaders, Music*** *_(Elevator, Ambient)_*
+**RobertFlexx** - ***Secondary Developer, Shaders, Music,*** *<ins>(Elevator, Ambient)</ins>*
 > Also made cannon models (only model made by RobertFlexx)
 
 **Spillypasta** - ***Lead Modeler, Idea, Textures***

@@ -67,4 +67,4 @@ https://robertflexx.dev
 
 **[MacOS (Universal)](https://github.com/Kokonico/KERD/releases/download/1.0/KERDL-macos-universal.zip)**
 
-all builds are for amd64, macOS supports intel and silicon macs.
+> all builds are for amd64, macOS supports intel and silicon macs.

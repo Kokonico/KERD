@@ -58,3 +58,13 @@ https://robertflexx.dev
 [Materials](https://github.com/Kokonico/KERD/tree/main/Materials)
 
 [Audio](https://github.com/Kokonico/KERD/tree/main/Audio)
+
+# Downloads
+
+**[Linux (x86-64)](https://github.com/Kokonico/KERD/releases/download/1.0/KERDL-linux-x86_64.zip)**
+
+**[Windows (x86-64)](https://github.com/Kokonico/KERD/releases/download/1.0/KERDL-windows-x86_64.zip)**
+
+**[MacOS (Universal)](https://github.com/Kokonico/KERD/releases/download/1.0/KERDL-macos-universal.zip)**
+
+all builds are for amd64, macOS supports intel and silicon macs.

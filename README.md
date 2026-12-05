@@ -26,3 +26,10 @@ python3 tools/export_web.py --plain ../KERDL-web-static.zip
 ```
 
 The Web build defaults to 100% 3D render scale. Render Scale and Local Shadows are available in Graphics settings.
+
+
+## Try It
+
+Try it (here!)[https://kknc.itch.io/kerdl]
+
+Tweak settings if theres lag, especially depending on what device you have.

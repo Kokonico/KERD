@@ -27,12 +27,12 @@ Hope you escaped fine. wont happen next time.
 
 ## Who made it happen
 
-**Kokonico** - Lead Developer, Idea, Design
+**Kokonico** - ***Lead Developer, Idea, Design***
 
-**RobertFlexx** - Secondary Developer, Shaders, Music, *(Elevator, Ambient)*
+**RobertFlexx** - ***Secondary Developer, Shaders, Music*** *_(Elevator, Ambient)_*
 > Also made cannon models (only model made by RobertFlexx)
 
-**Spillypasta** - Lead Modeler, Idea, Textures
+**Spillypasta** - ***Lead Modeler, Idea, Textures***
 
 ## Links
 

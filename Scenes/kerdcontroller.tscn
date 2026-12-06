@@ -55,8 +55,8 @@ curve = SubResource("Curve_undmi")
 radius = 0.25
 
 [sub_resource type="Gradient" id="Gradient_slide"]
-offsets = PackedFloat32Array(0, 0.22, 1)
-colors = PackedColorArray(1.0, 0.98, 0.7, 1, 1.0, 0.62, 0.19, 0.95, 0.82, 0.2, 0.04, 0)
+offsets = PackedFloat32Array(0, 0.18, 0.7, 1)
+colors = PackedColorArray(1, 1, 0.88, 1, 1, 0.73, 0.25, 1, 1, 0.32, 0.06, 0.64, 0.82, 0.16, 0.02, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_slide"]
 gradient = SubResource("Gradient_slide")
@@ -64,24 +64,26 @@ gradient = SubResource("Gradient_slide")
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_slide"]
 emission_shape = 3
 emission_box_extents = Vector3(0.26, 0.025, 0.16)
-direction = Vector3(0, 0.25, 1)
-spread = 33.0
-initial_velocity_min = 2.8
-initial_velocity_max = 8.4
+direction = Vector3(0, 0.3, 1)
+spread = 36.0
+initial_velocity_min = 3.8
+initial_velocity_max = 9.6
 gravity = Vector3(0, -12, 0)
 scale_min = 0.55
-scale_max = 1.35
+scale_max = 1.45
 color_ramp = SubResource("GradientTexture1D_slide")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_slide"]
 transparency = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
-billboard_mode = 1
+emission_enabled = true
+emission = Color(1, 0.46, 0.08, 1)
+emission_energy_multiplier = 1.2
 
 [sub_resource type="QuadMesh" id="QuadMesh_slide"]
 material = SubResource("StandardMaterial3D_slide")
-size = Vector2(0.022, 0.061)
+size = Vector2(0.034, 0.155)
 
 [node name="KERDCONTROLLER" type="CharacterBody3D" unique_id=1074140629]
 collision_layer = 4
@@ -101,8 +103,22 @@ shape = SubResource("CapsuleShape3D_evqjr")
 position = Vector3(0, -0.95, 0)
 cast_shadow = 0
 emitting = false
-amount = 24
-lifetime = 0.32
+amount = 32
+lifetime = 0.4
+transform_align = 3
+visibility_aabb = AABB(-11, -2, -11, 22, 4, 22)
+process_material = SubResource("ParticleProcessMaterial_slide")
+draw_pass_1 = SubResource("QuadMesh_slide")
+
+[node name="SlideBurst" type="GPUParticles3D" parent="."]
+position = Vector3(0, -0.95, 0)
+cast_shadow = 0
+emitting = false
+amount = 16
+lifetime = 0.28
+one_shot = true
+explosiveness = 1.0
+transform_align = 3
 visibility_aabb = AABB(-7, -2, -7, 14, 4, 14)
 process_material = SubResource("ParticleProcessMaterial_slide")
 draw_pass_1 = SubResource("QuadMesh_slide")

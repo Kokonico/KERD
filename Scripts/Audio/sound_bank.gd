@@ -14,6 +14,7 @@ const SOUNDS := {
 	&"respawn": {"files": [SFX_DIR + "respawn.wav"], "volume_db": -5.0},
 	&"wind": {"files": [SFX_DIR + "wind_loop.wav"], "volume_db": -7.5, "loop": true},
 	&"slide_scrape": {"files": [SFX_DIR + "slide_scrape.wav"], "volume_db": -3.5, "loop": true, "distance": 10.0},
+	&"slide_start": {"files": [SFX_DIR + "slide_start.wav"], "volume_db": -5.0, "pitch": [0.94, 1.06]},
 	&"grab": {"files": [SFX_DIR + "grab.wav"], "volume_db": -6.5},
 	&"drop": {"files": [SFX_DIR + "drop.wav"], "volume_db": -5.5},
 	&"throw": {"files": [SFX_DIR + "throw.wav"], "volume_db": -10.0, "pitch": [0.95, 1.1]},

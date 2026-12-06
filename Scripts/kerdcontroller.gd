@@ -20,6 +20,7 @@ signal kerd_shot
 @onready var _standing_shape := _body_shape.shape as CapsuleShape3D
 @onready var _standing_transform := _body_shape.transform
 @onready var _slide_sparks: GPUParticles3D = $SlideSparks
+@onready var _slide_burst: GPUParticles3D = $SlideBurst
 
 @export var speed := 12.0
 @export var air_speed := 20.0
@@ -53,15 +54,19 @@ const JUMP_BUFFER_TIME := 0.14
 var coyote_timer := 0.0
 var jump_buffer := 0.0
 
-const SLIDE_BOOST := 1.4
-const SLIDE_DRAG := 8.0
+const SLIDE_BOOST := 1.6
+const SLIDE_CRUISE := 1.22
+const SLIDE_DRAG := 6.8
 const SLIDE_MIN_SPEED := 6.0
-const SLIDE_STEER := 2.8
+const SLIDE_STEER := 3.4
+const SLIDE_FOV_BONUS := 4.0
+const SLIDE_LEAN := 0.028
 var _sliding := false
 var _slide_ready := true
 var _slide_shape: CapsuleShape3D
 var _standing_query := PhysicsShapeQueryParameters3D.new()
 var _stance_drop := 0.0
+var _slide_lean := 0.0
 var _scrape: AudioStreamPlayer3D
 
 const SHOOT_COOLDOWN := 0.22
@@ -167,7 +172,8 @@ func _ready() -> void:
 	_standing_query.shape = _standing_shape
 	_standing_query.exclude = [get_rid()]
 	if _web:
-		_slide_sparks.amount = 12
+		_slide_sparks.amount = 16
+		_slide_burst.amount = 8
 
 	var fade_layer := CanvasLayer.new()
 	fade_layer.layer = 100
@@ -219,7 +225,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _process(delta: float) -> void:
-	var speed_bonus := minf(maxf(velocity.length() - air_speed, 0.0) * FOV_SPEED_SCALE, FOV_MAX_BONUS)
+	var speed_bonus := maxf(velocity.length() - air_speed, 0.0) * FOV_SPEED_SCALE
+	if _sliding:
+		speed_bonus += SLIDE_FOV_BONUS
+	speed_bonus = minf(speed_bonus, FOV_MAX_BONUS)
 	camera_3d.fov = lerpf(camera_3d.fov, Settings.field_of_view + speed_bonus, 1.0 - exp(-FOV_SMOOTHING * delta))
 
 	view_model.global_rotation.x = lerp_angle(view_model.global_rotation.x, camera_3d.global_rotation.x, delta * gun_weight)
@@ -320,7 +329,8 @@ func _slide_on_floor(direction: Vector3, delta: float) -> bool:
 	var horizontal := Vector3(velocity.x, 0, velocity.z)
 	var slide_speed := horizontal.length()
 	var heading := horizontal.normalized()
-	if not _sliding:
+	var starting := not _sliding
+	if starting:
 		if slide_speed < SLIDE_MIN_SPEED and direction == Vector3.ZERO:
 			return false
 		if slide_speed < SLIDE_MIN_SPEED:
@@ -333,10 +343,18 @@ func _slide_on_floor(direction: Vector3, delta: float) -> bool:
 
 	if direction != Vector3.ZERO:
 		heading = heading.slerp(direction, minf(SLIDE_STEER * delta, 1.0)).normalized()
-	slide_speed = move_toward(slide_speed, 0.0, SLIDE_DRAG * delta)
+	slide_speed = maxf(speed * SLIDE_CRUISE, slide_speed - SLIDE_DRAG * delta)
 	velocity.x = heading.x * slide_speed
 	velocity.z = heading.z * slide_speed
-	_slide_sparks.global_basis = Basis.looking_at(heading)
+	var floor_normal := get_floor_normal()
+	_slide_sparks.global_basis = Basis.looking_at(heading.slide(floor_normal), floor_normal)
+	if starting:
+		_slide_burst.global_basis = _slide_sparks.global_basis
+		_slide_burst.restart()
+	if is_instance_valid(_scrape):
+		var pitch := clampf(0.5 + slide_speed / maxf(speed, 0.01) * 0.36, 0.9, 1.2)
+		if not is_equal_approx(_scrape.pitch_scale, pitch):
+			_scrape.pitch_scale = pitch
 	return true
 
 func _start_slide() -> void:
@@ -346,6 +364,7 @@ func _start_slide() -> void:
 	_body_shape.position.y = _standing_transform.origin.y - (_standing_shape.height - _slide_shape.height) * 0.5
 	_slide_sparks.emitting = true
 	_scrape = Audio.play_loop(&"slide_scrape", self) as AudioStreamPlayer3D
+	Audio.play(&"slide_start")
 	Levels.unlock_achievement(&"floor_test")
 
 func _stop_slide() -> void:
@@ -354,8 +373,11 @@ func _stop_slide() -> void:
 	_sliding = false
 	_slide_sparks.emitting = false
 	if is_instance_valid(_scrape):
-		_scrape.queue_free()
+		var scrape := _scrape
 		_scrape = null
+		var fade := scrape.create_tween()
+		fade.tween_property(scrape, "volume_db", -42.0, 0.12)
+		fade.tween_callback(scrape.queue_free)
 
 func _try_stand() -> void:
 	if _body_shape.shape == _standing_shape:
@@ -434,9 +456,10 @@ func _wobble_camera(delta: float) -> void:
 	shake_time += delta
 	shake_trauma = maxf(shake_trauma - delta * 1.4, 0.0)
 	var amount := shake_trauma * shake_trauma
+	_slide_lean = move_toward(_slide_lean, -SLIDE_LEAN if _sliding else 0.0, delta * 0.3)
 	camera_3d.h_offset = amount * 0.12 * sin(shake_time * 51.0)
 	camera_3d.v_offset = amount * 0.12 * sin(shake_time * 43.0 + 1.3)
-	camera_3d.rotation.z = amount * 0.05 * sin(shake_time * 37.0 + 2.1)
+	camera_3d.rotation.z = _slide_lean + amount * 0.05 * sin(shake_time * 37.0 + 2.1)
 
 func _check_landing(bounced: bool) -> void:
 	var on_floor := is_on_floor()
@@ -529,6 +552,7 @@ func teleport(to: Transform3D) -> void:
 	_body_shape.shape = _standing_shape
 	_body_shape.transform = _standing_transform
 	_stance_drop = 0.0
+	_slide_lean = 0.0
 	var forward := -to.basis.z
 	forward.y = 0.0
 	global_position = to.origin

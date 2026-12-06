@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://Scripts/UI/hud.gd" id="1_hud"]
 [ext_resource type="Shader" path="res://Shaders/damage_vignette.gdshader" id="2_vignette"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/achievement_toast.tscn" id="3_toast"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
 shader = ExtResource("2_vignette")
@@ -12,6 +13,12 @@ shader_parameter/color = Color(0.75, 0.02, 0, 1)
 font_size = 20
 outline_size = 5
 outline_color = Color(0, 0, 0, 0.85)
+
+[sub_resource type="LabelSettings" id="LabelSettings_timer"]
+font_size = 20
+font_color = Color(0.42, 0.95, 0.45, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.8)
 
 [node name="HUD" type="CanvasLayer"]
 layer = 5
@@ -70,6 +77,15 @@ label_settings = SubResource("LabelSettings_prompt")
 horizontal_alignment = 1
 
 modulate = Color(1, 1, 1, 0)
+
+[node name="RunTimer" type="Label" parent="."]
+visible = false
+offset_left = 24.0
+offset_top = 20.0
+mouse_filter = 2
+label_settings = SubResource("LabelSettings_timer")
+
+[node name="AchievementToast" parent="." instance=ExtResource("3_toast")]
 
 [connection signal="draw" from="Crosshair" to="." method="_draw_crosshair"]
 [connection signal="draw" from="HealthBar" to="." method="_draw_health_bar"]

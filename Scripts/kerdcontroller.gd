@@ -3,6 +3,8 @@ extends CharacterBody3D
 
 signal kerdl_obtained
 signal health_changed(health: float, max_health: float)
+signal died
+signal kerd_shot
 
 @onready var camera_3d: Camera3D = $Pivot/Camera3D
 @onready var pivot: Node3D = $Pivot
@@ -14,6 +16,11 @@ signal health_changed(health: float, max_health: float)
 @onready var hold_point: Node3D = $ViewModel/Gun/HoldSpring/HoldPoint
 @onready var hud: PlayerHud = $HUD
 @onready var kerdl_fx: Node3D = get_node_or_null("ViewModel/Gun/KerdlFX")
+@onready var _body_shape: CollisionShape3D = $CollisionShape3D
+@onready var _standing_shape := _body_shape.shape as CapsuleShape3D
+@onready var _standing_transform := _body_shape.transform
+@onready var _slide_sparks: GPUParticles3D = $SlideSparks
+@onready var _slide_burst: GPUParticles3D = $SlideBurst
 
 @export var speed := 12.0
 @export var air_speed := 20.0
@@ -46,6 +53,21 @@ const COYOTE_TIME := 0.12
 const JUMP_BUFFER_TIME := 0.14
 var coyote_timer := 0.0
 var jump_buffer := 0.0
+
+const SLIDE_BOOST := 1.6
+const SLIDE_CRUISE := 1.22
+const SLIDE_DRAG := 6.8
+const SLIDE_MIN_SPEED := 6.0
+const SLIDE_STEER := 3.4
+const SLIDE_FOV_BONUS := 4.0
+const SLIDE_LEAN := 0.028
+var _sliding := false
+var _slide_ready := true
+var _slide_shape: CapsuleShape3D
+var _standing_query := PhysicsShapeQueryParameters3D.new()
+var _stance_drop := 0.0
+var _slide_lean := 0.0
+var _scrape: AudioStreamPlayer3D
 
 const SHOOT_COOLDOWN := 0.22
 var shoot_cooldown := 0.0
@@ -145,6 +167,13 @@ func _ready() -> void:
 	hold_spring_shape = hold_spring.shape.duplicate()
 	hold_spring.shape = hold_spring_shape
 	hold_spring_default_radius = hold_spring_shape.radius
+	_slide_shape = _standing_shape.duplicate()
+	_slide_shape.height = maxf(_standing_shape.radius * 2.0, _standing_shape.height * 0.55)
+	_standing_query.shape = _standing_shape
+	_standing_query.exclude = [get_rid()]
+	if _web:
+		_slide_sparks.amount = 16
+		_slide_burst.amount = 8
 
 	var fade_layer := CanvasLayer.new()
 	fade_layer.layer = 100
@@ -196,7 +225,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _process(delta: float) -> void:
-	var speed_bonus := minf(maxf(velocity.length() - air_speed, 0.0) * FOV_SPEED_SCALE, FOV_MAX_BONUS)
+	var speed_bonus := maxf(velocity.length() - air_speed, 0.0) * FOV_SPEED_SCALE
+	if _sliding:
+		speed_bonus += SLIDE_FOV_BONUS
+	speed_bonus = minf(speed_bonus, FOV_MAX_BONUS)
 	camera_3d.fov = lerpf(camera_3d.fov, Settings.field_of_view + speed_bonus, 1.0 - exp(-FOV_SMOOTHING * delta))
 
 	view_model.global_rotation.x = lerp_angle(view_model.global_rotation.x, camera_3d.global_rotation.x, delta * gun_weight)
@@ -240,13 +272,19 @@ func _physics_process(delta: float) -> void:
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 
 	if grounded:
-		if direction:
-			velocity.x = direction.x * speed
-			velocity.z = direction.z * speed
-		else:
-			velocity.x = move_toward(velocity.x, 0, speed)
-			velocity.z = move_toward(velocity.z, 0, speed)
+		if not _slide_on_floor(direction, delta):
+			_try_stand()
+			var walk_speed := speed if _body_shape.shape == _standing_shape else speed * 0.45
+			if direction:
+				velocity.x = direction.x * walk_speed
+				velocity.z = direction.z * walk_speed
+			else:
+				velocity.x = move_toward(velocity.x, 0, walk_speed)
+				velocity.z = move_toward(velocity.z, 0, walk_speed)
 	else:
+		_stop_slide()
+		_slide_ready = true
+		_try_stand()
 		_air_strafe(direction, delta)
 		_funnel_toward_kerds(delta)
 
@@ -256,6 +294,11 @@ func _physics_process(delta: float) -> void:
 	var pre_move_velocity := velocity
 	move_and_slide()
 	var bounced := _bounce_off_kerds(pre_move_velocity)
+	if _sliding:
+		if bounced:
+			Levels.unlock_achievement(&"airmail")
+		if bounced or not is_on_floor():
+			_stop_slide()
 
 	_check_landing(bounced)
 	_stomp(delta)
@@ -274,6 +317,76 @@ func _physics_process(delta: float) -> void:
 			_grab(catchable)
 	_update_held(delta)
 	_heal_up(delta)
+
+func _slide_on_floor(direction: Vector3, delta: float) -> bool:
+	if not controls_enabled or dying or not Input.is_action_pressed("slide"):
+		_slide_ready = true
+		_stop_slide()
+		return false
+	if not _sliding and not _slide_ready:
+		return false
+
+	var horizontal := Vector3(velocity.x, 0, velocity.z)
+	var slide_speed := horizontal.length()
+	var heading := horizontal.normalized()
+	var starting := not _sliding
+	if starting:
+		if slide_speed < SLIDE_MIN_SPEED and direction == Vector3.ZERO:
+			return false
+		if slide_speed < SLIDE_MIN_SPEED:
+			heading = direction
+		slide_speed = maxf(slide_speed, speed * SLIDE_BOOST)
+		_start_slide()
+	elif slide_speed < SLIDE_MIN_SPEED:
+		_stop_slide()
+		return false
+
+	if direction != Vector3.ZERO:
+		heading = heading.slerp(direction, minf(SLIDE_STEER * delta, 1.0)).normalized()
+	slide_speed = maxf(speed * SLIDE_CRUISE, slide_speed - SLIDE_DRAG * delta)
+	velocity.x = heading.x * slide_speed
+	velocity.z = heading.z * slide_speed
+	var floor_normal := get_floor_normal()
+	_slide_sparks.global_basis = Basis.looking_at(heading.slide(floor_normal), floor_normal)
+	if starting:
+		_slide_burst.global_basis = _slide_sparks.global_basis
+		_slide_burst.restart()
+	if is_instance_valid(_scrape):
+		var pitch := clampf(0.5 + slide_speed / maxf(speed, 0.01) * 0.36, 0.9, 1.2)
+		if not is_equal_approx(_scrape.pitch_scale, pitch):
+			_scrape.pitch_scale = pitch
+	return true
+
+func _start_slide() -> void:
+	_sliding = true
+	_slide_ready = false
+	_body_shape.shape = _slide_shape
+	_body_shape.position.y = _standing_transform.origin.y - (_standing_shape.height - _slide_shape.height) * 0.5
+	_slide_sparks.emitting = true
+	_scrape = Audio.play_loop(&"slide_scrape", self) as AudioStreamPlayer3D
+	Audio.play(&"slide_start")
+	Levels.unlock_achievement(&"floor_test")
+
+func _stop_slide() -> void:
+	if not _sliding:
+		return
+	_sliding = false
+	_slide_sparks.emitting = false
+	if is_instance_valid(_scrape):
+		var scrape := _scrape
+		_scrape = null
+		var fade := scrape.create_tween()
+		fade.tween_property(scrape, "volume_db", -42.0, 0.12)
+		fade.tween_callback(scrape.queue_free)
+
+func _try_stand() -> void:
+	if _body_shape.shape == _standing_shape:
+		return
+	_standing_query.collision_mask = collision_mask
+	_standing_query.transform = (global_transform * _standing_transform).translated(Vector3.UP * 0.01)
+	if get_world_3d().direct_space_state.intersect_shape(_standing_query, 1).is_empty():
+		_body_shape.shape = _standing_shape
+		_body_shape.transform = _standing_transform
 
 func set_has_kerdl(value: bool) -> void:
 	has_kerdl = value
@@ -312,6 +425,7 @@ func _shoot() -> void:
 	var muzzle := shooting_everywhere.global_position
 	var start := camera_3d.global_position + aim * 0.4
 	flying_kerd.launch(start, muzzle, (target - start).normalized(), velocity.dot(aim), [get_rid()])
+	kerd_shot.emit()
 
 func _aim_point() -> Vector3:
 	var hit := _aim_ray(AIM_RANGE)
@@ -332,14 +446,20 @@ func shake(amount: float) -> void:
 func _wobble_camera(delta: float) -> void:
 	land_dip_velocity += (-land_dip * 180.0 - land_dip_velocity * 18.0) * delta
 	land_dip += land_dip_velocity * delta
-	pivot.position.y = PIVOT_HEIGHT + land_dip
+	var target_drop := (_standing_shape.height - _slide_shape.height) * 0.5 if _body_shape.shape == _slide_shape else 0.0
+	_stance_drop = move_toward(_stance_drop, target_drop, delta * 5.0)
+	pivot.position.y = PIVOT_HEIGHT + land_dip - _stance_drop
+	var view_y := PIVOT_HEIGHT - _stance_drop
+	if view_model.position.y != view_y:
+		view_model.position.y = view_y
 
 	shake_time += delta
 	shake_trauma = maxf(shake_trauma - delta * 1.4, 0.0)
 	var amount := shake_trauma * shake_trauma
+	_slide_lean = move_toward(_slide_lean, -SLIDE_LEAN if _sliding else 0.0, delta * 0.3)
 	camera_3d.h_offset = amount * 0.12 * sin(shake_time * 51.0)
 	camera_3d.v_offset = amount * 0.12 * sin(shake_time * 43.0 + 1.3)
-	camera_3d.rotation.z = amount * 0.05 * sin(shake_time * 37.0 + 2.1)
+	camera_3d.rotation.z = _slide_lean + amount * 0.05 * sin(shake_time * 37.0 + 2.1)
 
 func _check_landing(bounced: bool) -> void:
 	var on_floor := is_on_floor()
@@ -357,7 +477,7 @@ func _check_landing(bounced: bool) -> void:
 	was_on_floor = on_floor
 
 func _stomp(delta: float) -> void:
-	if not is_on_floor():
+	if not is_on_floor() or _sliding:
 		return
 	var ground_speed := Vector2(velocity.x, velocity.z).length()
 	if ground_speed < WALK_BOB_SPEED_THRESHOLD:
@@ -408,6 +528,7 @@ func die(respawn: Transform3D) -> void:
 	if dying:
 		return
 	dying = true
+	died.emit()
 	Audio.play(&"death")
 	shake(0.35)
 	if is_instance_valid(held_body):
@@ -426,6 +547,12 @@ func die(respawn: Transform3D) -> void:
 	fade.tween_property(death_fade, "modulate:a", 0.0, DEATH_FADE_IN_TIME)
 
 func teleport(to: Transform3D) -> void:
+	_stop_slide()
+	_slide_ready = true
+	_body_shape.shape = _standing_shape
+	_body_shape.transform = _standing_transform
+	_stance_drop = 0.0
+	_slide_lean = 0.0
 	var forward := -to.basis.z
 	forward.y = 0.0
 	global_position = to.origin

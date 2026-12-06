@@ -11,6 +11,7 @@ const DOOR_OPEN_X := 1.85
 const DOOR_TIME := 0.85
 const BOARD_DELAY := 0.5
 const LEAVE_DELAY := 1.2
+const LOITER_TIME := 12.0
 const SCROLL_SPEED := 1.4
 const INSIDE_SPAWN := Vector3(0.0, 0.0, 0.6)
 
@@ -157,6 +158,11 @@ func _process(delta: float) -> void:
 			_armed = false
 			player_boarded.emit()
 	elif role == Role.ARRIVAL:
+		if _player_inside and _inside_time < LOITER_TIME:
+			_inside_time += delta
+			if _inside_time >= LOITER_TIME:
+				inside_display.text = "TEST IS OUTSIDE THE ELEVATOR"
+				Levels.unlock_achievement(&"loitering")
 		_outside_time = _outside_time + delta if not _player_inside else 0.0
 		if _outside_time >= LEAVE_DELAY:
 			close_doors()

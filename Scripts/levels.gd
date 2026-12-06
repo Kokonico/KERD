@@ -1,8 +1,21 @@
 extends Node
 
+signal achievement_unlocked(id: StringName)
+
 const GAME_SCENE := "res://Scenes/game.tscn"
 const MAIN_MENU_SCENE := "res://Scenes/main_menu.tscn"
 const SAVE_PATH := "user://progress.cfg"
+const RECORDS_PATH := "user://run_records.cfg"
+
+const ACHIEVEMENTS := {
+	&"floor_test": {"title": "Floor Test", "description": "Friction has been marked optional."},
+	&"airmail": {"title": "Airmail", "description": "Carry a slide into a KERD launch."},
+	&"zero_incidents": {"title": "Zero Incidents", "description": "Clear a chamber without dying or restarting."},
+	&"ahead_of_schedule": {"title": "Ahead of Schedule", "description": "Beat a chamber's target time."},
+	&"discontinued": {"title": "Program Discontinued", "description": "Clear all eleven chambers in one run."},
+	&"loitering": {"title": "Still Here?", "description": "The elevator has filed a complaint.", "secret": true},
+	&"terminal": {"title": "Operator Access", "description": "Clearance level remains exactly where it was.", "secret": true},
+}
 
 const LEVELS: Array[String] = [
 	"res://Scenes/Levels/01_spring_loaded.tscn",
@@ -35,12 +48,18 @@ const TITLES: Array[String] = [
 var start_index := 0
 var direct_scene_path := ""
 var furthest_reached := 0
+var best_time_msec := 0
+var best_score := 0
+var best_splits := PackedInt32Array()
+var achievements := PackedStringArray()
 var _starting_game := false
+var _save_records_queued := false
 
 func _ready() -> void:
 	var config := ConfigFile.new()
 	if config.load(SAVE_PATH) == OK:
 		furthest_reached = clampi(config.get_value("progress", "furthest_reached", 0), 0, LEVELS.size() - 1)
+	_load_records()
 
 func count() -> int:
 	return LEVELS.size()
@@ -61,6 +80,59 @@ func mark_reached(index: int) -> void:
 	var config := ConfigFile.new()
 	config.set_value("progress", "furthest_reached", furthest_reached)
 	config.save(SAVE_PATH)
+
+func record_split(index: int, time_msec: int) -> void:
+	if best_splits[index] == 0 or time_msec < best_splits[index]:
+		best_splits[index] = time_msec
+		_queue_record_save()
+
+func record_run(run: RunStats) -> void:
+	var new_time := run.total_msec > 0 and (best_time_msec == 0 or run.total_msec < best_time_msec)
+	var new_score := run.total_score > best_score
+	if new_time:
+		best_time_msec = run.total_msec
+	if new_score:
+		best_score = run.total_score
+	if new_time or new_score:
+		_queue_record_save()
+
+func unlock_achievement(id: StringName) -> void:
+	if not ACHIEVEMENTS.has(id) or achievements.has(String(id)):
+		return
+	achievements.append(String(id))
+	_queue_record_save()
+	achievement_unlocked.emit(id)
+
+func _load_records() -> void:
+	best_splits.resize(count())
+	var config := ConfigFile.new()
+	if config.load(RECORDS_PATH) != OK:
+		return
+	best_time_msec = maxi(0, int(config.get_value("best", "time_msec", 0)))
+	best_score = maxi(0, int(config.get_value("best", "score", 0)))
+	var saved_splits: Variant = config.get_value("best", "splits", PackedInt32Array())
+	if saved_splits is PackedInt32Array:
+		for index in mini(count(), saved_splits.size()):
+			best_splits[index] = maxi(0, saved_splits[index])
+	var unlocked: Variant = config.get_value("achievements", "unlocked", PackedStringArray())
+	if unlocked is PackedStringArray:
+		for id: String in unlocked:
+			if ACHIEVEMENTS.has(StringName(id)) and not achievements.has(id):
+				achievements.append(id)
+
+func _queue_record_save() -> void:
+	if not _save_records_queued:
+		_save_records_queued = true
+		_save_records.call_deferred()
+
+func _save_records() -> void:
+	_save_records_queued = false
+	var config := ConfigFile.new()
+	config.set_value("best", "time_msec", best_time_msec)
+	config.set_value("best", "score", best_score)
+	config.set_value("best", "splits", best_splits)
+	config.set_value("achievements", "unlocked", achievements)
+	config.save(RECORDS_PATH)
 
 func start_game(index: int) -> void:
 	_open_game(clampi(index, 0, LEVELS.size() - 1), "")

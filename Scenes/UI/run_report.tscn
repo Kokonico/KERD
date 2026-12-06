@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/run_report.gd" id="1_report"]
+[ext_resource type="Theme" path="res://UI/theme.tres" id="2_theme"]
+
+[node name="RunReport" type="CanvasLayer"]
+process_mode = 3
+layer = 110
+script = ExtResource("1_report")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.024, 0.025, 0.028, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Panel" type="PanelContainer" parent="Margin"]
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Margin/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 13
+
+[node name="Header" type="Label" parent="Margin/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.95, 0.45, 1)
+theme_override_font_sizes/font_size = 33
+text = "Campaign Report"
+
+[node name="Totals" type="Label" parent="Margin/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Panel/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TableMargin" type="MarginContainer" parent="Margin/Panel/Content/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 8
+
+[node name="Rows" type="GridContainer" parent="Margin/Panel/Content/Scroll/TableMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 22
+theme_override_constants/v_separation = 10
+columns = 6
+
+[node name="Scoring" type="Label" parent="Margin/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Faster clears earn more. KERD shots, deaths, and restarts cost points."
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Margin/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Credits" type="Button" parent="Margin/Panel/Content/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Credits"
+
+[node name="Menu" type="Button" parent="Margin/Panel/Content/Buttons"]
+layout_mode = 2
+text = "Main Menu"
+
+[connection signal="pressed" from="Margin/Panel/Content/Buttons/Credits" to="." method="_credits_pressed"]
+[connection signal="pressed" from="Margin/Panel/Content/Buttons/Menu" to="." method="_menu_pressed"]

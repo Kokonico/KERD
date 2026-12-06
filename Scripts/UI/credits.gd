@@ -15,6 +15,8 @@ const ENTRIES: Array = [
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/, Robertflexx"],
 	["Sound Effects · OpenGameArt", "Kenney, rubberduck, yd, fvcalderan\nTinyWorlds, Luke.RUSTLTD"],
+	["Slide Scrape · OpenGameArt", "Scrapes · AntumDeluge\nCC0 1.0"],
+	["Achievement Sound · OpenGameArt", "Achievement awarded SFX · SkyleTheFrench\nCC0 1.0"],
 	["Sound Effects · Pixabay", "Universfield, u_xg7ssi08yr"],
 	["Explosion Shader", "gennai (gennai.itch.io)"],
 	["Engine", "Godot"],

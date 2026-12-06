@@ -34,11 +34,12 @@ var voice_volume := 1.0
 var mouse_sensitivity := 1.0
 var field_of_view := 90.0
 var subtitles := true
+var show_run_timer := true
 
 const SAVED_KEYS: Array[String] = [
 	"fullscreen", "vsync", "max_fps", "render_scale", "msaa", "fxaa", "ssao", "ssil", "glow",
 	"master_volume", "music_volume", "sfx_volume", "voice_volume",
-	"mouse_sensitivity", "field_of_view", "subtitles",
+	"mouse_sensitivity", "field_of_view", "subtitles", "show_run_timer",
 ]
 
 var _window_was_fullscreen := false

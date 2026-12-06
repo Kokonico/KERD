@@ -10,8 +10,10 @@ signal main_menu_requested
 @onready var options_page: Control = %OptionsPage
 @onready var resume_button: Button = %ResumeButton
 @onready var settings_panel: SettingsPanel = %SettingsPanel
+@onready var run_status: Label = %RunStatus
 
 var allowed := true
+var run: RunStats
 
 func _restart_pressed() -> void:
 	close()
@@ -50,6 +52,10 @@ func open() -> void:
 	if not allowed or is_open():
 		return
 	get_tree().paused = true
+	if run and (run.timing or not run.splits.is_empty()):
+		var elapsed := run.total_msec + (run.elapsed_msec() if run.timing else 0)
+		run_status.text = "Run  %s  ·  %d points" % [RunStats.format_time(elapsed), run.total_score]
+		run_status.show()
 	root.visible = true
 	_show_main()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
